@@ -1,4 +1,3 @@
-@startuml
 ' === Entidades Base ===
 abstract class EntidadBase {
     - ID : UUID
@@ -33,7 +32,6 @@ class Usuario extends EntidadBase implements IAutenticable {
     - NotificacionesHabilitadas : Boolean
     - CanalesNotificacion : List<CanalNotificacion>
     - Roles : List<Rol>
-    - ConfiguracionPreferencias : ConfiguracionPreferenciasUsuario
     + Login() : void
     + Logout() : void
     + CambiarPassword() : void
@@ -53,8 +51,15 @@ class Permiso {
     + EsValido() : bool
 }
 
+class GestorRolesYPermisos {
+    + AsignarRol(usuario: Usuario, rol: Rol) : void
+    + RemoverRol(usuario: Usuario, rol: Rol) : void
+    + VerificarPermiso(usuario: Usuario, permiso: Permiso) : bool
+}
+
 Usuario "1" -- "0..*" Rol : asignado_a
 Rol "1" -- "0..*" Permiso : contiene
+Usuario "1" -- "1" GestorRolesYPermisos : gestionado_por
 
 ' === Notificaciones y Mensajes ===
 interface INotificable {
@@ -63,6 +68,7 @@ interface INotificable {
 
 abstract class CanalNotificacion {
     - Nombre : String
+    + Configurar(canal: CanalNotificacion, parametros: Map<String, Object>) : void
     + Enviar(titulo: String, mensaje: String, usuario: Usuario) : void
 }
 
@@ -87,10 +93,27 @@ class Notificacion extends EntidadBase implements INotificable {
     + EnviarNotificacion(titulo: String, mensaje: String) : void
 }
 
+class GestorEventos {
+    - Suscriptores : List<INotificable>
+    + Suscribir(subscriptor: INotificable) : void
+    + Desuscribir(subscriptor: INotificable) : void
+    + Notificar(titulo: String, mensaje: String) : void
+}
+
+class ValidadorNotificaciones implements IValidador {
+    + Validar(entidad: Object) : bool
+}
+
+interface IValidador {
+    + Validar(entidad: Object) : bool
+}
+
 Usuario "1" -- "0..*" Notificacion : recibe
 Usuario "1" -- "0..*" CanalNotificacion : usa
+GestorEventos "1" -- "0..*" INotificable : gestiona
+Notificacion "1" -- "1" ValidadorNotificaciones : valida
 
-' === Sistema de Configuración del Usuario ===
+' === Configuración del Usuario ===
 class ConfiguracionUsuario extends EntidadBase {
     - Usuario : Usuario
     - PreferenciasNotificacion : ConfiguracionNotificacionesUsuario
@@ -115,44 +138,75 @@ Usuario "1" -- "1" ConfiguracionUsuario : tiene
 ConfiguracionUsuario "1" -- "1" ConfiguracionNotificacionesUsuario : gestiona_notificaciones
 ConfiguracionUsuario "1" -- "1" ConfiguracionPrivacidadUsuario : gestiona_privacidad
 
-' === Reservas y Servicios ===
-interface IReservable {
-    + CrearReserva() : Reserva
-    + CancelarReserva() : void
+' === Servicios y Reservas ===
+interface IServicio {
+    + ObtenerDetalles() : String
+    + CalcularPrecio() : Float
 }
 
-class Servicio extends EntidadBase implements IReservable {
+class ServicioReservable extends EntidadBase implements IServicio {
     - Nombre : String
     - Descripcion : String
     - PrecioBase : Float
-    + CrearReserva() : Reserva
-    + CancelarReserva() : void
+    - PoliticaCancelacion : String
+    + ObtenerDetalles() : String
+    + CalcularPrecio() : Float
 }
 
 class CategoriaServicio extends EntidadBase {
     - Nombre : String
-    - Servicios : List<Servicio>
-    + AgregarServicio(Servicio) : void
-    + RemoverServicio(Servicio) : void
+    - Servicios : List<IServicio>
+    + AgregarServicio(IServicio) : void
+    + RemoverServicio(IServicio) : void
+}
+
+interface EstadoReserva {
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
+}
+
+class Pendiente implements EstadoReserva {
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
+}
+
+class Confirmada implements EstadoReserva {
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
+}
+
+class Cancelada implements EstadoReserva {
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
+}
+
+class Completada implements EstadoReserva {
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
 }
 
 class Reserva extends EntidadBase {
     - Cliente : Usuario
-    - Servicio : Servicio
-    - Estado : Enum { PENDIENTE, CONFIRMADA, CANCELADA, COMPLETADA }
+    - Servicio : ServicioReservable
+    - estado : EstadoReserva
     - FechaReserva : Datetime
-    - Competencia : Competencia
-    + ConfirmarReserva() : void
-    + CancelarReserva() : void
-    + FinalizarReserva() : void
+    + setEstado(estado: EstadoReserva) : void
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
 }
 
-Servicio "1" -- "0..*" CategoriaServicio : pertenece_a
-Reserva "1" -- "1" Servicio : incluye
+ServicioReservable "1" -- "0..*" CategoriaServicio : pertenece_a
+Reserva "1" -- "1" ServicioReservable : incluye
 Reserva "1" -- "1" Usuario : realizada_por
-Reserva "1" -- "0..1" Competencia : organiza
+Reserva "1" -- "1" EstadoReserva : utiliza_estado
 
-' === Pagos y Procesamiento ===
+' === Pagos ===
 interface IPago {
     + ProcesarPago(monto: Float) : bool
     + ReembolsarPago() : bool
@@ -171,62 +225,92 @@ Reserva "1" -- "1" SistemaDePagos : procesa
 class Equipo extends EntidadBase {
     - Nombre : String
     - Miembros : List<Usuario>
+    - Lider : Usuario
     + AgregarMiembro(Usuario) : void
     + RemoverMiembro(Usuario) : void
     + CambiarLider(Usuario) : void
 }
 
 class Competencia extends EntidadBase {
-    - Nombre : String
     - Equipos : List<Equipo>
+    - LiderCreador : Usuario
+    - Estado : Enum { ABIERTA, EN_PROGRESO, FINALIZADA }
     + RegistrarEquipo(Equipo) : void
     + BuscarRival(Equipo) : Reserva
+    + ElegirRival(Equipo) : void
 }
 
 Equipo "1" -- "0..*" Usuario : incluye
 Competencia "1" -- "0..*" Equipo : organiza
-Competencia "1" -- "0..*" Reserva : incluye
+Competencia "1" -- "1" Reserva : relacionada
 
-' === Recompensas y Feedback ===
-class Recompensa extends EntidadBase {
-    - Nombre : String
-    - PuntosRequeridos : int
-    + Canjear(Usuario) : void
+' === Repositorios ===
+interface IRepositorio<T> {
+    + Guardar(entidad: T) : void
+    + Actualizar(entidad: T) : void
+    + Eliminar(entidad: T) : void
+    + ObtenerPorID(id: UUID) : T
+    + ObtenerTodos() : List<T>
 }
 
-class Feedback extends EntidadBase {
-    - Usuario : Usuario
-    - Comentario : String
-    - Calificacion : int
-    + Registrar() : void
+class UsuarioRepositorio implements IRepositorio<Usuario> {
+    + Guardar(entidad: Usuario) : void
+    + Actualizar(entidad: Usuario) : void
+    + Eliminar(entidad: Usuario) : void
+    + ObtenerPorID(id: UUID) : Usuario
+    + ObtenerTodos() : List<Usuario>
 }
 
-Usuario "1" -- "0..*" Recompensa : obtiene
-Usuario "1" -- "0..*" Feedback : deja
-
-' === Historial de Actividades del Usuario ===
-class ActividadUsuario extends EntidadBase {
-    - Usuario : Usuario
-    - TipoActividad : Enum { RESERVA, MENSAJE, RECOMPENSA, FEEDBACK }
-    - Detalle : String
-    - Fecha : Datetime
-    + RegistrarActividad() : void
+class ReservaRepositorio implements IRepositorio<Reserva> {
+    + Guardar(entidad: Reserva) : void
+    + Actualizar(entidad: Reserva) : void
+    + Eliminar(entidad: Reserva) : void
+    + ObtenerPorID(id: UUID) : Reserva
+    + ObtenerTodos() : List<Reserva>
 }
 
-Usuario "1" -- "0..*" ActividadUsuario : registra
-
-' === Mensajes Privados ===
-class MensajePrivado extends EntidadBase {
-    - Emisor : Usuario
-    - Receptor : Usuario
-    - Contenido : String
-    - Estado : Enum { ENVIADO, LEIDO, ELIMINADO }
-    - FechaEnvio : Datetime
-    + EnviarMensaje() : void
-    + CambiarEstado(nuevoEstado: Estado) : void
-    + MarcarComoLeido() : void
+class CompetenciaRepositorio implements IRepositorio<Competencia> {
+    + Guardar(entidad: Competencia) : void
+    + Actualizar(entidad: Competencia) : void
+    + Eliminar(entidad: Competencia) : void
+    + ObtenerPorID(id: UUID) : Competencia
+    + ObtenerTodos() : List<Competencia>
 }
 
-Usuario "1" -- "0..*" MensajePrivado : envia_recibe
+' === Servicios ===
+interface IServicio<T> {
+    + Crear(entidad: T) : void
+    + Actualizar(entidad: T) : void
+    + Eliminar(entidad: T) : void
+    + ObtenerPorID(id: UUID) : T
+    + ObtenerTodos() : List<T>
+}
+
+class UsuarioServicio implements IServicio<Usuario> {
+    - repositorio : UsuarioRepositorio
+    + Crear(entidad: Usuario) : void
+    + Actualizar(entidad: Usuario) : void
+    + Eliminar(entidad: Usuario) : void
+    + ObtenerPorID(id: UUID) : Usuario
+    + ObtenerTodos() : List<Usuario>
+}
+
+class ReservaServicio implements IServicio<Reserva> {
+    - repositorio : ReservaRepositorio
+    + Crear(entidad: Reserva) : void
+    + Actualizar(entidad: Reserva) : void
+    + Eliminar(entidad: Reserva) : void
+    + ObtenerPorID(id: UUID) : Reserva
+    + ObtenerTodos() : List<Reserva>
+}
+
+class CompetenciaServicio implements IServicio<Competencia> {
+    - repositorio : CompetenciaRepositorio
+    + Crear(entidad: Competencia) : void
+    + Actualizar(entidad: Competencia) : void
+    + Eliminar(entidad: Competencia) : void
+    + ObtenerPorID(id: UUID) : Competencia
+    + ObtenerTodos() : List<Competencia>
+}
 
 @enduml

@@ -1,4 +1,83 @@
+maxigian
+maxigian
+En línea
+
+Nogard — hoy a las 16:56
 @startuml
+' === Entidades Base ===
+abstract class EntidadBase {
+    - ID : UUID
+    - FechaCreacion : Datetime
+    - FechaActualizacion : Datetime
+Expandir
+message.txt
+6 KB
+https://editor.plantuml.com/uml/pLZDRkCs4BuRy3iGkTHjdKLx5JR1Ucsb3H0xXfEqnmKbZHrc9T5BKUwcmJvIJts4VR4EHLAYHDdU1YbINonpXk8tFz_CqEyAIOKiitGu-8wSdPsHC9SieGaKv3qjG2qD1pGgfA2n975AYyAgLFAduO3WvvHSpaX0xkukPtRX0k9xEXL0OyPpbCse1CaoQCadiInfolxiL_gHr79noo3RycBqFMhjE4k6Wo_3WGLzmme96IK9a2dFrsnJ8bpszU-S_9BoYARQ39PB46iQ0xbqjF3S9tlSTIGX1z6IZZx2Oq1kf63vHXr-7Jr0BEsE4FqNfH0Vs3GcEvgMO7Ts3D0kRMqsc5csJI63N1Pxy9wsjs780ZAdsxVsM7tU-IiQfwDpLvHKC5wCoOgdYFAHB45ahE255vT9YHWbYzMnJLYk-8RbJkJhLLxARa9eVveZ2Np6zoNjb7NzsdVUALdmB190h8rsURA5D6K9zmHXHbdghTv22ckU--eBBjaQpzH1-vL6B6MI9bJ5xpr75z6y3Z3DARhCtO5ALvZkRokHApYtcxINZHh-EF-NVjJBKvf5Z8ebklCFBX9VRbD2k216iO8L40_TcDmRGqLjPM_e471ls8v5fyufOxZvNHi_ATWcHtlqyiXyTwrQGSPti5_B0MfaBXiJjl73FOCY5cnhOkVA5CD-eogbAkz6w1LpWitVavzFoEafEVdfpPiVJYhN18HMXYJy0nqEr4fRnw8AICpHUyZuXeZjn4CUpY4lw0FuFBIQBHg6-OvreYsPB5FU58DClz0jAOxVEdt4ov4ZCRO8Zfqw9gLsNs3hG6_yt9Dj0x69jnVQVuX1Lv7NHF3xFPN5PBjzLH17QtPFRcAnhN1ut3C9xgqRC4XDoQeARHPQTPVqbB4Nuq8_mpk5Na3C8jYdx4SdG7VJRncB4aZh7bbnlsSCETH3dpgEz3su5B060NdCQBTzgHcbfp-Ofd3kDnZdNS_iBwq9o8LM5TwZW7eZXb-z_Wf8f-oke02newhWtk03GsM_uXgbLi5LqxCmWWgeUMvQT1v3sbRnk6MFFCeh7y7UNhk_fLM1n_NgxG6vI3cLBshE56y86ouOFMZNCGEQE9XfmIuquy96m8OAkpwo3ti6XWDwxcoZBJiCUPfY-aZmALLR7DIFzGIAaterc8PvcP4diWmNiyjmSHkEoVHwSN6vcazc4toUBARXbNwydY-lmbjy9bzQLpABqR-CLTakihu07GkWbb-mN5_czaIuDh1RvxeX3yWMXE9o3DKKP20xp7HKMHwdvIFqgZMSnTnKq1BwOSj5mzqbtV3gnY9u30NDL6YuHrwbrT3Mw0grEifm2kE62CsGPtC7ieYdLhKp0nhwwXe-0ut49QnxgcfraYUyMglJ85pZdOpj-1Yb8gPQF2QtL3o0L9VpXA4rTVpd2ckNjIzaJL-CsgPXKFLHZVV3JoNRLlwVycmBKjTijsDfZMVLW3b3lA8f0IONkXN0g8sy-QN5_oDQvZ9rnH8GlaxhZu3QpcSPPJrcRD8_pnkm6wP6SA7NH_hB1vl69T9uMUOI1vWkIutBsnnjY5JJpJMbhMpU410kDZH7rlr_hYYlCe--66xp-gLWEzKE3YPGgAw9mkyoAoogMzadEGpUIBlPyW9pRiUgW42--_eNTGUiMEKQQgcCkG188Xf_TCj4e_6y_nQG2RnOmQSI1DxMYohDfTFs7d2oESZh6jJpfcda4YQRaRMn8LjTLpguQhP_MqmS7o4p8pF4zklMvWHubNYeGl4EpQh-H_u7
+Nogard — hoy a las 18:17
+Falta agregar configuraciones de preferencia como: Permitir recibir mensajes privados de amigos, informacion que se puede mostrar de forma publica en el perfil de usuario, etc
+Falta agregar Status en MensajePrivado
+Nogard — hoy a las 18:51
+Falta agregar sistema de rankings y aplicar lo necesario para principios solid
+Nogard — hoy a las 19:10
+.
+Agregar consideracion de que la competencia en reserva puede ser Null ya que no siempre el cliente buscara un rival, puede reservar un turno normal.
+No se necesita nombre en Competencia
+Agregar consideracion de quien es el lider del equipo en Competencia y Equipo 
+Nogard — hoy a las 19:20
+Agregar que una vez creada la competencia exista la posibilidad de que varios equipos puedan anotarse para jugar ese partido y el lider que creo la competencia pueda elegir entre todos ellos visualizando de forma correcta el equipo rival, por ejemplo: Si son solo hombres o mujeres, si son hombres y mujeres en el equipo, etc
+Nogard — hoy a las 19:28
+.
+Cada miembro del equipo debera confirmar la reserva de competencia para que esta se pueda ver en el sistema de forma publica
+no se jugar al fifa — hoy a las 19:31
+https://chatgpt.com/share/6782f124-20f0-8003-ad01-b29fb5371f33
+ChatGPT
+ChatGPT - UML sistema reservas
+Shared via ChatGPT
+Imagen
+no se jugar al fifa — hoy a las 20:12
+@startuml
+
+' === Entidades Base ===
+abstract class EntidadBase {
+    - ID : UUID
+    - FechaCreacion : Datetime
+Expandir
+message.txt
+7 KB
+https://chatgpt.com/share/6782fc6a-b120-8000-b168-ac0f67d7e5f5
+ChatGPT
+ChatGPT - UML sistema reservas
+Shared via ChatGPT
+Imagen
+Nogard — hoy a las 20:37
+@startuml
+
+' === Entidades Base ===
+abstract class EntidadBase {
+    - ID : UUID
+    - FechaCreacion : Datetime
+Expandir
+message.txt
+7 KB
+Es posible que falte el crud de cada clase para implementar esto? Es decir, repositorio y services? Agregar al diagrama uml completo
+https://chatgpt.com/share/678300d6-0348-8013-bf7f-3966af2eb4d8
+ChatGPT
+ChatGPT - UML sistema reservas
+Shared via ChatGPT
+Imagen
+no se jugar al fifa — hoy a las 20:41
+@startuml
+
+' === Entidades Base ===
+abstract class EntidadBase {
+    - ID : UUID
+    - FechaCreacion : Datetime
+Expandir
+message.txt
+9 KB
+﻿
+@startuml
+
 ' === Entidades Base ===
 abstract class EntidadBase {
     - ID : UUID
@@ -33,7 +112,6 @@ class Usuario extends EntidadBase implements IAutenticable {
     - NotificacionesHabilitadas : Boolean
     - CanalesNotificacion : List<CanalNotificacion>
     - Roles : List<Rol>
-    - ConfiguracionPreferencias : ConfiguracionPreferenciasUsuario
     + Login() : void
     + Logout() : void
     + CambiarPassword() : void
@@ -90,7 +168,7 @@ class Notificacion extends EntidadBase implements INotificable {
 Usuario "1" -- "0..*" Notificacion : recibe
 Usuario "1" -- "0..*" CanalNotificacion : usa
 
-' === Sistema de Configuración del Usuario ===
+' === Configuración del Usuario ===
 class ConfiguracionUsuario extends EntidadBase {
     - Usuario : Usuario
     - PreferenciasNotificacion : ConfiguracionNotificacionesUsuario
@@ -115,44 +193,75 @@ Usuario "1" -- "1" ConfiguracionUsuario : tiene
 ConfiguracionUsuario "1" -- "1" ConfiguracionNotificacionesUsuario : gestiona_notificaciones
 ConfiguracionUsuario "1" -- "1" ConfiguracionPrivacidadUsuario : gestiona_privacidad
 
-' === Reservas y Servicios ===
-interface IReservable {
-    + CrearReserva() : Reserva
-    + CancelarReserva() : void
+' === Servicios y Reservas ===
+interface IServicio {
+    + ObtenerDetalles() : String
+    + CalcularPrecio() : Float
 }
 
-class Servicio extends EntidadBase implements IReservable {
+class ServicioReservable extends EntidadBase implements IServicio {
     - Nombre : String
     - Descripcion : String
     - PrecioBase : Float
-    + CrearReserva() : Reserva
-    + CancelarReserva() : void
+    - PoliticaCancelacion : String
+    + ObtenerDetalles() : String
+    + CalcularPrecio() : Float
 }
 
 class CategoriaServicio extends EntidadBase {
     - Nombre : String
-    - Servicios : List<Servicio>
-    + AgregarServicio(Servicio) : void
-    + RemoverServicio(Servicio) : void
+    - Servicios : List<IServicio>
+    + AgregarServicio(IServicio) : void
+    + RemoverServicio(IServicio) : void
+}
+
+interface EstadoReserva {
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
+}
+
+class Pendiente implements EstadoReserva {
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
+}
+
+class Confirmada implements EstadoReserva {
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
+}
+
+class Cancelada implements EstadoReserva {
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
+}
+
+class Completada implements EstadoReserva {
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
 }
 
 class Reserva extends EntidadBase {
     - Cliente : Usuario
-    - Servicio : Servicio
-    - Estado : Enum { PENDIENTE, CONFIRMADA, CANCELADA, COMPLETADA }
+    - Servicio : ServicioReservable
+    - estado : EstadoReserva
     - FechaReserva : Datetime
-    - Competencia : Competencia
-    + ConfirmarReserva() : void
-    + CancelarReserva() : void
-    + FinalizarReserva() : void
+    + setEstado(estado: EstadoReserva) : void
+    + confirmar() : void
+    + cancelar() : void
+    + completar() : void
 }
 
-Servicio "1" -- "0..*" CategoriaServicio : pertenece_a
-Reserva "1" -- "1" Servicio : incluye
+ServicioReservable "1" -- "0..*" CategoriaServicio : pertenece_a
+Reserva "1" -- "1" ServicioReservable : incluye
 Reserva "1" -- "1" Usuario : realizada_por
-Reserva "1" -- "0..1" Competencia : organiza
+Reserva "1" -- "1" EstadoReserva : utiliza_estado
 
-' === Pagos y Procesamiento ===
+' === Pagos ===
 interface IPago {
     + ProcesarPago(monto: Float) : bool
     + ReembolsarPago() : bool
@@ -171,62 +280,95 @@ Reserva "1" -- "1" SistemaDePagos : procesa
 class Equipo extends EntidadBase {
     - Nombre : String
     - Miembros : List<Usuario>
+    - Lider : Usuario
     + AgregarMiembro(Usuario) : void
     + RemoverMiembro(Usuario) : void
     + CambiarLider(Usuario) : void
 }
 
 class Competencia extends EntidadBase {
-    - Nombre : String
     - Equipos : List<Equipo>
+    - LiderCreador : Usuario
+    - Estado : Enum { ABIERTA, EN_PROGRESO, FINALIZADA }
     + RegistrarEquipo(Equipo) : void
     + BuscarRival(Equipo) : Reserva
+    + ElegirRival(Equipo) : void
 }
 
 Equipo "1" -- "0..*" Usuario : incluye
 Competencia "1" -- "0..*" Equipo : organiza
-Competencia "1" -- "0..*" Reserva : incluye
+Competencia "1" -- "1" Reserva : relacionada
 
-' === Recompensas y Feedback ===
-class Recompensa extends EntidadBase {
-    - Nombre : String
-    - PuntosRequeridos : int
-    + Canjear(Usuario) : void
+' === Repositorios ===
+interface IRepositorio<T> {
+    + Guardar(entidad: T) : void
+    + Actualizar(entidad: T) : void
+    + Eliminar(entidad: T) : void
+    + ObtenerPorID(id: UUID) : T
+    + ObtenerTodos() : List<T>
 }
 
-class Feedback extends EntidadBase {
-    - Usuario : Usuario
-    - Comentario : String
-    - Calificacion : int
-    + Registrar() : void
+class UsuarioRepositorio implements IRepositorio<Usuario> {
+    + Guardar(entidad: Usuario) : void
+    + Actualizar(entidad: Usuario) : void
+    + Eliminar(entidad: Usuario) : void
+    + ObtenerPorID(id: UUID) : Usuario
+    + ObtenerTodos() : List<Usuario>
 }
 
-Usuario "1" -- "0..*" Recompensa : obtiene
-Usuario "1" -- "0..*" Feedback : deja
-
-' === Historial de Actividades del Usuario ===
-class ActividadUsuario extends EntidadBase {
-    - Usuario : Usuario
-    - TipoActividad : Enum { RESERVA, MENSAJE, RECOMPENSA, FEEDBACK }
-    - Detalle : String
-    - Fecha : Datetime
-    + RegistrarActividad() : void
+class ReservaRepositorio implements IRepositorio<Reserva> {
+    + Guardar(entidad: Reserva) : void
+    + Actualizar(entidad: Reserva) : void
+    + Eliminar(entidad: Reserva) : void
+    + ObtenerPorID(id: UUID) : Reserva
+    + ObtenerTodos() : List<Reserva>
 }
 
-Usuario "1" -- "0..*" ActividadUsuario : registra
-
-' === Mensajes Privados ===
-class MensajePrivado extends EntidadBase {
-    - Emisor : Usuario
-    - Receptor : Usuario
-    - Contenido : String
-    - Estado : Enum { ENVIADO, LEIDO, ELIMINADO }
-    - FechaEnvio : Datetime
-    + EnviarMensaje() : void
-    + CambiarEstado(nuevoEstado: Estado) : void
-    + MarcarComoLeido() : void
+class CompetenciaRepositorio implements IRepositorio<Competencia> {
+    + Guardar(entidad: Competencia) : void
+    + Actualizar(entidad: Competencia) : void
+    + Eliminar(entidad: Competencia) : void
+    + ObtenerPorID(id: UUID) : Competencia
+    + ObtenerTodos() : List<Competencia>
 }
 
-Usuario "1" -- "0..*" MensajePrivado : envia_recibe
+' === Servicios ===
+interface IServicio<T> {
+    + Crear(entidad: T) : void
+    + Actualizar(entidad: T) : void
+    + Eliminar(entidad: T) : void
+    + ObtenerPorID(id: UUID) : T
+    + ObtenerTodos() : List<T>
+}
+
+class UsuarioServicio implements IServicio<Usuario> {
+    - repositorio : UsuarioRepositorio
+    + Crear(entidad: Usuario) : void
+    + Actualizar(entidad: Usuario) : void
+    + Eliminar(entidad: Usuario) : void
+    + ObtenerPorID(id: UUID) : Usuario
+    + ObtenerTodos() : List<Usuario>
+}
+
+class ReservaServicio implements IServicio<Reserva> {
+    - repositorio : ReservaRepositorio
+    + Crear(entidad: Reserva) : void
+    + Actualizar(entidad: Reserva) : void
+    + Eliminar(entidad: Reserva) : void
+    + ObtenerPorID(id: UUID) : Reserva
+    + ObtenerTodos() : List<Reserva>
+}
+
+class CompetenciaServicio implements IServicio<Competencia> {
+    - repositorio : CompetenciaRepositorio
+    + Crear(entidad: Competencia) : void
+    + Actualizar(entidad: Competencia) : void
+    + Eliminar(entidad: Competencia) : void
+    + ObtenerPorID(id: UUID) : Competencia
+    + ObtenerTodos() : List<Competencia>
+}
 
 @enduml
+``
+message.txt
+9 KB

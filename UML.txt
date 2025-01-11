@@ -83,6 +83,7 @@ class Notificacion extends EntidadBase implements INotificable {
     - Mensaje : String
     - UsuarioDestino : Usuario
     - Canal : CanalNotificacion
+    - Prioridad : Enum { ALTA, MEDIA, BAJA }
     + EnviarNotificacion(titulo: String, mensaje: String) : void
 }
 
@@ -92,12 +93,18 @@ Usuario "1" -- "0..*" CanalNotificacion : usa
 ' === Sistema de Configuración del Usuario ===
 class ConfiguracionUsuario extends EntidadBase {
     - Usuario : Usuario
-    - PreferenciasNotificacion : Map<CanalNotificacion, Boolean>
-    + ConfigurarPreferencia(canal: CanalNotificacion, habilitar: Boolean) : void
-    + ObtenerPreferencias() : Map<CanalNotificacion, Boolean>
+    - PreferenciasNotificacion : ConfiguracionNotificacionesUsuario
+    - ConfiguracionPrivacidad : ConfiguracionPrivacidadUsuario
+    + ObtenerConfiguraciones() : Map<String, Object>
 }
 
-class ConfiguracionPreferenciasUsuario extends EntidadBase {
+class ConfiguracionNotificacionesUsuario extends EntidadBase {
+    - CanalesActivos : Map<CanalNotificacion, Boolean>
+    + ConfigurarNotificacion(canal: CanalNotificacion, habilitar: Boolean) : void
+    + ObtenerCanalesActivos() : Map<CanalNotificacion, Boolean>
+}
+
+class ConfiguracionPrivacidadUsuario extends EntidadBase {
     - PermitirMensajesPrivadosAmigos : Boolean
     - InformacionPublica : Map<String, Boolean> "(e.g., EmailVisible, TelefonoVisible)"
     + ConfigurarPreferenciaMensajes(habilitar: Boolean) : void
@@ -105,7 +112,8 @@ class ConfiguracionPreferenciasUsuario extends EntidadBase {
 }
 
 Usuario "1" -- "1" ConfiguracionUsuario : tiene
-Usuario "1" -- "1" ConfiguracionPreferenciasUsuario : gestiona
+ConfiguracionUsuario "1" -- "1" ConfiguracionNotificacionesUsuario : gestiona_notificaciones
+ConfiguracionUsuario "1" -- "1" ConfiguracionPrivacidadUsuario : gestiona_privacidad
 
 ' === Reservas y Servicios ===
 interface IReservable {
@@ -133,6 +141,7 @@ class Reserva extends EntidadBase {
     - Servicio : Servicio
     - Estado : Enum { PENDIENTE, CONFIRMADA, CANCELADA, COMPLETADA }
     - FechaReserva : Datetime
+    - Competencia : Competencia
     + ConfirmarReserva() : void
     + CancelarReserva() : void
     + FinalizarReserva() : void
@@ -141,6 +150,7 @@ class Reserva extends EntidadBase {
 Servicio "1" -- "0..*" CategoriaServicio : pertenece_a
 Reserva "1" -- "1" Servicio : incluye
 Reserva "1" -- "1" Usuario : realizada_por
+Reserva "1" -- "0..1" Competencia : organiza
 
 ' === Pagos y Procesamiento ===
 interface IPago {
@@ -170,11 +180,12 @@ class Competencia extends EntidadBase {
     - Nombre : String
     - Equipos : List<Equipo>
     + RegistrarEquipo(Equipo) : void
-    + CalcularPuntaje() : void
+    + BuscarRival(Equipo) : Reserva
 }
 
 Equipo "1" -- "0..*" Usuario : incluye
 Competencia "1" -- "0..*" Equipo : organiza
+Competencia "1" -- "0..*" Reserva : incluye
 
 ' === Recompensas y Feedback ===
 class Recompensa extends EntidadBase {
@@ -193,14 +204,27 @@ class Feedback extends EntidadBase {
 Usuario "1" -- "0..*" Recompensa : obtiene
 Usuario "1" -- "0..*" Feedback : deja
 
+' === Historial de Actividades del Usuario ===
+class ActividadUsuario extends EntidadBase {
+    - Usuario : Usuario
+    - TipoActividad : Enum { RESERVA, MENSAJE, RECOMPENSA, FEEDBACK }
+    - Detalle : String
+    - Fecha : Datetime
+    + RegistrarActividad() : void
+}
+
+Usuario "1" -- "0..*" ActividadUsuario : registra
+
 ' === Mensajes Privados ===
 class MensajePrivado extends EntidadBase {
     - Emisor : Usuario
     - Receptor : Usuario
     - Contenido : String
     - Estado : Enum { ENVIADO, LEIDO, ELIMINADO }
+    - FechaEnvio : Datetime
     + EnviarMensaje() : void
     + CambiarEstado(nuevoEstado: Estado) : void
+    + MarcarComoLeido() : void
 }
 
 Usuario "1" -- "0..*" MensajePrivado : envia_recibe

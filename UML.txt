@@ -1,0 +1,188 @@
+@startuml
+' === Entidades Base ===
+abstract class EntidadBase {
+    - ID : UUID
+    - FechaCreacion : Datetime
+    - FechaActualizacion : Datetime
+    + ActualizarTiempos() : void
+}
+
+' === Sistema de Configuración Global ===
+interface IConfiguracion {
+    + ObtenerConfiguracion(key: String) : Object
+    + EstablecerConfiguracion(key: String, value: Object) : void
+}
+
+class ConfiguracionGlobal implements IConfiguracion {
+    - Configuraciones : Map<String, Object>
+    + ObtenerConfiguracion(key: String) : Object
+    + EstablecerConfiguracion(key: String, value: Object) : void
+}
+
+' === Usuarios, Roles y Permisos ===
+interface IAutenticable {
+    + Login() : void
+    + Logout() : void
+}
+
+class Usuario extends EntidadBase implements IAutenticable {
+    - Nombre : String
+    - Apellido : String
+    - Email : String
+    - Telefono : String
+    - NotificacionesHabilitadas : Boolean
+    - CanalesNotificacion : List<CanalNotificacion>
+    - Roles : List<Rol>
+    + Login() : void
+    + Logout() : void
+    + CambiarPassword() : void
+    + ConfigurarNotificacion(canal: CanalNotificacion, habilitar: Boolean) : void
+}
+
+class Rol extends EntidadBase {
+    - Nombre : String
+    - Permisos : List<Permiso>
+    + AsignarPermiso(Permiso) : void
+    + RemoverPermiso(Permiso) : void
+}
+
+class Permiso {
+    - Codigo : String
+    - Descripcion : String
+    + EsValido() : bool
+}
+
+Usuario "1" -- "0..*" Rol : asignado_a
+Rol "1" -- "0..*" Permiso : contiene
+
+' === Notificaciones y Mensajes ===
+interface INotificable {
+    + EnviarNotificacion(titulo: String, mensaje: String) : void
+}
+
+abstract class CanalNotificacion {
+    - Nombre : String
+    + Enviar(titulo: String, mensaje: String, usuario: Usuario) : void
+}
+
+class NotificacionSistema extends CanalNotificacion {
+    + Enviar(titulo: String, mensaje: String, usuario: Usuario) : void
+}
+
+class NotificacionEmail extends CanalNotificacion {
+    + Enviar(titulo: String, mensaje: String, usuario: Usuario) : void
+}
+
+class NotificacionWhatsApp extends CanalNotificacion {
+    + Enviar(titulo: String, mensaje: String, usuario: Usuario) : void
+}
+
+class Notificacion extends EntidadBase implements INotificable {
+    - Titulo : String
+    - Mensaje : String
+    - UsuarioDestino : Usuario
+    - Canal : CanalNotificacion
+    + EnviarNotificacion(titulo: String, mensaje: String) : void
+}
+
+Usuario "1" -- "0..*" Notificacion : recibe
+Usuario "1" -- "0..*" CanalNotificacion : usa
+
+' === Sistema de Configuración del Usuario ===
+class ConfiguracionUsuario extends EntidadBase {
+    - Usuario : Usuario
+    - PreferenciasNotificacion : Map<CanalNotificacion, Boolean>
+    + ConfigurarPreferencia(canal: CanalNotificacion, habilitar: Boolean) : void
+    + ObtenerPreferencias() : Map<CanalNotificacion, Boolean>
+}
+
+Usuario "1" -- "1" ConfiguracionUsuario : tiene
+
+' === Reservas y Servicios ===
+interface IReservable {
+    + CrearReserva() : Reserva
+    + CancelarReserva() : void
+}
+
+class Servicio extends EntidadBase implements IReservable {
+    - Nombre : String
+    - Descripcion : String
+    - PrecioBase : Float
+    + CrearReserva() : Reserva
+    + CancelarReserva() : void
+}
+
+class CategoriaServicio extends EntidadBase {
+    - Nombre : String
+    - Servicios : List<Servicio>
+    + AgregarServicio(Servicio) : void
+    + RemoverServicio(Servicio) : void
+}
+
+class Reserva extends EntidadBase {
+    - Cliente : Usuario
+    - Servicio : Servicio
+    - Estado : Enum { PENDIENTE, CONFIRMADA, CANCELADA, COMPLETADA }
+    - FechaReserva : Datetime
+    + ConfirmarReserva() : void
+    + CancelarReserva() : void
+    + FinalizarReserva() : void
+}
+
+Servicio "1" -- "0..*" CategoriaServicio : pertenece_a
+Reserva "1" -- "1" Servicio : incluye
+Reserva "1" -- "1" Usuario : realizada_por
+
+' === Pagos y Procesamiento ===
+interface IPago {
+    + ProcesarPago(monto: Float) : bool
+    + ReembolsarPago() : bool
+}
+
+class SistemaDePagos implements IPago {
+    - MetodoPago : Enum { Efectivo, MercadoPago }
+    - Monto : Float
+    + ProcesarPago(monto: Float) : bool
+    + ReembolsarPago() : bool
+}
+
+Reserva "1" -- "1" SistemaDePagos : procesa
+
+' === Equipos y Competencias ===
+class Equipo extends EntidadBase {
+    - Nombre : String
+    - Miembros : List<Usuario>
+    + AgregarMiembro(Usuario) : void
+    + RemoverMiembro(Usuario) : void
+    + CambiarLider(Usuario) : void
+}
+
+class Competencia extends EntidadBase {
+    - Nombre : String
+    - Equipos : List<Equipo>
+    + RegistrarEquipo(Equipo) : void
+    + CalcularPuntaje() : void
+}
+
+Equipo "1" -- "0..*" Usuario : incluye
+Competencia "1" -- "0..*" Equipo : organiza
+
+
+' === Recompensas y Feedback ===
+class Recompensa extends EntidadBase {
+    - Nombre : String
+    - PuntosRequeridos : int
+    + Canjear(Usuario) : void
+}
+
+class Feedback extends EntidadBase {
+    - Usuario : Usuario
+    - Comentario : String
+    - Calificacion : int
+    + Registrar() : void
+}
+
+Usuario "1" -- "0..*" Recompensa : obtiene
+Usuario "1" -- "0..*" Feedback : deja
+
+@enduml

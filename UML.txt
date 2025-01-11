@@ -33,6 +33,7 @@ class Usuario extends EntidadBase implements IAutenticable {
     - NotificacionesHabilitadas : Boolean
     - CanalesNotificacion : List<CanalNotificacion>
     - Roles : List<Rol>
+    - ConfiguracionPreferencias : ConfiguracionPreferenciasUsuario
     + Login() : void
     + Logout() : void
     + CambiarPassword() : void
@@ -96,7 +97,15 @@ class ConfiguracionUsuario extends EntidadBase {
     + ObtenerPreferencias() : Map<CanalNotificacion, Boolean>
 }
 
+class ConfiguracionPreferenciasUsuario extends EntidadBase {
+    - PermitirMensajesPrivadosAmigos : Boolean
+    - InformacionPublica : Map<String, Boolean> "(e.g., EmailVisible, TelefonoVisible)"
+    + ConfigurarPreferenciaMensajes(habilitar: Boolean) : void
+    + ConfigurarInformacionPublica(key: String, habilitar: Boolean) : void
+}
+
 Usuario "1" -- "1" ConfiguracionUsuario : tiene
+Usuario "1" -- "1" ConfiguracionPreferenciasUsuario : gestiona
 
 ' === Reservas y Servicios ===
 interface IReservable {
@@ -167,7 +176,6 @@ class Competencia extends EntidadBase {
 Equipo "1" -- "0..*" Usuario : incluye
 Competencia "1" -- "0..*" Equipo : organiza
 
-
 ' === Recompensas y Feedback ===
 class Recompensa extends EntidadBase {
     - Nombre : String
@@ -184,5 +192,17 @@ class Feedback extends EntidadBase {
 
 Usuario "1" -- "0..*" Recompensa : obtiene
 Usuario "1" -- "0..*" Feedback : deja
+
+' === Mensajes Privados ===
+class MensajePrivado extends EntidadBase {
+    - Emisor : Usuario
+    - Receptor : Usuario
+    - Contenido : String
+    - Estado : Enum { ENVIADO, LEIDO, ELIMINADO }
+    + EnviarMensaje() : void
+    + CambiarEstado(nuevoEstado: Estado) : void
+}
+
+Usuario "1" -- "0..*" MensajePrivado : envia_recibe
 
 @enduml

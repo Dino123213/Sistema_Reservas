@@ -70,19 +70,19 @@ interface INotificable {
 abstract class CanalNotificacion {
     - Nombre : String
     + Configurar(canal: CanalNotificacion, parametros: Map<String, Object>) : void
-    + Enviar(titulo: String, mensaje: String, usuario: Usuario) : void
+    + Enviar(titulo: String, mensaje: String, destino: Object) : void
 }
 
 class NotificacionSistema extends CanalNotificacion {
-    + Enviar(titulo: String, mensaje: String, usuario: Usuario) : void
+    + Enviar(titulo: String, mensaje: String, destino: Object) : void
 }
 
 class NotificacionEmail extends CanalNotificacion {
-    + Enviar(titulo: String, mensaje: String, usuario: Usuario) : void
+    + Enviar(titulo: String, mensaje: String, destino: Object) : void
 }
 
 class NotificacionWhatsApp extends CanalNotificacion {
-    + Enviar(titulo: String, mensaje: String, usuario: Usuario) : void
+    + Enviar(titulo: String, mensaje: String, destino: Object) : void
 }
 
 class Notificacion extends EntidadBase implements INotificable {
@@ -94,25 +94,124 @@ class Notificacion extends EntidadBase implements INotificable {
     + EnviarNotificacion(titulo: String, mensaje: String) : void
 }
 
-class GestorEventos {
-    - Suscriptores : List<INotificable>
-    + Suscribir(subscriptor: INotificable) : void
-    + Desuscribir(subscriptor: INotificable) : void
-    + Notificar(titulo: String, mensaje: String) : void
+class GestorNotificaciones {
+    - Canales : List<CanalNotificacion>
+    + RegistrarCanal(canal: CanalNotificacion) : void
+    + EnviarNotificacion(titulo: String, mensaje: String, usuario: Usuario, prioridad: Enum) : void
 }
 
-class ValidadorNotificaciones implements IValidador {
-    + Validar(entidad: Object) : bool
+interface IValidadorNotificacion {
+    + Validar(notificacion: Notificacion) : bool
 }
 
-interface IValidador {
-    + Validar(entidad: Object) : bool
+class ValidadorNotificacion implements IValidadorNotificacion {
+    + Validar(notificacion: Notificacion) : bool
 }
 
-Usuario "1" -- "0..*" Notificacion : recibe
-Usuario "1" -- "0..*" CanalNotificacion : usa
-GestorEventos "1" -- "0..*" INotificable : gestiona
-Notificacion "1" -- "1" ValidadorNotificaciones : valida
+Notificacion "1" -- "1" CanalNotificacion : usa
+Notificacion "1" -- "1" Usuario : enviada_a
+GestorNotificaciones "1" -- "0..*" CanalNotificacion : gestiona
+GestorNotificaciones "1" -- "1" Notificacion : procesa
+ValidadorNotificacion "1" -- "1" Notificacion : valida
+
+
+' === Feedback ===
+class Feedback extends EntidadBase {
+    - Usuario : Usuario
+    - Comentario : String
+    - Calificacion : int
+    + Registrar() : void
+}
+
+class ValidadorFeedback implements IValidador {
+    + Validar(entidad: Feedback) : bool
+}
+
+Feedback "1" -- "1" ValidadorFeedback : valida
+Usuario "1" -- "0..*" Feedback : deja
+
+'=== Historial de Actividades del Usuario ===
+
+class ActividadUsuario extends EntidadBase {
+    - Usuario : Usuario
+    - TipoActividad : TipoActividadUsuario
+    - Detalle : String
+    - Duracion : Float "(en minutos)"
+    - Fecha : Datetime
+    + RegistrarActividad() : void
+    + CambiarTipoActividad(nuevoTipo : TipoActividadUsuario) : void
+    + ObtenerContexto() : Map<String, Object>
+}
+
+class EstadisticasUsuario extends EntidadBase {
+    - Usuario : Usuario
+    - TotalActividades : int
+    - ActividadMasFrecuente : TipoActividadUsuario
+    - TiempoPromedioPorActividad : Float "(en minutos)"
+    - ActividadesPorTipo : Map<TipoActividadUsuario, int>
+    + ActualizarEstadisticas(actividad : ActividadUsuario) : void
+    + ObtenerResumen() : Map<String, Object>
+}
+
+interface TipoActividadUsuario {
+    + ProcesarActividad(actividad : ActividadUsuario) : void
+    + ObtenerDescripcion() : String
+}
+
+class ReservaActividad implements TipoActividadUsuario {
+    + ProcesarActividad(actividad : ActividadUsuario) : void
+    + ObtenerDescripcion() : String
+}
+
+class MensajeActividad implements TipoActividadUsuario {
+    + ProcesarActividad(actividad : ActividadUsuario) : void
+    + ObtenerDescripcion() : String
+}
+
+class FeedbackActividad implements TipoActividadUsuario {
+    + ProcesarActividad(actividad : ActividadUsuario) : void
+    + ObtenerDescripcion() : String
+}
+
+class TipoActividadUsuarioFactory {
+    + CrearTipoActividad(tipo : String) : TipoActividadUsuario
+}
+
+ActividadUsuario "1" -- "1" EstadisticasUsuario : actualiza
+Usuario "1" -- "0..*" ActividadUsuario : registra
+Usuario "1" -- "1" EstadisticasUsuario : tiene
+ActividadUsuario "1" -- "1" TipoActividadUsuario : tiene_tipo
+
+
+' === Mensajes Privados ===
+interface EstadoMensaje {
+    + CambiarEstado(mensaje: MensajePrivado, nuevoEstado: EstadoMensaje) : void
+}
+
+class Enviado implements EstadoMensaje {
+    + CambiarEstado(mensaje: MensajePrivado, nuevoEstado: EstadoMensaje) : void
+}
+
+class Leido implements EstadoMensaje {
+    + CambiarEstado(mensaje: MensajePrivado, nuevoEstado: EstadoMensaje) : void
+}
+
+class Eliminado implements EstadoMensaje {
+    + CambiarEstado(mensaje: MensajePrivado, nuevoEstado: EstadoMensaje) : void
+}
+
+class MensajePrivado extends EntidadBase {
+    - Emisor : Usuario
+    - Receptor : Usuario
+    - Contenido : String
+    - Estado : EstadoMensaje
+    + EnviarMensaje() : void
+    + CambiarEstado(nuevoEstado: EstadoMensaje) : void
+    + MarcarComoLeido() : void
+}
+
+Usuario "1" -- "0..*" MensajePrivado : envia_recibe
+MensajePrivado "1" -- "1" EstadoMensaje : tiene_estado
 
 ' === Configuración del Usuario ===
 class ConfiguracionUsuario extends EntidadBase {
@@ -254,6 +353,15 @@ interface IRepositorio<T> {
     + ObtenerTodos() : List<T>
 }
 
+class EntidadBaseRepositorio implements IRepositorio<EntidadBase> {
+    + Guardar(entidad: EntidadBase) : void
+    + Actualizar(entidad: EntidadBase) : void
+    + Eliminar(entidad: EntidadBase) : void
+    + ObtenerPorID(id: UUID) : EntidadBase
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<EntidadBase>
+    + ObtenerTodos() : List<EntidadBase>
+}
+
 class UsuarioRepositorio implements IRepositorio<Usuario> {
     + Guardar(entidad: Usuario) : void
     + Actualizar(entidad: Usuario) : void
@@ -278,6 +386,131 @@ class CompetenciaRepositorio implements IRepositorio<Competencia> {
     + ObtenerTodos() : List<Competencia>
 }
 
+class EquipoRepositorio implements IRepositorio<Equipo> {
+    + Guardar(entidad: Equipo) : void
+    + Actualizar(entidad: Equipo) : void
+    + Eliminar(entidad: Equipo) : void
+    + ObtenerPorID(id: UUID) : Equipo
+    + ObtenerTodos() : List<Equipo>
+}
+
+class MensajePrivadoRepositorio implements IRepositorio<MensajePrivado> {
+    + Guardar(entidad: MensajePrivado) : void
+    + Actualizar(entidad: MensajePrivado) : void
+    + Eliminar(entidad: MensajePrivado) : void
+    + ObtenerPorID(id: UUID) : MensajePrivado
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<MensajePrivado>
+}
+
+class ActividadUsuarioRepositorio implements IRepositorio<ActividadUsuario> {
+    + Guardar(entidad: ActividadUsuario) : void
+    + Actualizar(entidad: ActividadUsuario) : void
+    + Eliminar(entidad: ActividadUsuario) : void
+    + ObtenerPorID(id: UUID) : ActividadUsuario
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<ActividadUsuario>
+    + ObtenerTodos() : List<ActividadUsuario>
+}
+
+class EstadisticaUsuarioRepositorio implements IRepositorio<EstadisticaUsuario> {
+    + Guardar(entidad: EstadisticaUsuario) : void
+    + Actualizar(entidad: EstadisticaUsuario) : void
+    + Eliminar(entidad: EstadisticaUsuario) : void
+    + ObtenerPorID(id: UUID) : EstadisticaUsuario
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<EstadisticasUsuario>
+    + ObtenerTodos() : List<EstadisticaUsuario>
+}
+
+class ConfiguracionGlobalRepositorio implements IRepositorio<ConfiguracionGlobal> {
+    + Guardar(entidad: ConfiguracionGlobal) : void
+    + Actualizar(entidad: ConfiguracionGlobal) : void
+    + Eliminar(entidad: ConfiguracionGlobal) : void
+    + ObtenerPorID(id: UUID) : ConfiguracionGlobal
+    + ObtenerTodos() : List<ConfiguracionGlobal>
+}
+
+class RolRepositorio implements IRepositorio<Rol> {
+    + Guardar(entidad: Rol) : void
+    + Actualizar(entidad: Rol) : void
+    + Eliminar(entidad: Rol) : void
+    + ObtenerPorID(id: UUID) : Rol
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<Rol>
+    + ObtenerTodos() : List<Rol>
+}
+
+class PermisoRepositorio implements IRepositorio<Permiso> {
+    + Guardar(entidad: Permiso) : void
+    + Actualizar(entidad: Permiso) : void
+    + Eliminar(entidad: Permiso) : void
+    + ObtenerPorID(id: UUID) : Permiso
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<Permiso>
+    + ObtenerTodos() : List<Permiso>
+}
+
+class NotificacionRepositorio implements IRepositorio<Notificacion> {
+    + Guardar(entidad: Notificacion) : void
+    + Actualizar(entidad: Notificacion) : void
+    + Eliminar(entidad: Notificacion) : void
+    + ObtenerPorID(id: UUID) : Notificacion
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<Notificacion>
+    + ObtenerTodos() : List<Notificacion>
+}
+
+class FeedbackRepositorio implements IRepositorio<Feedback> { 
+    + Guardar(entidad: Feedback) : void
+    + Actualizar(entidad: Feedback) : void
+    + Eliminar(entidad: Feedback) : void
+    + ObtenerPorID(id: UUID) : Feedback
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<Feedback>
+    + ObtenerTodos() : List<Feedback>
+}
+
+class ConfiguracionUsuarioRepositorio implements IRepositorio<ConfiguracionUsuario> {
+    + Guardar(entidad: ConfiguracionUsuario) : void
+    + Actualizar(entidad: ConfiguracionUsuario) : void
+    + Eliminar(entidad: ConfiguracionUsuario) : void
+    + ObtenerPorID(id: UUID) : ConfiguracionUsuario
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<ConfiguracionUsuario>
+}
+
+class ConfiguracionNotificacionesUsuarioRepositorio implements IRepositorio<ConfiguracionNotificacionesUsuario> {
+    + Guardar(entidad: ConfiguracionNotificacionesUsuario) : void
+    + Actualizar(entidad: ConfiguracionNotificacionesUsuario) : void
+    + Eliminar(entidad: ConfiguracionNotificacionesUsuario) : void
+    + ObtenerPorID(id: UUID) : ConfiguracionNotificacionesUsuario
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<ConfiguracionNotificacionesUsuario>
+}
+
+class ConfiguracionPrivacidadUsuarioRepositorio implements IRepositorio<ConfiguracionPrivacidadUsuario> {
+    + Guardar(entidad: ConfiguracionPrivacidadUsuario) : void
+    + Actualizar(entidad: ConfiguracionPrivacidadUsuario) : void
+    + Eliminar(entidad: ConfiguracionPrivacidadUsuario) : void
+    + ObtenerPorID(id: UUID) : ConfiguracionPrivacidadUsuario
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<ConfiguracionPrivacidadUsuario>
+}
+
+class ServicioReservableRepositorio implements IRepositorio<ServicioReservable> {
+    + Guardar(entidad: ServicioReservable) : void
+    + Actualizar(entidad: ServicioReservable) : void
+    + Eliminar(entidad: ServicioReservable) : void
+    + ObtenerPorID(id: UUID) : ServicioReservable
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<ServicioReservable>
+}
+
+class CategoriaServicioRepositorio implements IRepositorio<CategoriaServicio> {
+    + Guardar(entidad: CategoriaServicio) : void
+    + Actualizar(entidad: CategoriaServicio) : void
+    + Eliminar(entidad: CategoriaServicio) : void
+    + ObtenerPorID(id: UUID) : CategoriaServicio
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<CategoriaServicio>
+}
+
+class SistemaDePagosRepositorio implements IRepositorio<SistemaDePagos> {
+    + Guardar(entidad: SistemaDePagos) : void
+    + Actualizar(entidad: SistemaDePagos) : void
+    + Eliminar(entidad: SistemaDePagos) : void
+    + ObtenerPorID(id: UUID) : SistemaDePagos
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<SistemaDePagos>
+}
 ' === Servicios ===
 interface IServicio<T> {
     + Crear(entidad: T) : void
@@ -313,5 +546,145 @@ class CompetenciaServicio implements IServicio<Competencia> {
     + ObtenerPorID(id: UUID) : Competencia
     + ObtenerTodos() : List<Competencia>
 }
+
+class MensajePrivadoServicio implements IServicio<MensajePrivado> {
+    - repositorio : MensajePrivadoRepositorio
+    + Crear(entidad: MensajePrivado) : void
+    + Actualizar(entidad : MensajePrivado ) : void
+    + Eliminar(entidad: MensajePrivado) : void
+    + ObtenerPorID(id: UUID) : MensajePrivado
+    + ObtenerTodos() : List<MensajePrivado>
+}
+
+class ActividadUsuarioServicio implements IServicio<ActividadUsuario> {
+    - repositorio : ActividadUsuarioRepositorio
+    - estadisticasServicio : EstadisticasUsuarioServicio
+    + Crear(entidad: ActividadUsuario) : void
+    + Actualizar(entidad: ActividadUsuario) : void
+    + Eliminar(entidad: ActividadUsuario) : void
+    + ObtenerPorID(id: UUID) : ActividadUsuario
+    + ObtenerTodos() : List<ActividadUsuario>
+    + RegistrarActividad(actividad: ActividadUsuario) : void
+}
+
+class EstadisticasUsuarioServicio implements IServicio<EstadisticasUsuario> {
+    - repositorio : EstadisticasUsuarioRepositorio
+    + Crear(entidad: EstadisticasUsuario) : void
+    + Actualizar(entidad: EstadisticasUsuario) : void
+    + Eliminar(entidad: EstadisticasUsuario) : void
+    + ObtenerPorID(id: UUID) : EstadisticasUsuario
+    + ObtenerTodos() : List<EstadisticasUsuario>
+    + ActualizarEstadisticas(actividad: ActividadUsuario) : void
+}
+
+class EntidadBaseServicio implements IServicio<EntidadBase> {
+    - repositorio : EntidadBaseRepositorio
+    + Crear(entidad: EntidadBase) : void
+    + Actualizar(entidad: EntidadBase) : void
+    + Eliminar(entidad: EntidadBase) : void
+    + ObtenerPorID(id: UUID) : EntidadBase
+    + ObtenerTodos() : List<EntidadBase>
+}
+
+class EquipoServicio implements IServicio<Equipo> {
+    - repositorio : EquipoRepositorio
+    + Crear(entidad: Equipo) : void
+    + Actualizar(entidad: Equipo) : void
+    + Eliminar(entidad: Equipo) : void
+    + ObtenerPorID(id: UUID) : Equipo
+    + ObtenerTodos() : List<Equipo>
+}
+
+class ConfiguracionGlobalServicio implements IServicio<ConfiguracionGlobal> {
+    - repositorio : ConfiguracionGlobalRepositorio
+    + Crear(entidad: ConfiguracionGlobal) : void
+    + Actualizar(entidad: ConfiguracionGlobal) : void
+    + Eliminar(entidad: ConfiguracionGlobal) : void
+    + ObtenerPorID(id: UUID) : ConfiguracionGlobal
+    + ObtenerTodos() : List<ConfiguracionGlobal>
+}
+
+class RolServicio implements IServicio<Rol> {
+    - repositorio : RolRepositorio
+    + Crear(entidad: Rol) : void
+    + Actualizar(entidad: Rol) : void
+    + Eliminar(entidad: Rol) : void
+    + ObtenerPorID(id: UUID) : Rol
+    + ObtenerTodos() : List<Rol>
+}
+
+class PermisoServicio implements IServicio<Permiso> {
+    - repositorio : PermisoRepositorio
+    + Crear(entidad: Permiso) : void
+    + Actualizar(entidad: Permiso) : void
+    + Eliminar(entidad: Permiso) : void
+    + ObtenerPorID(id: UUID) : Permiso
+    + ObtenerTodos() : List<Permiso>
+}
+
+class NotificacionServicio implements IServicio<Notificacion> {
+    - repositorio : NotificacionRepositorio
+    + Crear(entidad: Notificacion) : void
+    + Actualizar(entidad: Notificacion) : void
+    + Eliminar(entidad: Notificacion) : void
+    + ObtenerPorID(id: UUID) : Notificacion
+    + ObtenerTodos() : List<Notificacion>
+}
+
+class FeedbackServicio implements IServicio<Feedback> {
+    - repositorio : FeedbackRepositorio
+    + Crear(entidad: Feedback) : void
+    + Actualizar(entidad: Feedback) : void
+    + Eliminar(entidad: Feedback) : void
+    + ObtenerPorID(id: UUID) : Feedback
+    + ObtenerTodos() : List<Feedback>
+}
+
+class ConfiguracionNotificacionesUsuarioServicio implements IServicio<ConfiguracionNotificacionesUsuario> {
+    - repositorio : ConfiguracionNotificacionesUsuarioRepositorio
+    + Crear(entidad: ConfiguracionNotificacionesUsuario) : void
+    + Actualizar(entidad: ConfiguracionNotificacionesUsuario) : void
+    + Eliminar(entidad: ConfiguracionNotificacionesUsuario) : void
+    + ObtenerPorID(id: UUID) : ConfiguracionNotificacionesUsuario
+    + ObtenerTodos() : List<ConfiguracionNotificacionesUsuario>
+}
+
+class ConfiguracionPrivacidadUsuarioServicio implements IServicio<ConfiguracionPrivacidadUsuario> {
+    - repositorio : ConfiguracionPrivacidadUsuarioRepositorio
+    + Crear(entidad: ConfiguracionPrivacidadUsuario) : void
+    + Actualizar(entidad: ConfiguracionPrivacidadUsuario) : void
+    + Eliminar(entidad: ConfiguracionPrivacidadUsuario) : void
+    + ObtenerPorID(id: UUID) : ConfiguracionPrivacidadUsuario
+    + ObtenerTodos() : List<ConfiguracionPrivacidadUsuario>
+}
+
+class ServicioReservableServicio implements IServicio<ServicioReservable> {
+    - repositorio : ServicioReservableRepositorio
+    + Crear(entidad: ServicioReservable) : void
+    + Actualizar(entidad: ServicioReservable) : void
+    + Eliminar(entidad: ServicioReservable) : void
+    + ObtenerPorID(id: UUID) : ServicioReservable
+    + ObtenerTodos() : List<ServicioReservable>
+}
+
+class CategoriaServicioServicio implements IServicio<CategoriaServicio> {
+    - repositorio : CategoriaServicioRepositorio
+    + Crear(entidad: CategoriaServicio) : void
+    + Actualizar(entidad: CategoriaServicio) : void
+    + Eliminar(entidad: CategoriaServicio) : void
+    + ObtenerPorID(id: UUID) : CategoriaServicio
+    + ObtenerTodos() : List<CategoriaServicio>
+}
+
+class SistemaDePagosServicio implements IServicio<SistemaDePagos> {
+    - repositorio : SistemaDePagosRepositorio
+    + Crear(entidad: SistemaDePagos) : void
+    + Actualizar(entidad: SistemaDePagos) : void
+    + Eliminar(entidad: SistemaDePagos) : void
+    + ObtenerPorID(id: UUID) : SistemaDePagos
+    + ObtenerTodos() : List<SistemaDePagos>
+}
+
+ActividadUsuarioServicio "1" -- "1" EstadisticasUsuarioServicio : utiliza
 
 @enduml

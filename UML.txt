@@ -162,44 +162,44 @@ class CategoriaServicio extends EntidadBase {
 }
 
 interface EstadoReserva {
-    + confirmar() : void
-    + cancelar() : void
-    + completar() : void
+    + Confirmar() : void
+    + Cancelar() : void
+    + Completar() : void
 }
 
 class Pendiente implements EstadoReserva {
-    + confirmar() : void
-    + cancelar() : void
-    + completar() : void
+    + Confirmar() : void
+    + Cancelar() : void
+    + Completar() : void
 }
 
 class Confirmada implements EstadoReserva {
-    + confirmar() : void
-    + cancelar() : void
-    + completar() : void
+    + Confirmar() : void
+    + Cancelar() : void
+    + Completar() : void
 }
 
 class Cancelada implements EstadoReserva {
-    + confirmar() : void
-    + cancelar() : void
-    + completar() : void
+    + Confirmar() : void
+    + Cancelar() : void
+    + Completar() : void
 }
 
 class Completada implements EstadoReserva {
-    + confirmar() : void
-    + cancelar() : void
-    + completar() : void
+    + Confirmar() : void
+    + Cancelar() : void
+    + Completar() : void
 }
 
 class Reserva extends EntidadBase {
     - Cliente : Usuario
     - Servicio : ServicioReservable
-    - estado : EstadoReserva
+    - Estado : EstadoReserva
     - FechaReserva : Datetime
-    + setEstado(estado: EstadoReserva) : void
-    + confirmar() : void
-    + cancelar() : void
-    + completar() : void
+    + EstablecerEstado(estado: EstadoReserva) : void
+    + Confirmar() : void
+    + Cancelar() : void
+    + Completar() : void
 }
 
 ServicioReservable "1" -- "0..*" CategoriaServicio : pertenece_a

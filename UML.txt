@@ -29,6 +29,7 @@ class Usuario extends EntidadBase implements IAutenticable {
     - Apellido : String
     - Email : String
     - Telefono : String
+    - Sexo : Enum { Hombre, Mujer }
     - NotificacionesHabilitadas : Boolean
     - CanalesNotificacion : List<CanalNotificacion>
     - Roles : List<Rol>

@@ -1,22 +1,48 @@
 ' === Entidades Base ===
+
 abstract class EntidadBase {
     - ID : UUID
     - FechaCreacion : Datetime
     - FechaActualizacion : Datetime
+    - eventosDominio : List<EventoDominio>
     + ActualizarTiempos() : void
+    + AgregarEvento(evento: EventoDominio) : void
+    + ObtenerEventos() : List<EventoDominio>
+    + LimpiarEventos() : void
 }
 
+' Interfaz para Eventos de Dominio
+interface EventoDominio {
+    + ObtenerInformacion() : Map<String, Object>
+}
+
+' Ejemplo de un Evento de Dominio
+class EventoCreacion implements EventoDominio {
+    - timestamp : Datetime
+    - entidadID : UUID
+    + ObtenerInformacion() : Map<String, Object>
+}
+
+' Relación de la EntidadBase con los Eventos
+EntidadBase "1" -- "0..*" EventoDominio : genera
+
+
 ' === Sistema de Configuración Global ===
+
 interface IConfiguracion {
     + ObtenerConfiguracion(key: String) : Object
     + EstablecerConfiguracion(key: String, value: Object) : void
 }
 
 class ConfiguracionGlobal implements IConfiguracion {
+    - static instancia : ConfiguracionGlobal
     - Configuraciones : Map<String, Object>
+    - ConfiguracionGlobal() : private
+    + static ObtenerInstancia() : ConfiguracionGlobal
     + ObtenerConfiguracion(key: String) : Object
     + EstablecerConfiguracion(key: String, value: Object) : void
 }
+
 
 ' === Usuarios, Roles y Permisos ===
 interface IAutenticable {
@@ -37,6 +63,13 @@ class Usuario extends EntidadBase implements IAutenticable {
     + Logout() : void
     + CambiarPassword() : void
     + ConfigurarNotificacion(canal: CanalNotificacion, habilitar: Boolean) : void
+}
+
+' === Ejemplo de Evento para Usuario ===
+class UsuarioCreado implements EventoDominio {
+    - usuarioID : UUID
+    - timestamp : Datetime
+    + ObtenerInformacion() : Map<String, Object>
 }
 
 class Rol extends EntidadBase {
@@ -307,19 +340,46 @@ Reserva "1" -- "1" Usuario : realizada_por
 Reserva "1" -- "1" EstadoReserva : utiliza_estado
 
 ' === Pagos ===
-interface IPago {
+
+' Interfaz para Métodos de Pago
+interface MetodoPago {
     + ProcesarPago(monto: Float) : bool
-    + ReembolsarPago() : bool
+    + ReembolsarPago(monto: Float) : bool
 }
 
-class SistemaDePagos implements IPago {
-    - MetodoPago : Enum { Efectivo, MercadoPago }
-    - Monto : Float
+' Implementaciones de Métodos de Pago
+class PagoEfectivo implements MetodoPago {
     + ProcesarPago(monto: Float) : bool
-    + ReembolsarPago() : bool
+    + ReembolsarPago(monto: Float) : bool
 }
 
+class PagoMercadoPago implements MetodoPago {
+    + ProcesarPago(monto: Float) : bool
+    + ReembolsarPago(monto: Float) : bool
+}
+
+class PagoTarjetaCredito implements MetodoPago {
+    + ProcesarPago(monto: Float) : bool
+    + ReembolsarPago(monto: Float) : bool
+}
+
+' Sistema Central de Pagos
+class SistemaDePagos {
+    - static instancia : SistemaDePagos
+    - metodoActual : MetodoPago
+    + static ObtenerInstancia() : SistemaDePagos
+    + EstablecerMetodoPago(metodo: MetodoPago) : void
+    + ProcesarPago(monto: Float) : bool
+    + ReembolsarPago(monto: Float) : bool
+}
+
+' === Diagrama de Relaciones ===
 Reserva "1" -- "1" SistemaDePagos : procesa
+SistemaDePagos "1" -- "1" MetodoPago : utiliza
+MetodoPago <|.. PagoEfectivo
+MetodoPago <|.. PagoMercadoPago
+MetodoPago <|.. PagoTarjetaCredito
+
 
 ' === Equipos y Competencias ===
 class Equipo extends EntidadBase {

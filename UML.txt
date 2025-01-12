@@ -22,6 +22,40 @@ class EventoCreacion implements EventoDominio {
     - entidadID : UUID
     + ObtenerInformacion() : Map<String, Object>
 }
+' Nueva Evento agregado para orden
+class EventoReserva implements EventoDominio {
+    - timestamp : Datetime
+    - entidadID : UUID
+    - estadoReserva : StateEventoReserva
+    + ObtenerInformacion() : Map<String, Object>
+    + CambiarEstado() : void
+}
+' Patron state para transicion entre reservas
+interface StateEventoReserva{
+    + CancelarReserva() : void
+    + ExpirarReserva() : void
+}
+
+class EventoReservaPendiente implements StateEventoReserva{
+    - MiReserva : EventoReserva
+    + CancelarReserva() : void
+    + ExpirarReserva() : void
+}
+
+class EventoReservaCancelada implements StateEventoReserva{
+    - MiReserva : EventoReserva
+    + CancelarReserva() : void
+    + ExpirarReserva() : void
+}
+
+class EventoReservaExpirada implements StateEventoReserva{
+    - MiReserva : EventoReserva
+    + CancelarReserva() : void
+    + ExpirarReserva() : void
+}
+
+' Relación de EventoReserva con los estados
+EventoReserva "1" -- "1" StateEventoReserva: incluye
 
 ' Relación de la EntidadBase con los Eventos
 EntidadBase "1" -- "0..*" EventoDominio : genera
@@ -59,10 +93,12 @@ class Usuario extends EntidadBase implements IAutenticable {
     - NotificacionesHabilitadas : Boolean
     - CanalesNotificacion : List<CanalNotificacion>
     - Roles : List<Rol>
+    - ReservasPendientes : List<Reserva> 
     + Login() : void
     + Logout() : void
     + CambiarPassword() : void
     + ConfigurarNotificacion(canal: CanalNotificacion, habilitar: Boolean) : void
+    + ObtenerReservasPendientes() : List<Reservas>
 }
 
 ' === Ejemplo de Evento para Usuario ===

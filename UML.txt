@@ -16,7 +16,7 @@ interface EventoDominio {
     + ObtenerInformacion() : Map<String, Object>
 }
 
-' Ejemplo de un Evento de Dominio
+' Evento dominio
 class EventoCreacion implements EventoDominio {
     - timestamp : Datetime
     - entidadID : UUID
@@ -30,6 +30,20 @@ class EventoReserva implements EventoDominio {
     + ObtenerInformacion() : Map<String, Object>
     + CambiarEstado() : void
 }
+
+class EventoNotificacionEnviada implements EventoDominio {
+    - timestamp : Datetime
+    - entidadID : UUID
+    + ObtenerInformacion() : Map<String, Object>
+}
+
+
+class EventoFeedbackRecibido implements EventoDominio {
+    - timestamp : Datetime
+    - entidadID : UUID
+    + ObtenerInformacion() : Map<String, Object>
+}
+
 ' Patron state para transicion entre reservas
 interface StateEventoReserva{
     + CancelarReserva() : void
@@ -131,6 +145,30 @@ Usuario "1" -- "0..*" Rol : asignado_a
 Rol "1" -- "0..*" Permiso : contiene
 Usuario "1" -- "1" GestorRolesYPermisos : gestionado_por
 
+' === Validadores ===
+
+interface IValidador<T> {
+    + Validar(entidad: T): bool
+}
+
+class ValidadorNotificacion implements IValidador<Notificacion> {
+    + Validar(notificacion: Notificacion): bool
+}
+
+class ValidadorFeedback implements IValidador<Feedback> {
+    + Validar(feedback: Feedback): bool
+}
+
+class GestorValidaciones {
+    - validadores: Map<Class<T>, IValidador<T>>
+    + RegistrarValidador<T>(tipo: Class<T>, validador: IValidador<T>): void
+    + Validar<T>(entidad: T): bool
+}
+
+IValidador <|.. ValidadorNotificacion
+IValidador <|.. ValidadorFeedback
+GestorValidaciones "1" -- "0..*" IValidador : gestiona
+
 ' === Notificaciones y Mensajes ===
 interface INotificable {
     + EnviarNotificacion(titulo: String, mensaje: String) : void
@@ -165,16 +203,9 @@ class Notificacion extends EntidadBase implements INotificable {
 
 class GestorNotificaciones {
     - Canales : List<CanalNotificacion>
+    - Validador: IValidador<Notificacion>
     + RegistrarCanal(canal: CanalNotificacion) : void
     + EnviarNotificacion(titulo: String, mensaje: String, usuario: Usuario, prioridad: Enum) : void
-}
-
-interface IValidadorNotificacion {
-    + Validar(notificacion: Notificacion) : bool
-}
-
-class ValidadorNotificacion implements IValidadorNotificacion {
-    + Validar(notificacion: Notificacion) : bool
 }
 
 Notificacion "1" -- "1" CanalNotificacion : usa
@@ -183,17 +214,12 @@ GestorNotificaciones "1" -- "0..*" CanalNotificacion : gestiona
 GestorNotificaciones "1" -- "1" Notificacion : procesa
 ValidadorNotificacion "1" -- "1" Notificacion : valida
 
-
 ' === Feedback ===
 class Feedback extends EntidadBase {
     - Usuario : Usuario
     - Comentario : String
     - Calificacion : int
     + Registrar() : void
-}
-
-class ValidadorFeedback implements IValidador {
-    + Validar(entidad: Feedback) : bool
 }
 
 Feedback "1" -- "1" ValidadorFeedback : valida
@@ -783,4 +809,19 @@ class SistemaDePagosServicio implements IServicio<SistemaDePagos> {
 
 ActividadUsuarioServicio "1" -- "1" EstadisticasUsuarioServicio : utiliza
 
+' === Notas ===
+note right of EntidadBase
+Entidad base que proporciona
+gestión de eventos de dominio.
+end note
+
+note top of EventoReserva
+Evento que representa cambios
+en el estado de una reserva.
+end note
+
+note top of Usuario
+Extiende EntidadBase y gestiona
+autenticación y notificaciones.
+end note
 @enduml

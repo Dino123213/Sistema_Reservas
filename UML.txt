@@ -68,14 +68,14 @@ class EventoReservaExpirada implements StateEventoReserva{
     + ExpirarReserva() : void
 }
 
-' Relación de EventoReserva con los estados
+' Relacion de EventoReserva con los estados
 EventoReserva "1" -- "1" StateEventoReserva: incluye
 
-' Relación de la EntidadBase con los Eventos
+' Relacion de la EntidadBase con los Eventos
 EntidadBase "1" -- "0..*" EventoDominio : genera
 
 
-' === Sistema de Configuración Global ===
+' === Sistema de Configuraci贸n Global ===
 
 interface IConfiguracion {
     + ObtenerConfiguracion(key: String) : Object
@@ -106,13 +106,18 @@ class Usuario extends EntidadBase implements IAutenticable {
     - Sexo : Enum { Hombre, Mujer }
     - NotificacionesHabilitadas : Boolean
     - CanalesNotificacion : List<CanalNotificacion>
-    - Roles : List<Rol>
+    - Rango: Rol
     - ReservasPendientes : List<Reserva> 
     + Login() : void
     + Logout() : void
     + CambiarPassword() : void
     + ConfigurarNotificacion(canal: CanalNotificacion, habilitar: Boolean) : void
     + ObtenerReservasPendientes() : List<Reservas>
+    + ObtenerRol() : Rango
+    + SubirRango() : void
+    + DegradarRango(): void
+    + Reservar(reserva : Reserva) : void
+    + UnirmeAPartido(posibleReserva : Reserva) : void
 }
 
 ' === Ejemplo de Evento para Usuario ===
@@ -122,12 +127,48 @@ class UsuarioCreado implements EventoDominio {
     + ObtenerInformacion() : Map<String, Object>
 }
 
-class Rol extends EntidadBase {
-    - Nombre : String
-    - Permisos : List<Permiso>
-    + AsignarPermiso(Permiso) : void
-    + RemoverPermiso(Permiso) : void
+
+interface Rol extends EntidadBase {
+    + AsignarPermiso() : void
+    + RemoverPermiso() : void
 }
+
+class Administrador implements Rol{
+    - NombreRol : String
+    - Permisos : List<Permiso>
+    - User : Usuario
+    + AsignarPermiso() : void
+    + RemoverPermiso() : void
+    + GetNombreRol() : String
+}
+
+class Empleado implements Rol{
+    - NombreRol : String
+    - Permisos : List<Permiso>
+    - User : Usuario
+    + AsignarPermiso() : void
+    + RemoverPermiso() : void
+    + GetNombreRol() : String
+}
+
+class Lider implements Rol{
+    - NombreRol : String
+    - Permisos : List<Permiso>
+    - User : Usuario
+    + AsignarPermiso() : void
+    + RemoverPermiso() : void
+    + GetNombreRol() : String
+}
+
+class Cliente implements Rol{
+    - NombreRol : String
+    - Permisos : List<Permiso>
+    - User : Usuario
+    + AsignarPermiso() : void
+    + RemoverPermiso() : void
+    + GetNombreRol() : String
+}
+
 
 class Permiso {
     - Codigo : String
@@ -308,7 +349,7 @@ class MensajePrivado extends EntidadBase {
 Usuario "1" -- "0..*" MensajePrivado : envia_recibe
 MensajePrivado "1" -- "1" EstadoMensaje : tiene_estado
 
-' === Configuración del Usuario ===
+' === Configuraci贸n del Usuario ===
 class ConfiguracionUsuario extends EntidadBase {
     - Usuario : Usuario
     - PreferenciasNotificacion : ConfiguracionNotificacionesUsuario
@@ -403,13 +444,13 @@ Reserva "1" -- "1" EstadoReserva : utiliza_estado
 
 ' === Pagos ===
 
-' Interfaz para Métodos de Pago
+' Interfaz para M茅todos de Pago
 interface MetodoPago {
     + ProcesarPago(monto: Float) : bool
     + ReembolsarPago(monto: Float) : bool
 }
 
-' Implementaciones de Métodos de Pago
+' Implementaciones de M茅todos de Pago
 class PagoEfectivo implements MetodoPago {
     + ProcesarPago(monto: Float) : bool
     + ReembolsarPago(monto: Float) : bool
@@ -476,16 +517,8 @@ interface IRepositorio<T> {
     + ObtenerTodos() : List<T>
 }
 
-class EntidadBaseRepositorio implements IRepositorio<EntidadBase> {
-    + Guardar(entidad: EntidadBase) : void
-    + Actualizar(entidad: EntidadBase) : void
-    + Eliminar(entidad: EntidadBase) : void
-    + ObtenerPorID(id: UUID) : EntidadBase
-    + ObtenerTodosPorUsuario(usuario: Usuario) : List<EntidadBase>
-    + ObtenerTodos() : List<EntidadBase>
-}
-
 class UsuarioRepositorio implements IRepositorio<Usuario> {
+    - ObtenerPorRol(Rol rol) : List<Usuario>
     + Guardar(entidad: Usuario) : void
     + Actualizar(entidad: Usuario) : void
     + Eliminar(entidad: Usuario) : void
@@ -549,15 +582,6 @@ class ConfiguracionGlobalRepositorio implements IRepositorio<ConfiguracionGlobal
     + Eliminar(entidad: ConfiguracionGlobal) : void
     + ObtenerPorID(id: UUID) : ConfiguracionGlobal
     + ObtenerTodos() : List<ConfiguracionGlobal>
-}
-
-class RolRepositorio implements IRepositorio<Rol> {
-    + Guardar(entidad: Rol) : void
-    + Actualizar(entidad: Rol) : void
-    + Eliminar(entidad: Rol) : void
-    + ObtenerPorID(id: UUID) : Rol
-    + ObtenerTodosPorUsuario(usuario: Usuario) : List<Rol>
-    + ObtenerTodos() : List<Rol>
 }
 
 class PermisoRepositorio implements IRepositorio<Permiso> {
@@ -700,15 +724,6 @@ class EstadisticasUsuarioServicio implements IServicio<EstadisticasUsuario> {
     + ActualizarEstadisticas(actividad: ActividadUsuario) : void
 }
 
-class EntidadBaseServicio implements IServicio<EntidadBase> {
-    - repositorio : EntidadBaseRepositorio
-    + Crear(entidad: EntidadBase) : void
-    + Actualizar(entidad: EntidadBase) : void
-    + Eliminar(entidad: EntidadBase) : void
-    + ObtenerPorID(id: UUID) : EntidadBase
-    + ObtenerTodos() : List<EntidadBase>
-}
-
 class EquipoServicio implements IServicio<Equipo> {
     - repositorio : EquipoRepositorio
     + Crear(entidad: Equipo) : void
@@ -725,15 +740,6 @@ class ConfiguracionGlobalServicio implements IServicio<ConfiguracionGlobal> {
     + Eliminar(entidad: ConfiguracionGlobal) : void
     + ObtenerPorID(id: UUID) : ConfiguracionGlobal
     + ObtenerTodos() : List<ConfiguracionGlobal>
-}
-
-class RolServicio implements IServicio<Rol> {
-    - repositorio : RolRepositorio
-    + Crear(entidad: Rol) : void
-    + Actualizar(entidad: Rol) : void
-    + Eliminar(entidad: Rol) : void
-    + ObtenerPorID(id: UUID) : Rol
-    + ObtenerTodos() : List<Rol>
 }
 
 class PermisoServicio implements IServicio<Permiso> {
@@ -811,9 +817,17 @@ class SistemaDePagosServicio implements IServicio<SistemaDePagos> {
 ActividadUsuarioServicio "1" -- "1" EstadisticasUsuarioServicio : utiliza
 
 ' === Notas ===
+
+note top of Rol
+Interface que abstrae comportamientos y 
+permite que usuario pueda ser modificado 
+y pueda chequear que acciones puede realizar 
+sin revisar permisos constantemente
+end note
+
 note right of EntidadBase
 Entidad base que proporciona
-gestión de eventos de dominio.
+gesti贸n de eventos de dominio.
 end note
 
 note top of EventoReserva
@@ -823,6 +837,6 @@ end note
 
 note top of Usuario
 Extiende EntidadBase y gestiona
-autenticación y notificaciones.
+autenticaci贸n y notificaciones.
 end note
 @enduml

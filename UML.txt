@@ -472,6 +472,7 @@ interface IRepositorio<T> {
     + Actualizar(entidad: T) : void
     + Eliminar(entidad: T) : void
     + ObtenerPorID(id: UUID) : T
+    + ObtenerTodosPorUsuario(usuario: Usuario) : List<T>
     + ObtenerTodos() : List<T>
 }
 

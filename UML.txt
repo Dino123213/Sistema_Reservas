@@ -836,4 +836,51 @@ note top of Usuario
 Extiende EntidadBase y gestiona
 autenticaci贸n y notificaciones.
 end note
+
+note top of EntidadBase
+Utiliza el patrón "Entity" y encapsula la lógica de manejo de identificadores únicos, creación, actualización y eventos de dominio.
+Asegura que los cambios en la entidad sean consistentes y rastreables mediante eventos de dominio.
+end note
+
+note top of EventoDominio
+Aplica el patrón "Domain Event" para manejar eventos significativos en el dominio.
+Define la estructura básica de un evento que puede ser utilizado por subsistemas para reaccionar a cambios.
+end note
+
+note top of ConfiguracionGlobal
+Utiliza el patrón "Singleton" para asegurar una única instancia del sistema de configuración.
+Centraliza y asegura el acceso único a las configuraciones globales del sistema.
+end note
+
+note top of Usuario
+Extiende de EntidadBase y utiliza el patrón "Role-Based Access Control" (RBAC) para manejar roles y permisos.
+Permite autenticación y asociación de roles específicos a cada usuario.
+end note
+
+note top of GestorValidaciones
+Aplica el patrón "Strategy" para desacoplar la lógica de validación de las entidades.
+ Proporciona un enfoque flexible y extensible para la validación de entidades.
+end note
+
+note top of CanalNotificacion
+Utiliza el patrón "Template Method" para definir el proceso de envío de notificaciones, permitiendo a las subclases implementar detalles específicos.
+Permite reutilizar la lógica base y extender comportamientos específicos para cada tipo de canal.
+end note
+
+note top of SistemaDePagos
+Aplica el patrón "Strategy" para permitir la selección dinámica del método de pago.
+Facilita la integración de múltiples métodos de pago sin modificar el código base.
+end note
+
+note top of Competencia
+Implementa lógica para organizar equipos y registrar rivalidades, aplicando el patrón "Aggregate" para asegurar consistencia entre equipos relacionados.
+Garantiza que las operaciones en el agregado sean consistentes y válidas.
+end note
+
+note top of IRepositorio
+Aplica el patrón "Repository" para abstraer el acceso a la base de datos y proporcionar una interfaz centrada en el dominio.
+Simplifica la interacción con la base de datos y asegura un enfoque centrado en el dominio.
+end note
+
+
 @enduml

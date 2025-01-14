@@ -92,10 +92,17 @@ class ConfiguracionGlobal implements IConfiguracion {
 }
 
 
-' === Usuarios, Roles y Permisos ===
+' === Usuarios, Roles y Autenticación ===
 interface IAutenticable {
-    + Login() : void
+    + Login(credenciales: Credenciales) : Boolean
     + Logout() : void
+}
+
+class Credenciales {
+    - Email : String
+    - Password : String
+    - Token : String  ' Token usado para autenticación con terceros
+    - Proveedor : Enum { SISTEMA, GOOGLE, FACEBOOK }
 }
 
 class Usuario extends EntidadBase implements IAutenticable {
@@ -106,69 +113,27 @@ class Usuario extends EntidadBase implements IAutenticable {
     - Sexo : Enum { Hombre, Mujer }
     - NotificacionesHabilitadas : Boolean
     - CanalesNotificacion : List<CanalNotificacion>
-    - Rango: Rol
-    - ReservasPendientes : List<Reserva> 
-    + Login() : void
+    - Roles: List<Rol>
+    - PasswordHash : String
+    + Login(credenciales: Credenciales) : Boolean
     + Logout() : void
-    + CambiarPassword() : void
+    + Registrar(email: String, password: String, nombre: String, apellido: String) : Usuario
+    + CambiarPassword(actualPassword: String, nuevaPassword: String) : Boolean
+    + CambiarEmail(nuevoEmail: String) : Boolean
     + ConfigurarNotificacion(canal: CanalNotificacion, habilitar: Boolean) : void
-    + ObtenerReservasPendientes() : List<Reservas>
-    + ObtenerRol() : Rango
-    + SubirRango() : void
-    + DegradarRango(): void
-    + Reservar(reserva : Reserva) : void
-    + UnirmeAPartido(posibleReserva : Reserva) : void
+    + AgregarRol(rol: Rol) : void
+    + RemoverRol(rol: Rol) : void
+    + TienePermiso(permiso: Permiso) : bool
 }
 
-' === Ejemplo de Evento para Usuario ===
-class UsuarioCreado implements EventoDominio {
-    - usuarioID : UUID
-    - timestamp : Datetime
-    + ObtenerInformacion() : Map<String, Object>
-}
-
-
-interface Rol extends EntidadBase {
-    + AsignarPermiso() : void
-    + RemoverPermiso() : void
-}
-
-class Administrador implements Rol{
-    - NombreRol : String
+class Rol {
+    - Nombre : String
     - Permisos : List<Permiso>
-    - User : Usuario
-    + AsignarPermiso() : void
-    + RemoverPermiso() : void
-    + GetNombreRol() : String
+    + ObtenerNombre() : String
+    + AgregarPermiso(permiso: Permiso) : void
+    + RemoverPermiso(permiso: Permiso) : void
+    + TienePermiso(permiso: Permiso) : bool
 }
-
-class Empleado implements Rol{
-    - NombreRol : String
-    - Permisos : List<Permiso>
-    - User : Usuario
-    + AsignarPermiso() : void
-    + RemoverPermiso() : void
-    + GetNombreRol() : String
-}
-
-class Lider implements Rol{
-    - NombreRol : String
-    - Permisos : List<Permiso>
-    - User : Usuario
-    + AsignarPermiso() : void
-    + RemoverPermiso() : void
-    + GetNombreRol() : String
-}
-
-class Cliente implements Rol{
-    - NombreRol : String
-    - Permisos : List<Permiso>
-    - User : Usuario
-    + AsignarPermiso() : void
-    + RemoverPermiso() : void
-    + GetNombreRol() : String
-}
-
 
 class Permiso {
     - Codigo : String
@@ -176,15 +141,47 @@ class Permiso {
     + EsValido() : bool
 }
 
+class RolBuilder {
+    - Nombre : String
+    - Permisos : List<Permiso>
+    + SetNombre(nombre: String) : RolBuilder
+    + AgregarPermiso(permiso: Permiso) : RolBuilder
+    + Construir() : Rol
+}
+
 class GestorRolesYPermisos {
+    + CrearRol(nombre: String, permisos: List<Permiso>) : Rol
     + AsignarRol(usuario: Usuario, rol: Rol) : void
     + RemoverRol(usuario: Usuario, rol: Rol) : void
     + VerificarPermiso(usuario: Usuario, permiso: Permiso) : bool
 }
 
-Usuario "1" -- "0..*" Rol : asignado_a
-Rol "1" -- "0..*" Permiso : contiene
-Usuario "1" -- "1" GestorRolesYPermisos : gestionado_por
+class ProveedorAutenticacion {
+    + Autenticar(credenciales: Credenciales) : Boolean
+}
+
+class AutenticacionSistema extends ProveedorAutenticacion {
+    + Autenticar(credenciales: Credenciales) : Boolean
+}
+
+class AutenticacionGoogle extends ProveedorAutenticacion {
+    + Autenticar(credenciales: Credenciales) : Boolean
+}
+
+class GestorAutenticacion {
+    - Proveedores : Map<Enum, ProveedorAutenticacion>
+    + Login(credenciales: Credenciales) : Boolean
+    + Logout(usuario: Usuario) : void
+    + RegistrarProveedor(tipo: Enum, proveedor: ProveedorAutenticacion) : void
+}
+
+' === Relaciones ===
+Credenciales "1" -- "1" ProveedorAutenticacion : usa
+Usuario "1" -- "0..*" Rol : tiene
+Rol "1" -- "0..*" Permiso : incluye
+Usuario "1" -- "1" GestorAutenticacion : gestionado_por
+GestorAutenticacion "1" -- "0..*" ProveedorAutenticacion : coordina
+
 
 ' === Validadores ===
 

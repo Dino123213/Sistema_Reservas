@@ -156,15 +156,15 @@ class GestorRolesYPermisos {
     + VerificarPermiso(usuario: Usuario, permiso: Permiso) : bool
 }
 
-class ProveedorAutenticacion {
+interface IProveedorAutenticacion {
     + Autenticar(credenciales: Credenciales) : Boolean
 }
 
-class AutenticacionSistema extends ProveedorAutenticacion {
+class AutenticacionSistema implements ProveedorAutenticacion {
     + Autenticar(credenciales: Credenciales) : Boolean
 }
 
-class AutenticacionGoogle extends ProveedorAutenticacion {
+class AutenticacionGoogle implements ProveedorAutenticacion {
     + Autenticar(credenciales: Credenciales) : Boolean
 }
 

@@ -31,6 +31,63 @@ class EventoReserva implements EventoDominio {
     + CambiarEstado() : void
 }
 
+class EventoInicioSesion implements EventoDominio {
+    - timestamp: Datetime
+    - usuario: Usuario
+    - ip: String
+    - entidadID : UUID 
+    + ObtenerInformacion() : Map<String, Object>
+}
+
+class EventoRegistro implements EventoDominio {
+    - timestamp: Datetime
+    - usuario: Usuario
+    - ip: String
+    - entidadID : UUID
+    + ObtenerInformacion() : Map<String, Object>
+}
+
+class EventoSolicitudCambioContrasenia implements EventoDominio {
+    - timestamp: Datetime
+    - usuario: Usuario
+    - ip: String
+    - entidadID : UUID
+    + ObtenerInformacion() : Map<String, Object>
+}
+
+class EventoCambioContrasenia implements EventoDominio {
+    - timestamp: Datetime
+    - usuario: Usuario
+    - ip: String
+    - entidadID : UUID
+    + ObtenerInformacion() : Map<String, Object>    
+}
+
+
+class EventoSolicitudCambioEmail implements EventoDominio {
+    - timestamp: Datetime
+    - usuario: Usuario
+    - ip: String
+    - entidadID : UUID
+    + ObtenerInformacion() : Map<String, Object>
+}
+
+class EventoCambioEmail implements EventoDominio {
+    - timestamp: Datetime
+    - usuario: Usuario
+    - ip: String
+    - entidadID : UUID
+    + ObtenerInformacion() : Map<String, Object>
+}
+
+class EventoInicioSesionFallido implements EventoDominio {
+    - timestamp: Datetime
+    - usuario: Usuario ' Usuario al que se intento acceder sin suceso
+    - ip: String
+    - entidadID : UUID
+    + ObtenerInformacion() : Map<String, Object>
+}
+
 class EventoNotificacionEnviada implements EventoDominio {
     - timestamp : Datetime
     - entidadID : UUID

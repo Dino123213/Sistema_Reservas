@@ -1,0 +1,6 @@
+@SistemaReservas.Server_HostAddress = http://localhost:5005
+
+GET {{SistemaReservas.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,7 +1,8 @@
-﻿namespace SistemaReservas.Server.src.Dominio.Entidades;
-    using SistemaReservas.Server.src.Dominio.Interfaces;
+﻿using SistemaReservas.Server.src.Dominio.Interfaces;
 using SistemaReservas.Server.src.Dominio.ÒbjetosDeValor.Roles;
-    
+
+namespace SistemaReservas.Server.src.Dominio.Entidades
+{
     public class Usuario : EntidadBase, IAutenticable
     {
         // Propiedades
@@ -25,13 +26,13 @@ using SistemaReservas.Server.src.Dominio.ÒbjetosDeValor.Roles;
         }
 
         // Métodos
-       
+
         public void setRol(Rol rol)
         {
-            this.rol = rol;     
+            this.rol = rol;
         }
-        
-        
+
+
         public void ConfigurarNotificacion(CanalNotificacion canal, bool habilitar)
         {
             if (habilitar)
@@ -52,31 +53,32 @@ using SistemaReservas.Server.src.Dominio.ÒbjetosDeValor.Roles;
             }
         }
 
-    // Método para agregar un rol al usuario
-    public void ascender(int ascensos)
-    {
-        while (ascensos > 0)
+        // Método para agregar un rol al usuario
+        public void ascender(int ascensos)
         {
-            rol.Ascender();
-            ascensos--;
+            while (ascensos > 0)
+            {
+                rol.Ascender();
+                ascensos--;
+            }
         }
-    }
 
-    public void desgradar(int descensos)
-    {
-        while (descensos > 0)
+        public void desgradar(int descensos)
         {
-            rol.Degradar();
-            descensos--;
+            while (descensos > 0)
+            {
+                rol.Degradar();
+                descensos--;
+            }
         }
+
+
     }
-
-
 }
 
-   
 
-   
+
+
 
 
 

@@ -1,6 +1,14 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\SistemaReservas",
+    "\\SistemaReservas\\SistemaReservas.Server",
+    "\\SistemaReservas\\SistemaReservas.Server\\Controllers",
+    "\\SistemaReservas\\SistemaReservas.Server\\src",
+    "\\SistemaReservas\\SistemaReservas.Server\\src\\Dominio",
+    "\\SistemaReservas\\SistemaReservas.Server\\src\\Dominio\\Entidades",
+    "\\SistemaReservas\\SistemaReservas.Server\\src\\Dominio\\Interfaces"
   ],
+  "SelectedNode": "\\SistemaReservas\\SistemaReservas.Server\\src\\Dominio\\Entidades\\EntidadBase.cs",
   "PreviewInSolutionExplorer": false
 }

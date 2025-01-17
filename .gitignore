@@ -1,1 +1,6 @@
 *.vsidx
+*.bin
+*.user
+*.v2
+*.suo
+SistemaReservas/.vs/SistemaReservas/v17/.suo

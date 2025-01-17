@@ -1,3 +1,5 @@
+!define Enum enum
+
 ' === Entidades Base ===
 
 abstract class EntidadBase {
@@ -148,100 +150,114 @@ class ConfiguracionGlobal implements IConfiguracion {
     + EstablecerConfiguracion(key: String, value: Object) : void
 }
 
+' === Usuarios, Autenticacion, Roles y Permisos ===
+' === Enumeraciones ===
+enum Sexo {
+  Hombre
+  Mujer
+}
 
-' === Usuarios, Roles y Autenticación ===
+enum ProveedorAutenticacion {
+  SISTEMA
+  GOOGLE
+}
 
+' === Interfaces ===
+interface IProveedorAutenticacion {
+  + Autenticar(credenciales: Credenciales): Boolean
+}
+
+interface IGestorRolesYPermisos {
+  + CrearRol(nombre: String, permisos: List<Permiso>): Rol
+  + AsignarRol(usuario: Usuario, rol: Rol): void
+  + RemoverRol(usuario: Usuario, rol: Rol): void
+  + VerificarPermiso(usuario: Usuario, permiso: Permiso): Boolean
+}
+
+' === Clases ===
 class Credenciales {
-    - Email : String
-    - Password : String
-    - Token : String  ' Token usado para autenticación con terceros
-    - Proveedor : Enum { SISTEMA, GOOGLE }
+  - Email: String
+  - Password: String
+  - Token: String
+  - Proveedor: ProveedorAutenticacion
 }
 
 class Usuario {
-    - Nombre : String
-    - Apellido : String
-    - Email : String
-    - Telefono : String
-    - Sexo : Enum { Hombre, Mujer }
-    - NotificacionesHabilitadas : Boolean
-    - CanalesNotificacion : List<CanalNotificacion>
-    - Roles: List<Rol>
-    - PasswordHash : String
-    + AgregarRol(rol: Rol) : void
-    + RemoverRol(rol: Rol) : void
-    + TienePermiso(permiso: Permiso) : bool
+  - Nombre: String
+  - Apellido: String
+  - Email: String
+  - Telefono: String
+  - Sexo: Sexo
+  - NotificacionesHabilitadas: Boolean
+  - CanalesNotificacion: List<CanalNotificacion>
+  - Roles: List<Rol>
 }
 
 class Rol {
-    - Nombre : String
-    - Permisos : List<Permiso>
-    + ObtenerNombre() : String
-    + AgregarPermiso(permiso: Permiso) : void
-    + RemoverPermiso(permiso: Permiso) : void
-    + TienePermiso(permiso: Permiso) : bool
+  - Nombre: String
+  - Permisos: List<Permiso>
+  + ObtenerNombre(): String
+  + AgregarPermiso(permiso: Permiso): void
+  + RemoverPermiso(permiso: Permiso): void
+  + TienePermiso(permiso: Permiso): Boolean
 }
 
 class Permiso {
-    - Codigo : String
-    - Descripcion : String
-    + EsValido() : bool
+  - Codigo: String
+  - Descripcion: String
+  + EsValido(): Boolean
 }
 
 class RolBuilder {
-    - Nombre : String
-    - Permisos : List<Permiso>
-    + SetNombre(nombre: String) : RolBuilder
-    + AgregarPermiso(permiso: Permiso) : RolBuilder
-    + Construir() : Rol
+  - Nombre: String
+  - Permisos: List<Permiso>
+  + SetNombre(nombre: String): RolBuilder
+  + AgregarPermiso(permiso: Permiso): RolBuilder
+  + Construir(): Rol
 }
 
-class GestorRolesYPermisos {
-    + CrearRol(nombre: String, permisos: List<Permiso>) : Rol
-    + AsignarRol(usuario: Usuario, rol: Rol) : void
-    + RemoverRol(usuario: Usuario, rol: Rol) : void
-    + VerificarPermiso(usuario: Usuario, permiso: Permiso) : bool
+class GestorRolesYPermisos implements IGestorRolesYPermisos {
+  + CrearRol(nombre: String, permisos: List<Permiso>): Rol
+  + AsignarRol(usuario: Usuario, rol: Rol): void
+  + RemoverRol(usuario: Usuario, rol: Rol): void
+  + VerificarPermiso(usuario: Usuario, permiso: Permiso): Boolean
 }
 
 class GestorUsuario {
-    + CambiarPassword(usuario: Usuario, actualPassword: String, nuevaPassword: String) : Boolean
-    + CambiarEmail(usuario: Usuario, nuevoEmail: String) : Boolean
-    + ConfigurarNotificacion(usuario: Usuario, canal: CanalNotificacion, habilitar: Boolean) : void
+  + CambiarPassword(usuario: Usuario, actualPassword: String, nuevaPassword: String): Boolean
+  + CambiarEmail(usuario: Usuario, nuevoEmail: String): Boolean
+  + ConfigurarNotificacion(usuario: Usuario, canal: CanalNotificacion, habilitar: Boolean): void
 }
 
 class GestorAutenticacion {
-    - Proveedores : Map<Enum, IProveedorAutenticacion>
-    + Login(credenciales: Credenciales) : Boolean
-    + Logout(usuario: Usuario) : void
-    + RegistrarProveedor(tipo: Enum, proveedor: IProveedorAutenticacion) : void
-    + RegistrarUsuario(usuario: Usuario, credenciales: Credenciales) : Boolean
+  - Proveedores: Map<ProveedorAutenticacion, IProveedorAutenticacion>
+  + Login(credenciales: Credenciales): Boolean
+  + Logout(usuario: Usuario): void
+  + RegistrarProveedor(tipo: ProveedorAutenticacion, proveedor: IProveedorAutenticacion): void
+  + RegistrarUsuario(usuario: Usuario, credenciales: Credenciales): Boolean
 }
 
 class GestorSeguridad {
-    + GenerarHash(contraseña: String) : String
-    + VerificarPassword(contraseña: String, hash: String) : Boolean
-}
-
-interface IProveedorAutenticacion {
-    + Autenticar(credenciales: Credenciales) : Boolean
+  + GenerarHash(contraseña: String): String
+  + VerificarPassword(contraseña: String, hash: String): Boolean
 }
 
 class AutenticacionSistema implements IProveedorAutenticacion {
-    + Autenticar(credenciales: Credenciales) : Boolean
+  + Autenticar(credenciales: Credenciales): Boolean
 }
 
 class AutenticacionGoogle implements IProveedorAutenticacion {
-    + Autenticar(credenciales: Credenciales) : Boolean
+  + Autenticar(credenciales: Credenciales): Boolean
 }
 
 ' === Relaciones ===
-Credenciales "1" -- "1" IProveedorAutenticacion : usa
-Usuario "1" -- "0..*" Rol : tiene
-Rol "1" -- "0..*" Permiso : incluye
-GestorAutenticacion "1" -- "1" Usuario : gestiona
-GestorAutenticacion "1" -- "0..*" IProveedorAutenticacion : coordina
-GestorUsuario "1" -- "1" Usuario : gestiona
-GestorSeguridad "1" -- "1" Usuario : gestiona
+Credenciales "1" --> "1" IProveedorAutenticacion : usa
+Usuario "1" --> "0..*" Rol : tiene
+Rol "1" --> "0..*" Permiso : incluye
+GestorAutenticacion "1" --> "1" Usuario : gestiona
+GestorAutenticacion "1" --> "0..*" IProveedorAutenticacion : coordina
+GestorUsuario "1" --> "1" Usuario : gestiona
+GestorSeguridad "1" --> "1" Usuario : protege
 
 
 ' === Validadores ===

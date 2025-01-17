@@ -63,7 +63,8 @@ namespace SistemaReservas.Server.src.Application.Services
             try
             {
                 _users.Remove(obj)
-            } catch (Exception ex)
+            }
+            catch (Exception ex)
             {
                 Console.WriteLine($"Error al eliminar el usuario {obj.Id}: {ex.Message}");
                 throw new InvalidOperationException($"No se pudo eliminar el usuario {obj.Id}")

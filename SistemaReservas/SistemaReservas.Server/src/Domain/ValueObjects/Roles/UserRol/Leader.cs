@@ -1,6 +1,5 @@
-﻿using SistemaReservas.Server.src.Dominio.Entidades;
+﻿using SistemaReservas.Server.src.Domain.Entities;
 using SistemaReservas.Server.src.Application.Interfaces;
-using SistemaReservas.Server.src.Dominio.ÒbjetosDeValor;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol;
 
 namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
@@ -9,10 +8,10 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
     {
         private const string NOMBREROL = "Lider";
         private List<Permiso> permisos;
-        private Usuario usuario;
+        private User usuario;
         private int ExtraPermissions;
 
-        public Leader(Usuario Usuario, List<Permiso> Permisos)
+        public Leader(User Usuario, List<Permiso> Permisos)
         {
             int permissionLocal=0;
             usuario = Usuario;

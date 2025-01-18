@@ -1,7 +1,6 @@
-﻿using SistemaReservas.Server.src.Dominio.Entidades;
+﻿using SistemaReservas.Server.src.Domain.Entities;
 using SistemaReservas.Server.src.Application.Interfaces;
-using System.Xml;
-using SistemaReservas.Server.src.Dominio.ÒbjetosDeValor;
+
 
 namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
 {
@@ -9,15 +8,15 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
     {
         private const int NROL = 1;
         private List<Permiso> permisos;
-        private Usuario usuario;
+        private User usuario;
 
-        public Player(Usuario Usuario) //Constructor creacion de cuenta
+        public Player(User Usuario) //Constructor creacion de cuenta
         {
             usuario = Usuario;
             permisos = crearListaPermisos();
         }
 
-        public Player(Usuario Usuario, List<Permiso> permisos) // Constructor transicion de Lider a Jugador
+        public Player(User Usuario, List<Permiso> permisos) // Constructor transicion de Lider a Jugador
         {
             usuario = Usuario;
             this.permisos = permisos;

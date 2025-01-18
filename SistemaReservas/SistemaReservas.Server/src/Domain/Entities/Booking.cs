@@ -1,0 +1,44 @@
+﻿using SistemaReservas.Server.src.Application.Interfaces;
+using SistemaReservas.Server.src.Domain.Entities.BookingStateFolder;
+using SistemaReservas.Server.src.Dominio;
+
+namespace SistemaReservas.Server.src.Domain.Entities
+{
+    public class Booking : BaseEntity
+    {
+        public User Customer { get; set; }
+        public Service Service { get; set; }
+        public BookingState State { get; set; }
+        public DateTime FechaReserva { get; set; }
+
+        public Booking(User customer, Service service, BookingState state, DateTime fechaReserva)
+        {
+            Customer = customer;
+            Service = service;
+            FechaReserva = fechaReserva;
+            State = new Available(this);
+        }
+
+        public void Confirm()
+        {
+            State.Confirm();
+        }
+
+        public void FindTeam()
+        {
+            State.FindingTeam();
+        }
+
+        public void FindRival(Team team)
+        {
+            State.FindingTeam(team);
+        }
+
+        public void Cancel()
+        {
+            State.Cancel();
+        }
+        
+    }
+}
+

@@ -20,7 +20,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public IRol rol;
 
         // Constructor
-        public Usuario(string nombre, string apellido, string email, string telefono)
+        public User(string nombre, string apellido, string email, string telefono)
         {
             Name = nombre;
             LastName = apellido;

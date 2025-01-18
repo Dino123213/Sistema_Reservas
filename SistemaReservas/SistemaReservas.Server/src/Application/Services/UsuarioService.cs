@@ -34,7 +34,30 @@ namespace SistemaReservas.Server.src.Application.Services
             }
         }
 
-
+        public void Update(User obj)
+        {
+            if (obj == null)
+            {
+                throw new ArgumentNullException(nameof(obj), "El usuario no puede ser nulo.");
+            }
+            try
+            {
+                var user = _users.FirstOrDefault(u => u.Id == obj.Id);
+                if (user == null)
+                {
+                    throw new InvalidOperationException($"No se encontró el usuario {obj.Id}");
+                }
+                user.Name = obj.Name;
+                user.Email = obj.Email;
+                // TODO: Implementar el resto de propiedades
+                // user.Password = obj.Password;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al actualizar el usuario {obj.Id}: {ex.Message}");
+                throw new InvalidOperationException($"No se pudo actualizar el usuario {obj.Id}");
+            }
+        }
         public User GetById(Guid id)
         {
             if (id == Guid.Empty)

@@ -1,7 +1,108 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Services\\UsuarioService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Application\\Services\\UsuarioService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\Source\\Repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Permiso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Permiso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\Source\\Repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\DTOs\\UsuarioDTO.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Application\\DTOs\\UsuarioDTO.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IUpdateService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IUpdateService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IReadService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IReadService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IDeleteService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IDeleteService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\Source\\Repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\ICreateService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\ICreateService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\Source\\Repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\EntidadBase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\EntidadBase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\EstadoReserva.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\EstadoReserva.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoCreacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoCreacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoReserva.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoReserva.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Repositories\\UsuarioRepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Repositories\\UsuarioRepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\Source\\Repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IRol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IRol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IAuntenticable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IAuntenticable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol\\Empleado.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol\\Empleado.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Leader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Leader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Infrastructure\\Persistence\\DatabaseContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Infrastructure\\Persistence\\DatabaseContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoDominio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoDominio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\Sexo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\Sexo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Administrador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Administrador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Due\u00F1o.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Due\u00F1o.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaReservas\\SistemaReservas.Server\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,12 +110,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 6,
           "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
@@ -28,8 +125,305 @@
               "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "IAuntenticable.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IAuntenticable.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IAuntenticable.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IAuntenticable.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IAuntenticable.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-18T17:59:45.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Empleado.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol\\Empleado.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol\\Empleado.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol\\Empleado.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol\\Empleado.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-18T17:59:36.429Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "EstadoReserva.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\EstadoReserva.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\EstadoReserva.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\EstadoReserva.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\EstadoReserva.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:47:16.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UsuarioService.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Services\\UsuarioService.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Services\\UsuarioService.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Services\\UsuarioService.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Services\\UsuarioService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:09:37.939Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ICreateService.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\ICreateService.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\ICreateService.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\ICreateService.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\ICreateService.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAYAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:22:24.954Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "IRol.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IRol.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IRol.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IRol.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IRol.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:10:32.987Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "EntidadBase.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\EntidadBase.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\EntidadBase.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\EntidadBase.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\EntidadBase.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABkAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T18:58:46.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "UsuarioRepositories.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Repositories\\UsuarioRepositories.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Repositories\\UsuarioRepositories.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Repositories\\UsuarioRepositories.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Repositories\\UsuarioRepositories.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:48:05.35Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "EventoCreacion.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoCreacion.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoCreacion.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoCreacion.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoCreacion.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:47:35.044Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UsuarioDTO.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\DTOs\\UsuarioDTO.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\DTOs\\UsuarioDTO.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\DTOs\\UsuarioDTO.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\DTOs\\UsuarioDTO.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:46:52.96Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "EventoReserva.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoReserva.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoReserva.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoReserva.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoReserva.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:47:40.027Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IDeleteService.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IDeleteService.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IDeleteService.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IDeleteService.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IDeleteService.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:26:39.781Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IReadService.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IReadService.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IReadService.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IReadService.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IReadService.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:24:44.705Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IUpdateService.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IUpdateService.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IUpdateService.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IUpdateService.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\Services\\IUpdateService.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:25:57.019Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Usuario.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Usuario.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Usuario.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Usuario.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Usuario.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAACQAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T22:55:47.918Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Permiso.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Permiso.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Permiso.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Permiso.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Permiso.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAA2AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T18:58:14.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Player.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Player.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Player.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Player.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Player.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-18T17:59:34.578Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Leader.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Leader.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Leader.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Leader.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Leader.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-18T17:59:31.535Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "DatabaseContext.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Infrastructure\\Persistence\\DatabaseContext.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Infrastructure\\Persistence\\DatabaseContext.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Infrastructure\\Persistence\\DatabaseContext.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Infrastructure\\Persistence\\DatabaseContext.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:48:31.152Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Sexo.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\Sexo.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\Sexo.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\Sexo.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Enums\\Sexo.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:47:11.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Administrador.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Administrador.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Administrador.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Administrador.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Administrador.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA0AAAAdAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:15:00.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Due\u00F1o.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Due\u00F1o.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Due\u00F1o.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Due\u00F1o.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\Due\u00F1o.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAADAAAAAyAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:15:03.766Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "EventoDominio.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoDominio.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoDominio.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoDominio.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Events\\EventoDominio.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T23:47:27.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": ".gitignore",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\.gitignore",
+              "RelativeDocumentMoniker": ".gitignore",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\.gitignore",
+              "RelativeToolTip": ".gitignore",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAQAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-01-17T19:03:55.114Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\Program.cs",
+              "RelativeDocumentMoniker": "SistemaReservas\\SistemaReservas.Server\\Program.cs",
+              "ToolTip": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\Program.cs",
+              "RelativeToolTip": "SistemaReservas\\SistemaReservas.Server\\Program.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAACAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-01-17T18:54:06.42Z"
             }
           ]
         }

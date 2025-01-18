@@ -4,7 +4,7 @@
 
     namespace Dominio
     {
-        public abstract class EntidadBase
+        public abstract class BaseEntity
         {
             // Propiedades
             public Guid ID { get; private set; } = Guid.NewGuid(); // ID único
@@ -12,7 +12,7 @@
             public DateTime FechaActualizacion { get; private set; } = DateTime.UtcNow; // Fecha de última actualización
 
             // Constructor
-            protected EntidadBase()
+            protected BaseEntity()
             {
                 ActualizarTiempos();
             }

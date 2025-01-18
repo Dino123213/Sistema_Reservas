@@ -3,12 +3,14 @@
     "",
     "\\SistemaReservas",
     "\\SistemaReservas\\SistemaReservas.Server",
-    "\\SistemaReservas\\SistemaReservas.Server\\Controllers",
     "\\SistemaReservas\\SistemaReservas.Server\\src",
-    "\\SistemaReservas\\SistemaReservas.Server\\src\\Dominio",
-    "\\SistemaReservas\\SistemaReservas.Server\\src\\Dominio\\Entidades",
-    "\\SistemaReservas\\SistemaReservas.Server\\src\\Dominio\\Interfaces"
+    "\\SistemaReservas\\SistemaReservas.Server\\src\\Application",
+    "\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Services",
+    "\\SistemaReservas\\SistemaReservas.Server\\src\\Domain",
+    "\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects",
+    "\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles",
+    "\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol"
   ],
-  "SelectedNode": "\\.gitignore",
+  "SelectedNode": "\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Services\\UsuarioService.cs",
   "PreviewInSolutionExplorer": false
 }

@@ -1,18 +1,21 @@
 ﻿using SistemaReservas.Server.src.Application.Interfaces;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol;
-namespace SistemaReservas.Server.src.Dominio.Entidades
+using SistemaReservas.Server.src.Dominio;
+
+namespace SistemaReservas.Server.src.Domain.Entities
 {
-    public class Usuario : EntidadBase
+    public class User : BaseEntity
     {
         // Propiedades
+        public Guid Id { get; set; }
         public string Name { get; set; }
         public string LastName { get; set; }
         public string Email { get; set; }
         public string PhoneN { get; set; }
         public bool NotificacionesHabilitadas { get; set; }
 
-        public bool Worker=false;
+        public bool Worker = false;
         public List<CanalNotificacion> CanalesNotificacion { get; private set; } = new List<CanalNotificacion>();
         public IRol rol;
 
@@ -63,27 +66,27 @@ namespace SistemaReservas.Server.src.Dominio.Entidades
         // Método para agregar un rol al usuario
         public void ascender(int ascensos)
         {
-            int promotesTot=ascensos;
+            int promotesTot = ascensos;
             while (ascensos > 0)
             {
                 rol.Promote();
-                System.Console.WriteLine("Ascendi un puesto");
+                Console.WriteLine("Ascendi un puesto");
                 ascensos--;
             }
-            System.Console.WriteLine("Cantidad de ascensos totales" + " " + promotesTot); 
+            Console.WriteLine("Cantidad de ascensos totales" + " " + promotesTot);
         }
 
         public void desgrade(int descensos)
         {
-            int descensTot=descensos;
-           
+            int descensTot = descensos;
+
             while (descensos > 0)
             {
                 rol.Degrade();
-                System.Console.WriteLine("Descendi un puesto");
+                Console.WriteLine("Descendi un puesto");
                 descensos--;
             }
-            System.Console.WriteLine("Cantidad de descensos totales" + " " + descensTot);
+            Console.WriteLine("Cantidad de descensos totales" + " " + descensTot);
         }
 
 

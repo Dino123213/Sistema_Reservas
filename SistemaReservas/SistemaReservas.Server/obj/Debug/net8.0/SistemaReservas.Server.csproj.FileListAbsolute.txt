@@ -1,0 +1,9 @@
+C:\Users\loosa\source\repos\agustinso0\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.csproj.AssemblyReference.cache
+C:\Users\loosa\source\repos\agustinso0\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\spa.proxy.json
+C:\Users\loosa\source\repos\agustinso0\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\loosa\source\repos\agustinso0\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.AssemblyInfoInputs.cache
+C:\Users\loosa\source\repos\agustinso0\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.AssemblyInfo.cs
+C:\Users\loosa\source\repos\agustinso0\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.csproj.CoreCompileInputs.cache
+C:\Users\loosa\source\repos\agustinso0\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\loosa\source\repos\agustinso0\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\loosa\source\repos\agustinso0\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.sourcelink.json

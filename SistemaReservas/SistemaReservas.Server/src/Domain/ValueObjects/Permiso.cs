@@ -1,4 +1,4 @@
-﻿namespace SistemaReservas.Server.src.Dominio.ÒbjetosDeValor
+﻿namespace SistemaReservas.Server.src.Domain.ValueObjects
 {
    
         public class Permiso

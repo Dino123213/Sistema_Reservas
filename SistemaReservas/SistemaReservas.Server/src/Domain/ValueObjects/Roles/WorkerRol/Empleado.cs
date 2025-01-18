@@ -1,23 +1,21 @@
-﻿using SistemaReservas.Server.src.Dominio.Entidades;
-using SistemaReservas.Server.src.Application.Interfaces;
-using SistemaReservas.Server.src.Domain.ValueObjects;
-using SistemaReservas.Server.src.Dominio.ÒbjetosDeValor;
+﻿using SistemaReservas.Server.src.Application.Interfaces;
+using SistemaReservas.Server.src.Domain.Entities;
 namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol
 {
     public class Employee : IRol
     {
-        private const string NOMBREROL = "Empleado"; // Rol Base con permisos Base
+        private const string NOMBRE_ROL = "Empleado"; // Rol Base con permisos Base // VIRGO VIRGO VIRGO
         private List<Permiso> permisos;
-        private Usuario Usuario;
+        private User Usuario;
         private int nroPermisos;
 
-        public Employee(Usuario user)
+        public Employee(User user)
         {
             this.Usuario = user;
         }
         public string GetName()
         {
-            return "Empleado";
+            return NOMBRE_ROL;
         }
         public void Promote()
         {
@@ -36,7 +34,6 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol
         {
             return permisos;
         }
-    }
         private Stack<Permiso> crearListaPermisos()
         {
             Stack<Permiso> toReturn = new Stack<Permiso>();

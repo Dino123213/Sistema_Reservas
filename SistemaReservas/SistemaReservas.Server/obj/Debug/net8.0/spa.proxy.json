@@ -3,7 +3,7 @@
 "ServerUrl": "https://localhost:5173",
 "RedirectUrl": "",
 "LaunchCommand": "npm run dev",
-"WorkingDirectory": "C:\\Users\\loosa\\Source\\Repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\..\\sistemareservas.client",
+"WorkingDirectory": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\..\\sistemareservas.client",
 "MaxTimeoutInSeconds": "120",
 "KeepRunning": "false"
 }

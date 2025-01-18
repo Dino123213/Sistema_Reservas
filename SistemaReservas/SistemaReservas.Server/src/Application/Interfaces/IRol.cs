@@ -1,5 +1,5 @@
 ﻿using SistemaReservas.Server.src.Domain.ValueObjects;
-
+using SistemaReservas.Server.src.Dominio.ÒbjetosDeValor;
 namespace SistemaReservas.Server.src.Application.Interfaces
 {
     public interface IRol
@@ -7,8 +7,8 @@ namespace SistemaReservas.Server.src.Application.Interfaces
         public string GetName();
         public void Promote();
         public void Degrade();
-        public void Interactuar();
+        public void Interact();
 
-        public Stack<Permiso> getPermisos();
+        public List<Permiso> getPermissions();
     }
 }

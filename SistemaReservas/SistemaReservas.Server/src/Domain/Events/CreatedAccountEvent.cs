@@ -1,4 +1,5 @@
 ﻿using SistemaReservas.Server.src.Domain.Enums;
+using SistemaReservas.Server.src.Application.Helpers;
 namespace SistemaReservas.Server.src.Domain.Events
 {
     public class CreatedAccountEvent : DomainEvent
@@ -11,18 +12,9 @@ namespace SistemaReservas.Server.src.Domain.Events
 
         public CreatedAccountEvent(Guid userId, string ip, TipoAutenticacion tipoAutenticacion)
         {
-            if (Guid.Empty.Equals(userId))
-            {
-                throw new ArgumentNullException(nameof(userId), "El usuario no puede ser nulo");
-            }
-            if (string.IsNullOrWhiteSpace(ip))
-            {
-                throw new ArgumentNullException(nameof(ip), "La dirección IP no puede ser nula");
-            }
-            if (tipoAutenticacion == TipoAutenticacion.None)
-            {
-                throw new ArgumentNullException(nameof(tipoAutenticacion), "El tipo de autenticación no puede ser nulo");
-            }
+            Validator.EnsureGuidIsValid(userId, "UserId");
+            Validator.EnsureStringIsValid(ip);
+            Validator.EnumNotNull<TipoAutenticacion>();
             this.UserId = userId;
             this.TipoAutenticacion = tipoAutenticacion;
             this.Ip = ip;

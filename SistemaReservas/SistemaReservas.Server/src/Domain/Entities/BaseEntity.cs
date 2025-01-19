@@ -1,43 +1,39 @@
 ﻿using System;
 using System.Collections.Generic;
+using SistemaReservas.Server.src.Application.Helpers;
 using SistemaReservas.Server.src.Domain.Events;
 namespace SistemaReservas.Server.src.Domain.Entities
 {
     public abstract class BaseEntity
     {
         // Propiedades
-        public Guid ID { get; private set; } = Guid.NewGuid(); // ID único
-        public DateTime FechaCreacion { get; private set; } = DateTime.UtcNow; // Fecha de creación
-        public DateTime FechaActualizacion { get; private set; } = DateTime.UtcNow; // Fecha de última actualización
-        private readonly List<DomainEvent> _eventosDominio = new(); // Lista de eventos de dominio
+        public Guid Id { get; protected set; } = Guid.NewGuid(); // ID único
+        public DateTime CreatedAt { get; protected set; } = DateTime.UtcNow; // Fecha de creación
+        public DateTime UpdatedAt { get; protected set; } = DateTime.UtcNow; // Fecha de última actualización
+        private readonly List<DomainEvent> _domainEvents = new(); // Lista de eventos de dominio
 
         // Constructor
-        protected BaseEntity()
+        protected BaseEntity() { }
+
+        public void UpdateUpdatedAt()
         {
-            ActualizarTiempos();
+            UpdatedAt = DateTime.UtcNow;
         }
 
-        public void ActualizarTiempos()
+        public void AddDomainEvent(DomainEvent evento)
         {
-            FechaActualizacion = DateTime.UtcNow;
+            Validator.NotNullObject(evento, "evento");
+            _domainEvents.Add(evento);
         }
 
-        public void AgregarEvento(DomainEvent evento)
+        public IReadOnlyList<DomainEvent> GetEvents()
         {
-            if (evento == null)
-                throw new ArgumentNullException(nameof(evento), "El evento no puede ser nulo.");
-
-            _eventosDominio.Add(evento);
+            return _domainEvents.AsReadOnly();
         }
 
-        public List<DomainEvent> ObtenerEventos()
+        public void ClearEvents()
         {
-            return new List<DomainEvent>(_eventosDominio);
-        }
-
-        public void LimpiarEventos()
-        {
-            _eventosDominio.Clear();
+            _domainEvents.Clear();
         }
     }
 }

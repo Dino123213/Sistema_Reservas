@@ -202,9 +202,43 @@ class Usuario {
   - Roles: List<Rol>
 }
 
-class Rol {
-  - Nombre: String
-  - Permisos: List<Permiso>
+
+interface Rol {
+  + Ascender() : void
+  + Degradar() : void
+  + ObtenerNombre(): String
+  + AgregarPermiso(permiso: Permiso): void
+  + RemoverPermiso(permiso: Permiso): void
+  + TienePermiso(permiso: Permiso): Boolean
+}
+
+class Jugador {
+  - Permisos : List<Permiso>
+  - usuario : Usuario
+  - PermisosExtras : int
+  - NOMBRE : String
+  + ObtenerNombre(): String
+  + AgregarPermiso(permiso: Permiso): void
+  + RemoverPermiso(permiso: Permiso): void
+  + TienePermiso(permiso: Permiso): Boolean
+}
+
+class Lider {
+  - Permisos : List<Permiso>
+  - usuario : Usuario
+  - PermisosExtras : int
+  - NOMBRE : String
+  + ObtenerNombre(): String
+  + AgregarPermiso(permiso: Permiso): void
+  + RemoverPermiso(permiso: Permiso): void
+  + TienePermiso(permiso: Permiso): Boolean
+}
+
+class Empleado {
+  - Permisos : List<Permiso>
+  - usuario : Usuario
+  - PermisosExtras : int
+  - NOMBRE : String
   + ObtenerNombre(): String
   + AgregarPermiso(permiso: Permiso): void
   + RemoverPermiso(permiso: Permiso): void
@@ -482,31 +516,43 @@ class CategoriaServicio extends EntidadBase {
 interface EstadoReserva {
     + Confirmar() : void
     + Cancelar() : void
-    + Completar() : void
+    + BuscarEquipo(Equipo team) : void
+    + BuscarRival(Equipo rival) : void
 }
 
-class Pendiente implements EstadoReserva {
+class Disponible implements EstadoReserva {
     + Confirmar() : void
     + Cancelar() : void
-    + Completar() : void
+    + BuscarEquipo(Equipo team) : void
+    + BuscarRival(Equipo rival) : void
 }
 
 class Confirmada implements EstadoReserva {
-    + Confirmar() : void
+   + Confirmar() : void
     + Cancelar() : void
-    + Completar() : void
+    + BuscarEquipo(Equipo team) : void
+    + BuscarRival(Equipo rival) : void
 }
 
-class Cancelada implements EstadoReserva {
+class BuscandoEquipo implements EstadoReserva {
     + Confirmar() : void
     + Cancelar() : void
-    + Completar() : void
+    + BuscarEquipo(Equipo team) : void
+    + BuscarRival(Equipo rival) : void
 }
 
-class Completada implements EstadoReserva {
+class BuscandoRival implements EstadoReserva {
     + Confirmar() : void
     + Cancelar() : void
-    + Completar() : void
+    + BuscarEquipo(Equipo team) : void
+    + BuscarRival(Equipo rival) : void
+}
+
+class Vencida implements EstadoReserva {
+    + Confirmar() : void
+    + Cancelar() : void
+    + BuscarEquipo(Equipo team) : void
+    + BuscarRival(Equipo rival) : void
 }
 
 class Reserva extends EntidadBase {
@@ -514,6 +560,7 @@ class Reserva extends EntidadBase {
     - Servicio : ServicioReservable
     - Estado : EstadoReserva
     - FechaReserva : Datetime
+    - HoraReserva : TimeSnap
     + EstablecerEstado(estado: EstadoReserva) : void
     + Confirmar() : void
     + Cancelar() : void
@@ -572,6 +619,8 @@ class Equipo extends EntidadBase {
     - Nombre : String
     - Miembros : List<Usuario>
     - Lider : Usuario
+    - BuscandoRival : Boolean   
+    - Tipo : Sexo
     + AgregarMiembro(Usuario) : void
     + RemoverMiembro(Usuario) : void
     + CambiarLider(Usuario) : void
@@ -909,6 +958,12 @@ y pueda chequear que acciones puede realizar
 sin revisar permisos constantemente
 end note
 
+note top of Empleado 
+Se creara un unico
+rol sin jerarquias ni cambios pero con mas importancia en 
+los permisos y chequeos constantes
+end note
+
 note right of EntidadBase
 Entidad base que proporciona
 gesti贸n de eventos de dominio.
@@ -968,6 +1023,4 @@ note top of IRepositorio
 Aplica el patrón "Repository" para abstraer el acceso a la base de datos y proporcionar una interfaz centrada en el dominio.
 Simplifica la interacción con la base de datos y asegura un enfoque centrado en el dominio.
 end note
-
-
 @enduml

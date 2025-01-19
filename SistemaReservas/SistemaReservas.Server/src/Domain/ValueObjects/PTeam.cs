@@ -12,8 +12,9 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects
         public List<User> team;
         public User Lider { get; set; }
         public Boolean SearchingRival { get; set; }
-        public PTeam (String name,User user, Sexo tipo, int size) {  //Constructor para equipos con miembros ocultos
-            TeamName=name;
+        public PTeam(String name, User user, Sexo tipo, int size)
+        {  //Constructor para equipos con miembros ocultos
+            TeamName = name;
             Lider = user;
             Lider = user;
             Tipo = tipo;
@@ -22,7 +23,7 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects
             SearchingRival = true;
         }
 
-        public PTeam (String name,User user, List<User> Team, Sexo tipo, int size) //Constructor para equipos con miembros visibles
+        public PTeam(String name, User user, List<User> Team, Sexo tipo, int size) //Constructor para equipos con miembros visibles
         {
             TeamName = name;
             Lider = user;
@@ -32,12 +33,12 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects
             SearchingRival = true;
         }
 
-        public PTeam (User user, List<User> Team, int size)
+        public PTeam(User user, List<User> Team, int size)
         {
             TeamName = "";
             Lider = user;
             team = Team; // Puede ser nulo
-            Size=size;
+            Size = size;
             SearchingRival = false;//Team sera un solo team en el cual se encargaran los jugadores
         }
 
@@ -47,5 +48,39 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects
             team.Clear();
             Lider = null;
         }
+
+        public void AddMember(User user)
+        {
+            if (SearchingRival && team.Count < Size / 2)
+            {
+                team.Add(user);
+            }
+            else
+            {
+                System.Console.WriteLine("El equipo esta lleno");
+            }
+
+
+        }
+        public void RemoverMiembro(User user)
+        {
+            if (team.Remove(user))
+            {
+                System.Console.WriteLine("El usuario fue removido con exito");
+            }
+            else
+            {
+                System.Console.WriteLine("El usuario no se encuentra en el equipo");
+            }
+        }
+        public void CambiarLider(User user)
+        {
+            if (user != null)
+            {
+                Lider= user;
+                System.Console.WriteLine("Lider cambiado con exito");
+            }
+        }
+
     }
 }

@@ -11,10 +11,6 @@ namespace SistemaReservas.Server.src.Application.Domain.Entities.BookingStateFol
             this.booking = booking;
         }
 
-        public void ChangeEstate()
-        {
-            System.Console.WriteLine("La reserva ha caducado");
-        }
 
         public void Confirm()
         {
@@ -24,7 +20,7 @@ namespace SistemaReservas.Server.src.Application.Domain.Entities.BookingStateFol
         {
             System.Console.WriteLine("La reserva ha caducado");
         }
-        public void FindingTeam(Team team)
+        public void FindingTeam(PTeam team)
         {
             System.Console.WriteLine("La reserva ha caducado");
         }

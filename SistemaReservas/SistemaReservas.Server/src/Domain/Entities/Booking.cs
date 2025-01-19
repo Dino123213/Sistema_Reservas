@@ -9,13 +9,18 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public User Customer { get; set; }
         public Service Service { get; set; }
         public IBookingState State { get; set; }
-        public DateTime FechaReserva { get; set; }
+        public DateTime BookingDate { get; set; }
 
-        public Booking(User customer, Service service, IBookingState state, DateTime fechaReserva)
+        public TimeSpan BookingTime { get; set; }
+
+        public Boolean ReserveInstantly {  get; set; }
+
+        public Booking(User customer, Service service, IBookingState state, DateTime bookingDate , TimeSpan bookingTime)
         {
             Customer = customer;
             Service = service;
-            FechaReserva = fechaReserva;
+            BookingDate = bookingDate;
+            BookingTime = bookingTime;
             State = new Available(this);
         }
 
@@ -24,12 +29,12 @@ namespace SistemaReservas.Server.src.Domain.Entities
             State.Confirm();
         }
 
-        public void FindTeam(Team team)
+        public void FindTeam(PTeam team)
         {
-            State.FindingTeam();
+            State.FindingTeam(team);
         }
 
-        public void FindRival(Team team )
+        public void FindRival(PTeam team )
         {
             State.FindingTeam(team);
         }

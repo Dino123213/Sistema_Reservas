@@ -13,10 +13,6 @@ namespace SistemaReservas.Server.src.Domain.Entities.BookingStateFolder
             this.booking = booking;
         }
 
-        public void ChangeEstate()
-        {
-
-        }
 
         public void Confirm()
         {
@@ -26,15 +22,20 @@ namespace SistemaReservas.Server.src.Domain.Entities.BookingStateFolder
         {
             System.Console.WriteLine("Ya fui cancelada");
         }
-        public void FindingTeam(Team team)
+        public void FindingTeam(PTeam team)
         {
             System.Console.WriteLine("Inicia la busqueda de equipo ");
-            booking.State = new FindTeam(booking);
+            booking.State = new FindTeam(booking,team);
         }
 
         public void Overdue()
         {
-
+            DateTime ActualDate = DateTime.Now;
+            TimeSpan ActualTime = DateTime.Now.TimeOfDay;
+            if (booking.BookingDate < ActualDate || booking.BookingTime < ActualTime)
+            {
+                booking.State = new OverdueC(booking);
+            }
         }
     }
 }

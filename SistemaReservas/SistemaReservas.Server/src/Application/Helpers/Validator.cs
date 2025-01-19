@@ -1,0 +1,37 @@
+﻿namespace SistemaReservas.Server.src.Application.Helpers
+{
+    public class Validator
+    {
+        public static void EnsureEnumIsValid<T>(int value)
+        {
+            if (!Enum.IsDefined(typeof(T), value))
+            {
+                throw new ArgumentException($"El valor {value} no es un valor válido del tipo de enumeración {typeof(T).Name}.", nameof(value));
+            }
+        }
+
+        public static void EnumNotNull<T>()
+        {
+            if (!typeof(T).IsEnum)
+            {
+                throw new ArgumentException($"El tipo {typeof(T).Name} no es un tipo de enumeración.", nameof(T));
+            }
+        }
+
+        public static void EnsureGuidIsValid(Guid value)
+        {
+            if (Guid.Empty.Equals(value))
+            {
+                throw new ArgumentException("El GUID no puede ser vacío", nameof(value));
+            }
+        }
+
+        public static void EnsureStringIsValid(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                throw new ArgumentException("La cadena no puede ser nula o vacía", nameof(value));
+            }
+        }
+    }
+}

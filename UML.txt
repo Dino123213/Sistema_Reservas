@@ -14,17 +14,19 @@ abstract class EntidadBase {
 }
 
 ' Interfaz para Eventos de Dominio
-interface EventoDominio {
-    + ObtenerInformacion() : Map<String, Object>
+abstract class DomainEvent {
+    + ObtenerInformacion() : Dictionary<String, Object>
 }
 
-' Evento dominio
-class EventoCreacion implements EventoDominio {
-    - timestamp : Datetime
-    - entidadID : UUID
-    + ObtenerInformacion() : Map<String, Object>
+class CreatedAccountEvent implements DomainEvent {
+    + Id : Guid
+    + UserId : Guid
+    + TipoAutenticacion : TipoAutenticacion
+    + Ip : String
+    + Timestamp : DateTime 
+    + ObtenerInformacion() : Dictionary<String, Object>
 }
-' Nueva Evento agregado para orden
+
 class EventoReserva implements EventoDominio {
     - timestamp : Datetime
     - entidadID : UUID
@@ -33,74 +35,81 @@ class EventoReserva implements EventoDominio {
     + CambiarEstado() : void
 }
 
-class EventoInicioSesion implements EventoDominio {
-    - timestamp: Datetime
-    - usuario: Usuario
-    - ip: String
-    - entidadID : UUID 
-    + ObtenerInformacion() : Map<String, Object>
+class LoginEvent implements DomainEvent {
+    + Id : Guid
+    + UserId : Guid
+    + TipoAutenticacion : TipoAutenticacion
+    + Ip : String
+    + Timestamp : DateTime 
+    + ObtenerInformacion() : Dictionary<String, Object>
 }
 
-class EventoRegistro implements EventoDominio {
-    - timestamp: Datetime
-    - usuario: Usuario
-    - ip: String
-    - entidadID : UUID
-    + ObtenerInformacion() : Map<String, Object>
+class RegisterAccountEvent implements DomainEvent {
+    + Id : Guid
+    + UserId : Guid
+    + TipoAutenticacion : TipoAutenticacion
+    + Ip : String
+    + Timestamp : DateTime 
+    + ObtenerInformacion() : Dictionary<String, Object>
 }
 
-class EventoSolicitudCambioContrasenia implements EventoDominio {
-    - timestamp: Datetime
-    - usuario: Usuario
-    - ip: String
-    - entidadID : UUID
-    + ObtenerInformacion() : Map<String, Object>
+class ChangePasswordRequestEvent implements DomainEvent {
+    + Id : Guid
+    + UserId : Guid
+    + Ip : String
+    + Timestamp : DateTime 
+    + ObtenerInformacion() : Dictionary<String, Object>
 }
 
-class EventoCambioContrasenia implements EventoDominio {
-    - timestamp: Datetime
-    - usuario: Usuario
-    - ip: String
-    - entidadID : UUID
-    + ObtenerInformacion() : Map<String, Object>    
+class ChangePasswordEvent implements DomainEvent {
+    + Id : Guid
+    + UserId : Guid
+    + Ip : String
+    + Timestamp : DateTime 
+    + ObtenerInformacion() : Dictionary<String, Object>  
 }
 
-
-class EventoSolicitudCambioEmail implements EventoDominio {
-    - timestamp: Datetime
-    - usuario: Usuario
-    - ip: String
-    - entidadID : UUID
-    + ObtenerInformacion() : Map<String, Object>
+class ChangeEmailRequestEvent implements DomainEvent {
+    + Id : Guid
+    + UserId : Guid
+    + Ip : String
+    + Timestamp : DateTime 
+    + ObtenerInformacion() : Dictionary<String, Object>  
 }
 
-class EventoCambioEmail implements EventoDominio {
-    - timestamp: Datetime
-    - usuario: Usuario
-    - ip: String
-    - entidadID : UUID
-    + ObtenerInformacion() : Map<String, Object>
+class ChangeEmailEvent implements DomainEvent {
+    + Id : Guid
+    + UserId : Guid
+    + NewEmail : String
+    + Ip : String
+    + Timestamp : DateTime 
+    + ObtenerInformacion() : Dictionary<String, Object>  
 }
 
-class EventoInicioSesionFallido implements EventoDominio {
-    - timestamp: Datetime
-    - usuario: Usuario ' Usuario al que se intento acceder sin suceso
-    - ip: String
-    - entidadID : UUID
-    + ObtenerInformacion() : Map<String, Object>
+class FailedLoginEvent implements DomainEvent {
+    + Id : Guid
+    + UserId : Guid
+    + TipoAutenticacion : TipoAutenticacion
+    + Ip : String
+    + Timestamp : DateTime 
+    + ObtenerInformacion() : Dictionary<String, Object>
 }
 
-class EventoNotificacionEnviada implements EventoDominio {
-    - timestamp : Datetime
-    - entidadID : UUID
-    + ObtenerInformacion() : Map<String, Object>
+class SentNotificationEvent implements DomainEvent {
+    + Id : Guid
+    + MessageId : Guid
+    + TipoCanalNotificacion : TipoCanalNotificacion
+    + Ip : String
+    + Timestamp : DateTime 
+    + ObtenerInformacion() : Dictionary<String, Object>
 }
 
-
-class EventoFeedbackRecibido implements EventoDominio {
-    - timestamp : Datetime
-    - entidadID : UUID
-    + ObtenerInformacion() : Map<String, Object>
+class FeedbackReceivedEvent implements DomainEvent {
+    + Id : Guid
+    + FeedbackId : Guid
+    + Ip : String
+    + Timestamp : DateTime 
+    + ObtenerInformacion() : Dictionary<String, Object>
 }
 
 ' Patron state para transicion entre reservas

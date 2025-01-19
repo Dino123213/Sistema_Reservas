@@ -7,13 +7,19 @@ namespace SistemaReservas.Server.src.Domain.Entities
     public abstract class BaseEntity
     {
         // Propiedades
-        public Guid Id { get; protected set; } = Guid.NewGuid(); // ID único
-        public DateTime CreatedAt { get; protected set; } = DateTime.UtcNow; // Fecha de creación
-        public DateTime UpdatedAt { get; protected set; } = DateTime.UtcNow; // Fecha de última actualización
-        private readonly List<DomainEvent> _domainEvents = new(); // Lista de eventos de dominio
+        public Guid Id { get; protected set; } // ID único
+        public DateTime CreatedAt { get; protected set; } // Fecha de creación
+        public DateTime UpdatedAt { get; protected set; } // Fecha de última actualización
+        private readonly List<DomainEvent> _domainEvents;  // Lista de eventos de dominio
 
         // Constructor
-        protected BaseEntity() { }
+        protected BaseEntity()
+        {
+            this.Id = Guid.NewGuid();
+            this.CreatedAt = DateTime.UtcNow;
+            this.UpdatedAt = DateTime.UtcNow;
+            this._domainEvents = new List<DomainEvent>();
+        }
 
         public void UpdateUpdatedAt()
         {

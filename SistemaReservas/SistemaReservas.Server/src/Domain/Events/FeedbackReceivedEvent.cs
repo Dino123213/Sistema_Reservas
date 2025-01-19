@@ -1,21 +1,31 @@
-﻿
+﻿using SistemaReservas.Server.src.Application.Helpers;
 namespace SistemaReservas.Server.src.Domain.Events
 {
     public class FeedbackReceivedEvent : DomainEvent
     {
-        private DateTime timestamp { get; set; }
-        private Guid id { get; set; }
-        public FeedbackReceivedEvent(DateTime timestamp, Guid id)
+        public Guid Id { get; private set; } = Guid.NewGuid();
+        public Guid FeedbackId { get; private set; } // Con este ID se puede obtener el id del usuario que la envio
+        public string Ip { get; private set; }
+        public DateTime Timestamp { get; private set; }
+
+
+        public FeedbackReceivedEvent(Guid feedbackId, string ip)
         {
-            this.timestamp = timestamp;
-            this.id = id;
+            Validator.EnsureGuidIsValid(feedbackId, "FeedbackId");
+            Validator.EnsureStringIsValid(ip);
+            this.FeedbackId = feedbackId;
+            this.Ip = ip;
+            this.Timestamp = DateTime.UtcNow;
         }
-        public override Dictionary<string, object> ObtenerInformacion()
+
+        public override Dictionary<String, object> ObtenerInformacion()
         {
-            return new Dictionary<string, object>
+            return new Dictionary<String, object>
             {
-                { "timestamp", timestamp },
-                { "id", id }
+                { "Id", Id },
+                { "FeedbackId", FeedbackId },
+                { "Ip", Ip },
+                { "Timestamp", Timestamp }
             };
         }
     }

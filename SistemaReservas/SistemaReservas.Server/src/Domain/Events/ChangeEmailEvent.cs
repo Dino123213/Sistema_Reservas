@@ -1,28 +1,34 @@
-﻿using SistemaReservas.Server.src.Domain.Entities;
+﻿using SistemaReservas.Server.src.Application.Helpers;
 namespace SistemaReservas.Server.src.Domain.Events
 {
     public class ChangeEmailEvent : DomainEvent
     {
-        private Guid id { get; set; }
-        private User usuario { get; set; }
-        private string ip { get; set; }
-        private DateTime timestamp { get; set; }
+        public Guid Id { get; private set; } = Guid.NewGuid();
+        public Guid UserID { get; private set; }
+        public string NewEmail { get; private set; }
+        public string Ip { get; private set; }
+        public DateTime Timestamp { get; private set; }
 
-        public ChangeEmailEvent(Guid id, User usuario, string ip, DateTime timestamp)
+        public ChangeEmailEvent(Guid userId, string newEmail, string ip)
         {
-            this.id = id;
-            this.usuario = usuario;
-            this.ip = ip;
-            this.timestamp = timestamp;
+            Validator.EnsureGuidIsValid(userId, "UserId");
+            Validator.EnsureStringIsValid(newEmail);
+            Validator.EnsureStringIsValid(ip);
+            this.UserID = userId;
+            this.Ip = ip;
+            this.NewEmail = newEmail;
+            this.Timestamp = DateTime.UtcNow;
         }
+
         public override Dictionary<string, object> ObtenerInformacion()
         {
             return new Dictionary<string, object>
             {
-                { "id", id },
-                { "usuario", usuario },
-                { "ip", ip },
-                { "timestamp", timestamp }
+                { "Id", Id },
+                { "UserId", UserID },
+                { "Ip", Ip },
+                { "NewEmail", NewEmail },
+                { "Timestamp", Timestamp }
             };
         }
     }

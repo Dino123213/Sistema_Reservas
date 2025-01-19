@@ -1,29 +1,30 @@
-﻿using SistemaReservas.Server.src.Domain.Entities;
+﻿using SistemaReservas.Server.src.Application.Helpers;
 namespace SistemaReservas.Server.src.Domain.Events
 {
     public class ChangePasswordEvent : DomainEvent
     {
-        private Guid id { get; set; }
-        private DateTime timestamp { get; set; }
-        private User usuario { get; set; }
-        private string ip { get; set; }
+        public Guid Id { get; private set; } = Guid.NewGuid();
+        public DateTime Timestamp { get; private set; }
+        public Guid UserId { get; private set; }
+        public string Ip { get; private set; }
 
-        public ChangePasswordEvent(Guid id, User usuario, string ip, DateTime timestamp)
+        public ChangePasswordEvent(Guid userId, string ip)
         {
-            this.id = id;
-            this.usuario = usuario;
-            this.ip = ip;
-            this.timestamp = timestamp;
+            Validator.EnsureGuidIsValid(userId, "UserId");
+            Validator.EnsureStringIsValid(ip);
+            this.UserId = userId;
+            this.Ip = ip;
+            this.Timestamp = DateTime.UtcNow;
         }
 
         public override Dictionary<String, Object> ObtenerInformacion()
         {
             return new Dictionary<String, Object>
             {
-                { "id", id },
-                { "timestamp", timestamp },
-                { "usuario", usuario },
-                { "ip", ip }
+                { "Id", Id },
+                { "Timestamp", Timestamp },
+                { "UserId", UserId },
+                { "Ip", Ip }
             };
         }
     }

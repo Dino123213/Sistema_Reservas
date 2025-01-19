@@ -1,4 +1,5 @@
-﻿namespace SistemaReservas.Server.src.Domain.Events
+﻿using SistemaReservas.Server.src.Application.Helpers;
+namespace SistemaReservas.Server.src.Domain.Events
 {
     public class ChangePasswordRequestEvent : DomainEvent
     {
@@ -12,15 +13,8 @@
 
         public ChangePasswordRequestEvent(Guid userId, string ip)
         {
-            if (Guid.Empty.Equals(userId))
-            {
-                throw new ArgumentNullException(nameof(userId), "El usuario no puede ser nulo");
-            }
-
-            if (string.IsNullOrWhiteSpace(ip))
-            {
-                throw new ArgumentException(nameof(ip), "La dirección IP no puede ser nula o vacía");
-            }
+            Validator.EnsureGuidIsValid(userId, "UserId");
+            Validator.EnsureStringIsValid(ip);
             this.UserId = userId;
             this.Ip = ip;
             this.Timestamp = DateTime.UtcNow;

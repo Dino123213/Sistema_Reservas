@@ -1,21 +1,36 @@
-﻿namespace SistemaReservas.Server.src.Domain.Events
+﻿using SistemaReservas.Server.src.Application.Helpers;
+using SistemaReservas.Server.src.Domain.Enums;
+
+namespace SistemaReservas.Server.src.Domain.Events
 {
     public class LoginEvent : DomainEvent
     {
-        private DateTime timestamp { get; set; }
-        private Guid id { get; set; }
+        public Guid Id { get; private set; } = Guid.NewGuid();
+        public Guid UserId { get; private set; }
+        public string Ip { get; private set; }
+        public DateTime Timestamp { get; private set; }
+        public TipoAutenticacion TipoAutenticacion { get; private set; }
 
-        public LoginEvent(DateTime timestamp, Guid id)
+        public LoginEvent(Guid userId, string ip, TipoAutenticacion tipoAutenticacion)
         {
-            this.timestamp = timestamp;
-            this.id = id;
+            Validator.EnsureGuidIsValid(userId, "UserId");
+            Validator.EnsureStringIsValid(ip);
+            Validator.EnumNotNull<TipoAutenticacion>();
+            this.UserId = userId;
+            this.Ip = ip;
+            this.TipoAutenticacion = tipoAutenticacion;
+            this.Timestamp = DateTime.UtcNow;
         }
-        public override Dictionary<string, object> ObtenerInformacion()
+
+        public override Dictionary<String, Object> ObtenerInformacion()
         {
-            return new Dictionary<string, object>
+            return new Dictionary<String, Object>
             {
-                { "timestamp", timestamp },
-                { "id", id }
+                { "Id", Id },
+                { "UserId", UserId },
+                { "Ip", Ip },
+                { "TipoAutenticacion", TipoAutenticacion },
+                { "Timestamp", Timestamp }
             };
         }
     }

@@ -10,13 +10,21 @@
             }
         }
 
-        public static void EnumNotNull<T>()
+        public static void EnsureEnumIsValidAndNotNull<T>(T value, string paramName) where T : struct, Enum
         {
+            // Verificar que el tipo T es una enumeración
             if (!typeof(T).IsEnum)
             {
                 throw new ArgumentException($"El tipo {typeof(T).Name} no es un tipo de enumeración.", nameof(T));
             }
+
+            // Verificar que el valor no sea nulo o inválido
+            if (!Enum.IsDefined(typeof(T), value))
+            {
+                throw new ArgumentException($"El valor '{value}' no es válido para la enumeración {typeof(T).Name}.", paramName);
+            }
         }
+
 
         public static void EnsureGuidIsValid(Guid value, string field)
         {
@@ -39,6 +47,22 @@
             if (value == null)
             {
                 throw new ArgumentException($"El {field} no puede ser nulo", nameof(value));
+            }
+        }
+
+        public static void EnsureDictionaryIsValid(Dictionary<string, object> dictionary)
+        {
+            if (dictionary == null || dictionary.Count == 0)
+            {
+                throw new ArgumentException("El diccionario no puede ser nulo o vacío", nameof(dictionary));
+            }
+        }
+
+        public static void EnsureIsPositiveInteger(int value, string field)
+        {
+            if (value < 0)
+            {
+                throw new ArgumentException($"El {field} no puede ser menor o igual a cero", nameof(value));
             }
         }
     }

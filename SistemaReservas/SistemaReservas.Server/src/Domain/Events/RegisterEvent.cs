@@ -1,7 +1,5 @@
 ﻿using SistemaReservas.Server.src.Application.Helpers;
-using SistemaReservas.Server.src.Domain.Entities;
 using SistemaReservas.Server.src.Domain.Enums;
-using SistemaReservas.Server.src.Domain.Events;
 namespace SistemaReservas.Server.src.Domain.Events
 {
     public class RegisterEvent : DomainEvent

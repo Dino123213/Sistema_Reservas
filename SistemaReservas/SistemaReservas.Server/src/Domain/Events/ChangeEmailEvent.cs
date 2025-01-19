@@ -1,4 +1,5 @@
-﻿namespace SistemaReservas.Server.src.Domain.Events
+﻿using SistemaReservas.Server.src.Application.Helpers;
+namespace SistemaReservas.Server.src.Domain.Events
 {
     public class ChangeEmailEvent : DomainEvent
     {
@@ -10,19 +11,9 @@
 
         public ChangeEmailEvent(Guid userId, string newEmail, string ip)
         {
-            if (userId == Guid.Empty)
-            {
-                throw new ArgumentNullException(nameof(userId), "El ID de usuario no puede ser nulo");
-            }
-            if (string.IsNullOrWhiteSpace(newEmail))
-            {
-                throw new ArgumentNullException(nameof(newEmail), "El nuevo email no puede ser nulo o vacío");
-            }
-            if (string.IsNullOrWhiteSpace(ip))
-            {
-                throw new ArgumentNullException(nameof(ip), "La dirección IP no puede ser nula");
-            }
-
+            Validator.EnsureGuidIsValid(userId);
+            Validator.EnsureStringIsValid(newEmail);
+            Validator.EnsureStringIsValid(ip);
             this.UserID = userId;
             this.Ip = ip;
             this.NewEmail = newEmail;

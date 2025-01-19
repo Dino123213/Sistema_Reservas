@@ -2,7 +2,7 @@ namespace SistemaReservas.Server.src.Domain.Enums
 {
     public enum Sexo
     {
-        Masculino,
-        Femenino
+        Masculino = 0,
+        Femenino = 1
     }
 }

@@ -12,7 +12,7 @@ namespace SistemaReservas.Server.src.Domain.Events
 
         public FailedLoginEvent(Guid userId, string ip, TipoAutenticacion tipoAutenticacion)
         {
-            Validator.EnsureGuidIsValid(userId);
+            Validator.EnsureGuidIsValid(userId, "UserId");
             Validator.EnsureStringIsValid(ip);
             Validator.EnumNotNull<TipoAutenticacion>();
             this.UserId = userId;

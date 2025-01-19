@@ -18,11 +18,11 @@
             }
         }
 
-        public static void EnsureGuidIsValid(Guid value)
+        public static void EnsureGuidIsValid(Guid value, string field)
         {
             if (Guid.Empty.Equals(value))
             {
-                throw new ArgumentException("El GUID no puede ser vacío", nameof(value));
+                throw new ArgumentException($"El {field} no puede estar vacio", nameof(value));
             }
         }
 

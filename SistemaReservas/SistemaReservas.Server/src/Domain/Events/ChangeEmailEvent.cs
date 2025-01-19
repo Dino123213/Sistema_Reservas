@@ -1,27 +1,31 @@
-﻿using SistemaReservas.Server.src.Domain.Entities;
-
-namespace SistemaReservas.Server.src.Domain.Events
+﻿namespace SistemaReservas.Server.src.Domain.Events
 {
     public class ChangeEmailEvent : DomainEvent
     {
         public Guid Id { get; private set; } = Guid.NewGuid();
-        public User User { get; private set; }
+        public Guid UserID { get; private set; }
+        public string NewEmail { get; private set; }
         public string Ip { get; private set; }
         public DateTime Timestamp { get; private set; }
 
-        public ChangeEmailEvent(User usuario, string ip)
+        public ChangeEmailEvent(Guid userId, string newEmail, string ip)
         {
-            if (usuario == null)
+            if (userId == Guid.Empty)
             {
-                throw new ArgumentNullException(nameof(usuario), "El usuario no puede ser nulo");
+                throw new ArgumentNullException(nameof(userId), "El ID de usuario no puede ser nulo");
+            }
+            if (string.IsNullOrWhiteSpace(newEmail))
+            {
+                throw new ArgumentNullException(nameof(newEmail), "El nuevo email no puede ser nulo o vacío");
             }
             if (string.IsNullOrWhiteSpace(ip))
             {
                 throw new ArgumentNullException(nameof(ip), "La dirección IP no puede ser nula");
             }
 
-            this.User = usuario;
+            this.UserID = userId;
             this.Ip = ip;
+            this.NewEmail = newEmail;
             this.Timestamp = DateTime.UtcNow;
         }
 
@@ -29,10 +33,11 @@ namespace SistemaReservas.Server.src.Domain.Events
         {
             return new Dictionary<string, object>
             {
-                { "id", Id },
-                { "usuario", User },
-                { "ip", Ip },
-                { "timestamp", Timestamp }
+                { "Id", Id },
+                { "UserId", UserID },
+                { "Ip", Ip },
+                { "NewEmail", NewEmail },
+                { "Timestamp", Timestamp }
             };
         }
     }

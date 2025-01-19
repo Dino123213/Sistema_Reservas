@@ -1,23 +1,36 @@
-﻿
+﻿using SistemaReservas.Server.src.Application.Helpers;
+using SistemaReservas.Server.src.Domain.Enums;
+
 namespace SistemaReservas.Server.src.Domain.Events
 {
     public class SentNotificationEvent : DomainEvent
     {
-        private DateTime timestamp { get; set; }
-        private Guid id { get; set; }
+        public Guid Id { get; private set; } = Guid.NewGuid();
+        public Guid MessageId { get; private set; } // Con este ID se puede obtener el usuario al que se le fue enviada la notificacion
+        public string Ip { get; private set; }
+        public DateTime Timestamp { get; private set; }
+        public TipoCanalNotificacion TipoCanalNotificacion { get; private set; }
 
-        public SentNotificationEvent(DateTime timestamp, Guid id)
+        public SentNotificationEvent(Guid messageId, string ip, TipoCanalNotificacion tipoCanalNotificacion)
         {
-            this.timestamp = timestamp;
-            this.id = id;
+            Validator.EnsureGuidIsValid(messageId, "MessageId");
+            Validator.EnsureStringIsValid(ip);
+            Validator.EnumNotNull<TipoCanalNotificacion>();
+            this.MessageId = messageId;
+            this.Ip = ip;
+            this.TipoCanalNotificacion = tipoCanalNotificacion;
+            this.Timestamp = DateTime.UtcNow;
         }
 
-        public override Dictionary<string, object> ObtenerInformacion()
+        public override Dictionary<String, Object> ObtenerInformacion()
         {
-            return new Dictionary<string, object>
+            return new Dictionary<String, Object>
             {
-                { "timestamp", timestamp },
-                { "id", id }
+                { "Id", Id },
+                { "MessageId", MessageId },
+                { "Ip", Ip },
+                { "TipoCanalNotificacion", TipoCanalNotificacion },
+                { "Timestamp", Timestamp }
             };
         }
     }

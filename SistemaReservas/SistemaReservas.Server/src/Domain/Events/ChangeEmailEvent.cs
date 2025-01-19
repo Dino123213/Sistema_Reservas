@@ -11,7 +11,7 @@ namespace SistemaReservas.Server.src.Domain.Events
 
         public ChangeEmailEvent(Guid userId, string newEmail, string ip)
         {
-            Validator.EnsureGuidIsValid(userId);
+            Validator.EnsureGuidIsValid(userId, "UserId");
             Validator.EnsureStringIsValid(newEmail);
             Validator.EnsureStringIsValid(ip);
             this.UserID = userId;

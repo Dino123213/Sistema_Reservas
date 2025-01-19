@@ -10,7 +10,7 @@ namespace SistemaReservas.Server.src.Domain.Events
 
         public ChangeEmailRequestEvent(Guid userId, string ip)
         {
-            Validator.EnsureGuidIsValid(userId);
+            Validator.EnsureGuidIsValid(userId, "UserId");
             Validator.EnsureStringIsValid(ip);
             this.UserId = userId;
             this.Ip = ip;

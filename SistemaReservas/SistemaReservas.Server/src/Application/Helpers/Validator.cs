@@ -33,5 +33,13 @@
                 throw new ArgumentException("La cadena no puede ser nula o vacía", nameof(value));
             }
         }
+
+        public static void NotNullObject(object value, string field)
+        {
+            if (value == null)
+            {
+                throw new ArgumentException($"El {field} no puede ser nulo", nameof(value));
+            }
+        }
     }
 }

@@ -1,29 +1,34 @@
-﻿using SistemaReservas.Server.src.Domain.Entities;
-
-namespace SistemaReservas.Server.src.Domain.Events
+﻿namespace SistemaReservas.Server.src.Domain.Events
 {
     public class ChangeEmailRequestEvent : DomainEvent
     {
-        private Guid id { get; set; }
-        private DateTime timestamp { get; set; }
-        private User usuario { get; set; } 
-        private string ip { get; set; }
+        public Guid Id { get; private set; } = Guid.NewGuid();
+        public DateTime Timestamp { get; private set; }
+        public Guid UserId { get; private set; } 
+        public string Ip { get; private set; }
 
-        public ChangeEmailRequestEvent(Guid id, User usuario, string ip, DateTime timestamp)
+        public ChangeEmailRequestEvent(Guid userId, string ip)
         {
-            this.id = id;
-            this.usuario = usuario;
-            this.ip = ip;
-            this.timestamp = timestamp;
+            if (Guid.Empty.Equals(userId))
+            {
+                throw new ArgumentNullException(nameof(userId), "El id del usuario no puede ser nulo");
+            }
+            if (string.IsNullOrWhiteSpace(ip))
+            {
+                throw new ArgumentNullException(nameof(ip), "La dirección IP no puede ser nula");
+            }
+            this.UserId = userId;
+            this.Ip = ip;
+            this.Timestamp = DateTime.UtcNow;
         }
         public override Dictionary<String, Object> ObtenerInformacion()
         {
             return new Dictionary<String, Object>
             {
-                { "id", id },
-                { "timestamp", timestamp },
-                { "usuario", usuario },
-                { "ip", ip }
+                { "Id", Id },
+                { "Timestamp", Timestamp },
+                { "UserId", UserId },
+                { "Ip", Ip }    
             };
         }
     }

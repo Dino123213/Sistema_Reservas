@@ -10,7 +10,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public Guid Id { get; protected set; } // ID único
         public DateTime CreatedAt { get; protected set; } // Fecha de creación
         public DateTime UpdatedAt { get; protected set; } // Fecha de última actualización
-        private readonly List<DomainEvent> _domainEvents;  // Lista de eventos de dominio
+        private readonly List<DomainEvent> _domainEvents = new List<DomainEvent>();  // Lista de eventos de dominio
 
         // Constructor
         protected BaseEntity()
@@ -18,7 +18,6 @@ namespace SistemaReservas.Server.src.Domain.Entities
             this.Id = Guid.NewGuid();
             this.CreatedAt = DateTime.UtcNow;
             this.UpdatedAt = DateTime.UtcNow;
-            this._domainEvents = new List<DomainEvent>();
         }
 
         public void UpdateUpdatedAt()

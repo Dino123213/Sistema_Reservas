@@ -1,6 +1,6 @@
 ﻿namespace SistemaReservas.Server.src.Application.Interfaces
 {
-    public interface BookingState
+    public interface IBookingState
     {
     
         public void Confirm();

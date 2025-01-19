@@ -1,5 +1,3 @@
-using SistemaReservas.Server.src.Domain.Entities;
-
 namespace SistemaReservas.Server.src.Domain.Events
 {
     public abstract class DomainEvent

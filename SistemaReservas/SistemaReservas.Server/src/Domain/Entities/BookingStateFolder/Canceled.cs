@@ -1,10 +1,11 @@
 ﻿using SistemaReservas.Server.src.Application.Interfaces;
 using SistemaReservas.Server.src.Domain.Entities;
 using SistemaReservas.Server.src.Domain.Entities.BookingStateFolder;
+using SistemaReservas.Server.src.Domain.ValueObjects;
 
 namespace SistemaReservas.Server.src.Application.Domain.Entities.BookingStateFolder
 {
-    public class Canceled : BookingState
+    public class Canceled : IBookingState
     {
         public Booking booking { get; set; }
         public Canceled(Booking booking)
@@ -25,7 +26,7 @@ namespace SistemaReservas.Server.src.Application.Domain.Entities.BookingStateFol
         {
             System.Console.WriteLine("Ya fui cancelada");
         }
-        public void FindingTeam()
+        public void FindingTeam(Team team)
         {
             System.Console.WriteLine("Inicia la busqueda de equipo ");
             booking.State = new FindTeam(booking);

@@ -1,10 +1,11 @@
 ﻿using SistemaReservas.Server.src.Application.Interfaces;
 using SistemaReservas.Server.src.Domain.Entities;
 using SistemaReservas.Server.src.Domain.Entities.BookingStateFolder;
+using SistemaReservas.Server.src.Domain.ValueObjects;
 
 namespace SistemaReservas.Server.src.Application.Domain.Entities.BookingStateFolder
 {
-    public class Confirmed : BookingState
+    public class Confirmed : IBookingState
     {
         public Booking booking {  get; set; }
         public Confirmed(Booking booking) {
@@ -24,7 +25,7 @@ namespace SistemaReservas.Server.src.Application.Domain.Entities.BookingStateFol
         {
             booking.State = new Canceled(booking);
         }
-        public void FindingTeam()
+        public void FindingTeam(Team team)
         {
 
         }

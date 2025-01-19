@@ -1,6 +1,6 @@
 ﻿using SistemaReservas.Server.src.Application.Interfaces;
 using SistemaReservas.Server.src.Domain.Entities.BookingStateFolder;
-using SistemaReservas.Server.src.Dominio;
+using SistemaReservas.Server.src.Domain.ValueObjects;
 
 namespace SistemaReservas.Server.src.Domain.Entities
 {
@@ -8,10 +8,10 @@ namespace SistemaReservas.Server.src.Domain.Entities
     {
         public User Customer { get; set; }
         public Service Service { get; set; }
-        public BookingState State { get; set; }
+        public IBookingState State { get; set; }
         public DateTime FechaReserva { get; set; }
 
-        public Booking(User customer, Service service, BookingState state, DateTime fechaReserva)
+        public Booking(User customer, Service service, IBookingState state, DateTime fechaReserva)
         {
             Customer = customer;
             Service = service;
@@ -24,12 +24,12 @@ namespace SistemaReservas.Server.src.Domain.Entities
             State.Confirm();
         }
 
-        public void FindTeam()
+        public void FindTeam(Team team)
         {
             State.FindingTeam();
         }
 
-        public void FindRival(Team team)
+        public void FindRival(Team team )
         {
             State.FindingTeam(team);
         }

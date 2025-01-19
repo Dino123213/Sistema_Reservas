@@ -1,9 +1,10 @@
 ﻿using SistemaReservas.Server.src.Application.Interfaces;
 using SistemaReservas.Server.src.Domain.Entities;
+using SistemaReservas.Server.src.Domain.ValueObjects;
 
 namespace SistemaReservas.Server.src.Application.Domain.Entities.BookingStateFolder
 {
-    public class OverdueC : BookingState
+    public class OverdueC : IBookingState
     {
         public Booking booking {  get; set; }
         public OverdueC(Booking booking) { 
@@ -23,7 +24,7 @@ namespace SistemaReservas.Server.src.Application.Domain.Entities.BookingStateFol
         {
             System.Console.WriteLine("La reserva ha caducado");
         }
-        public void FindingTeam()
+        public void FindingTeam(Team team)
         {
             System.Console.WriteLine("La reserva ha caducado");
         }

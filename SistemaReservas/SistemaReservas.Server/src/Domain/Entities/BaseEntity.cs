@@ -40,3 +40,4 @@ namespace SistemaReservas.Server.src.Domain.Entities
             _eventosDominio.Clear();
         }
     }
+}

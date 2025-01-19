@@ -2,7 +2,7 @@
 using SistemaReservas.Server.src.Domain.Enums;
 namespace SistemaReservas.Server.src.Domain.Events
 {
-    public class RegisterEvent : DomainEvent
+    public class RegisterAccountEvent : DomainEvent
     {
         public Guid Id { get; private set; } = Guid.NewGuid();
         public Guid UserId { get; private set; }
@@ -10,7 +10,7 @@ namespace SistemaReservas.Server.src.Domain.Events
         public TipoAutenticacion TipoAutenticacion { get; private set; }
         public DateTime Timestamp { get; private set; }
 
-        public RegisterEvent(Guid userId, string ip, TipoAutenticacion tipoAutenticacion)
+        public RegisterAccountEvent(Guid userId, string ip, TipoAutenticacion tipoAutenticacion)
         {
             Validator.EnsureGuidIsValid(userId, "UserId");
             Validator.EnsureStringIsValid(ip);

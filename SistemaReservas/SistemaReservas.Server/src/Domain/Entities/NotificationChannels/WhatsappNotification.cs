@@ -10,7 +10,7 @@
 
         public override void Configure(Dictionary<String, Object> parameters)
         {
-            throw new NotImplementedException();
+            throw new NotImplementedException(); // Test
         }
 
         public override void Send(Guid receiverUserId, string title, string message)

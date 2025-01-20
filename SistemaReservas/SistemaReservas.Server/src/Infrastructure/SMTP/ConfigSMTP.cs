@@ -17,7 +17,7 @@
             _ssl = ssl;
         }
 
-        public bool ValidateConfiguration()
+        public bool ValidateConfig()
         {
             return !string.IsNullOrEmpty(_server) && _port > 0 && !string.IsNullOrEmpty(_user) && !string.IsNullOrEmpty(_password);
         }

@@ -91,3 +91,4 @@ appsettings*.json
 # SistemaReservas specific
 SistemaReservas/.vs/SistemaReservas/v17/.suo
 /.vs/SistemaReserva/v17/.wsuo
+/SistemaReservas/.vs/SistemaReservas/v17/.suo

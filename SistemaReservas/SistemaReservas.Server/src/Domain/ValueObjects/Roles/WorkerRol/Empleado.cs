@@ -2,7 +2,7 @@
 using SistemaReservas.Server.src.Domain.Entities;
 namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol
 {
-    public class Employee : IRol
+    public class Employee 
     {
         private const string NOMBRE_ROL = "Empleado"; // Rol Base con permisos Base // VIRGO VIRGO VIRGO
         private List<Permiso> permisos;

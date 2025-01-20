@@ -44,7 +44,7 @@ namespace SistemaReservas.Server.src.Domain.Entities.BookingStateFolder
                 this.Pteam.team.Add(user);
             }
             Pteam.BreakTeam();
-            this.Pteam.SearchingRival = false;
+        
             booking.State = new FindTeam(booking,this.Pteam);
         }
 

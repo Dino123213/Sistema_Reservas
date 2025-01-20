@@ -22,7 +22,7 @@ namespace SistemaReservas.Server.src.Domain.Entities.Notification
         public override Configure(Dictionary<String, Object> parameters)
         {
             Validator.EnsureDictionaryIsValid(parameters);
-            
+            //
         }
     }
 }

@@ -20,6 +20,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public IRol rol;
 
         // Constructor
+        //Testing
         public User(Guid id, string nombre, string apellido, string email, string telefono)
         {
             Id = id;

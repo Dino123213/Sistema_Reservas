@@ -1,12 +1,38 @@
 # Visual Studio
-.vs/
+.vs/*
 .vscode/
 *.vsidx
 *.suo
 *.user
 *.slnx.sqlite
 *.wsuo
-
+*.futdcache.*
+*.dtbcache.*
+*/.vs
+*/.vscode
+*/.vsix
+*/.vsix.*
+*/.vsixmanifest
+*/.vsixlangpack
+*/.vsixlangpack.*
+*/.vsixgallery
+*/.vsixgallery.*
+*/.vsixinstall
+*/.vsixinstall.*
+*/.vsixinstalllog
+*/.vsixinstalllog.*
+*/.vsixlog
+*/.vsixlog.*
+*/.vsixmanifest
+*/.vsixmanifest.*
+*/.vsixrecipe
+*/.vsixrecipe.*
+*/.vsixrecipe.log
+*/.vsixrecipe.log.*
+*/.vsixrecipe.json
+*/.vsixrecipe.json.*
+*/.vsixrecipe.log.json
+*/
 # Build results
 bin/
 obj/
@@ -65,4 +91,4 @@ appsettings*.json
 # SistemaReservas specific
 SistemaReservas/.vs/SistemaReservas/v17/.suo
 /.vs/SistemaReserva/v17/.wsuo
-/SistemaReservas/.vs/SistemaReservas/v17/DocumentLayout.json
+/SistemaReservas/.vs/SistemaReservas/v17/.suo

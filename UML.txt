@@ -303,44 +303,49 @@ GestorUsuario "1" --> "1" Usuario : gestiona
 GestorSeguridad "1" --> "1" Usuario : protege
 
 
-' === Validadores ===
+' === Enumerador EstadoEnvio ===
+enum EstadoEnvioNotificaciones {
+    PENDIENTE
+    ENVIADO
+    ERROR
+}
 
+' === Validadores ===
 interface IValidador<T> {
     + Validar(entidad: T): bool
 }
 
-class ValidadorNotificacion implements IValidador<Notificacion> {
-    + Validar(notificacion: Notificacion): bool
+class ServicioValidacion<T> {
+    - validador: IValidador<T>
+    + Validar(entidad: T): bool
 }
 
-class ValidadorFeedback implements IValidador<Feedback> {
-    + Validar(feedback: Feedback): bool
+class ServicioValidacionNotificaciones extends ServicioValidacion<Notificacion> {
+    + Validar(entidad: Notificacion): bool
 }
 
-class ServicioValidacionNotificaciones {
-    - validador: IValidador<Notificacion>
-    + Validar(notificacion: Notificacion): bool
+class ServicioValidacionFeedback extends ServicioValidacion<Feedback> {
+    + Validar(entidad: Feedback): bool
 }
 
-IValidador <|.. ValidadorNotificacion
-ServicioValidacionNotificaciones "1" -- "1" IValidador : utiliza
+IValidador <|.. ServicioValidacion
+ServicioValidacion <|-- ServicioValidacionNotificaciones
+ServicioValidacion <|-- ServicioValidacionFeedback
 
 
 ' === Configuración SMTP ===
 class ConfiguracionSMTP {
-    - Servidor : String
-    - Puerto : int
-    - Usuario : String
-    - Contraseña : String
-    - UsaSSL : bool
+    - Servidor: String
+    - Puerto: int
+    - Usuario: String
+    - Contraseña: String
+    - UsaSSL: bool
+    + ValidarConfiguracion(): bool
 }
-
 
 ConfiguracionSMTP "1" <-- "1" NotificacionEmail : usa
 
-
 ' === Fábrica de Canales ===
-
 interface ICanalFactory {
     + CrearCanal(tipo: String, parametros: Map<String, Object>): CanalNotificacion
 }
@@ -353,70 +358,74 @@ ICanalFactory <|.. CanalFactory
 
 ' === Notificaciones y Canales ===
 interface INotificable {
-    + EnviarNotificacion(titulo: String, mensaje: String) : void
+    + EnviarNotificacion(titulo: String, mensaje: String): void
 }
 
 abstract class CanalNotificacion {
-    - Nombre : String
-    + Tipo : String
-    + Configurar(parametros: Map<String, Object>) : void
-    + Enviar(titulo: String, mensaje: String, destino: Object) : void
+    - Nombre: String
+    + Tipo: String
+    + Configurar(parametros: Map<String, Object>): void
+    + Enviar(titulo: String, mensaje: String, destino: Object): void
+    + ValidarConfiguracion(): bool
 }
 
 class NotificacionSistema extends CanalNotificacion {
-    + Enviar(titulo: String, mensaje: String, destino: Object) : void
+    + Enviar(titulo: String, mensaje: String, destino: Object): void
 }
 
 
 class NotificacionEmail extends CanalNotificacion {
-    - smtpConfig : ConfiguracionSMTP
+    - smtpConfig: ConfiguracionSMTP
     + ConfigurarSMTP(config: ConfiguracionSMTP): void
     + Enviar(titulo: String, mensaje: String, destino: String): void
 }
 
 class NotificacionWhatsApp extends CanalNotificacion {
-    + Enviar(titulo: String, mensaje: String, destino: Object) : void
+    + Enviar(titulo: String, mensaje: String, destino: Object): void
 }
 
 class Notificacion extends EntidadBase implements INotificable {
-    - Titulo : String
-    - Mensaje : String
-    - UsuarioDestino : Usuario
-    - Canal : CanalNotificacion
-    - Prioridad : Enum { ALTA, MEDIA, BAJA }
-    + EnviarNotificacion(titulo: String, mensaje: String) : void
+    - Titulo: String
+    - Mensaje: String
+    - UsuarioDestino: Guid
+    - Canal: CanalNotificacion
+    + EnviarNotificacion(titulo: String, mensaje: String): void
 }
 
 CanalNotificacion <|-- NotificacionSistema
 CanalNotificacion <|-- NotificacionEmail
 CanalNotificacion <|-- NotificacionWhatsApp
 Notificacion "1" -- "1" CanalNotificacion : usa
-Notificacion "1" -- "1" Usuario : enviada_a
+Notificacion "*" -- "1" Usuario : asociada_a
 
 ' === Servicio de Envío de Notificaciones ===
+interface IServicioEnvio {
+    + RegistrarCanal(tipo: String, canal: CanalNotificacion): void
+    + Enviar(notificacion: Notificacion): void
+    + ObtenerEstado(notificacion: Notificacion): EstadoEnvioNotificaciones
+}
 
-class ServicioEnvioNotificaciones {
+class ServicioEnvioNotificaciones implements IServicioEnvio {
     - canales: Map<String, CanalNotificacion>
     + RegistrarCanal(tipo: String, canal: CanalNotificacion): void
     + Enviar(notificacion: Notificacion): void
-    + ObtenerEstado(notificacion: Notificacion): EstadoEnvio
+    + ObtenerEstado(notificacion: Notificacion): EstadoEnvioNotificaciones
 }
 
-ServicioEnvioNotificaciones "1" -- "0..*" CanalNotificacion : utiliza
-ServicioEnvioNotificaciones "1" -- "1" Notificacion : procesa
+IServicioEnvio <|.. ServicioEnvioNotificaciones
 
 ' === Gestor General ===
-
 class GestorNotificaciones {
     - servicioValidacion: ServicioValidacionNotificaciones
-    - servicioEnvio: ServicioEnvioNotificaciones
+    - servicioEnvio: IServicioEnvio
     - canalFactory: ICanalFactory
-    + EnviarNotificacion(titulo: String, mensaje: String, usuario: Usuario, prioridad: Enum) : void
+    + EnviarNotificacion(titulo: String, mensaje: String, usuario: Usuario, prioridad: Enum): void
 }
 
 GestorNotificaciones "1" -- "1" ServicioValidacionNotificaciones : valida
-GestorNotificaciones "1" -- "1" ServicioEnvioNotificaciones : envía
+GestorNotificaciones "1" -- "1" IServicioEnvio : envía
 GestorNotificaciones "1" -- "1" ICanalFactory : utiliza
+
 
 ' === Feedback ===
 class Feedback extends EntidadBase {

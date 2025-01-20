@@ -1,60 +1,7 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\entities\\notificationchannels\\systemnotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\entities\\notificationchannels\\systemnotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\entities\\notification\\emailnotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\entities\\notification\\emailnotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\entities\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\entities\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\valueobjects\\roles\\userrol\\leader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\valueobjects\\roles\\userrol\\leader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\valueobjects\\roles\\workerrol\\empleado.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\valueobjects\\roles\\workerrol\\empleado.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\application\\interfaces\\irol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\application\\interfaces\\irol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\valueobjects\\roles\\userrol\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\valueobjects\\roles\\userrol\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\valueobjects\\pteam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\valueobjects\\pteam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\valueobjects\\chalenge.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\valueobjects\\chalenge.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\entities\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\entities\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\entities\\bookingstatefolder\\findrival.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\entities\\bookingstatefolder\\findrival.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|c:\\users\\usuario\\source\\repos\\sistemareserva\\sistemareservas\\sistemareservas.server\\src\\domain\\entities\\bookingstatefolder\\findteam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CF6A4619-D3C8-4753-9C82-3A01FAF5310D}|SistemaReservas.Server\\SistemaReservas.Server.csproj|solutionrelative:sistemareservas.server\\src\\domain\\entities\\bookingstatefolder\\findteam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    }
-  ],
+  "WorkspaceRootPath": "C:\\Users\\loosa\\source\\repos\\agustinso0\\SistemaReserva\\SistemaReservas\\",
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -62,90 +9,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": -1,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "User.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\User.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\Entities\\User.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\User.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\Entities\\User.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T19:51:57.325Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "SystemNotification.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\NotificationChannels\\SystemNotification.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\Entities\\NotificationChannels\\SystemNotification.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\NotificationChannels\\SystemNotification.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\Entities\\NotificationChannels\\SystemNotification.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T19:51:54.892Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Empleado.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol\\Empleado.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol\\Empleado.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol\\Empleado.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol\\Empleado.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAA5wAQAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T13:51:25.477Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "IRol.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IRol.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Application\\Interfaces\\IRol.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Interfaces\\IRol.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Application\\Interfaces\\IRol.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T13:51:07.034Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Player.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Player.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Player.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Player.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Player.cs",
-              "ViewState": "AgIAACkAAAAAAAAAAAAuwDwAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T13:48:02.528Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "EmailNotification.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Notification\\EmailNotification.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\Entities\\Notification\\EmailNotification.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Notification\\EmailNotification.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\Entities\\Notification\\EmailNotification.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T12:09:29.198Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
@@ -156,98 +21,11 @@
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+              "Name": "ST:129:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
             },
             {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "FindRival.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\BookingStateFolder\\FindRival.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\Entities\\BookingStateFolder\\FindRival.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\BookingStateFolder\\FindRival.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\Entities\\BookingStateFolder\\FindRival.cs",
-              "ViewState": "AgIAABQAAAAAAAAAAAAIwC4AAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T13:00:13.931Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "FindTeam.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\BookingStateFolder\\FindTeam.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\Entities\\BookingStateFolder\\FindTeam.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\BookingStateFolder\\FindTeam.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\Entities\\BookingStateFolder\\FindTeam.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAA5wAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T13:00:02.904Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Notification.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Notification.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\Entities\\Notification.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Notification.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\Entities\\Notification.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T12:09:17.497Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Leader.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Leader.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Leader.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Leader.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\UserRol\\Leader.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAkwGEAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T12:08:07.748Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Booking.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Booking.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\Entities\\Booking.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\Entities\\Booking.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\Entities\\Booking.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAAAYwDsAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T12:04:42.519Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "PTeam.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\PTeam.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\ValueObjects\\PTeam.cs",
-              "ToolTip": "C:\\Users\\Usuario\\source\\repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\PTeam.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\ValueObjects\\PTeam.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAmwDwAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T11:45:26.309Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Chalenge.cs",
-              "DocumentMoniker": "C:\\Users\\Usuario\\Source\\Repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Chalenge.cs",
-              "RelativeDocumentMoniker": "SistemaReservas.Server\\src\\Domain\\ValueObjects\\Chalenge.cs",
-              "ToolTip": "C:\\Users\\Usuario\\Source\\Repos\\SistemaReserva\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Chalenge.cs",
-              "RelativeToolTip": "SistemaReservas.Server\\src\\Domain\\ValueObjects\\Chalenge.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAQwCUAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-20T11:45:23.63Z",
-              "EditorCaption": ""
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             }
           ]
         }

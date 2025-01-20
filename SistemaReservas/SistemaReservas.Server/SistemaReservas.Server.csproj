@@ -10,6 +10,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="src\Application\Services\Notification\**" />
+    <Content Remove="src\Application\Services\Notification\**" />
+    <EmbeddedResource Remove="src\Application\Services\Notification\**" />
+    <None Remove="src\Application\Services\Notification\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.SpaProxy">
       <Version>8.*-*</Version>
     </PackageReference>
@@ -20,10 +27,6 @@
     <ProjectReference Include="..\sistemareservas.client\sistemareservas.client.esproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="src\Application\Services\Notification\" />
   </ItemGroup>
 
 </Project>

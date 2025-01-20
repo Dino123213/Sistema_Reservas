@@ -1,1 +1,2 @@
 C:\Users\loosa\source\repos\agustinso0\SistemaReserva\SistemaReservas\sistemareservas.client\obj\Debug\sistemareservas.client.esproj.CoreCompileInputs.cache
+C:\Users\Usuario\Source\Repos\SistemaReserva\SistemaReservas\sistemareservas.client\obj\Debug\sistemareservas.client.esproj.CoreCompileInputs.cache

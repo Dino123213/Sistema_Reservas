@@ -25,9 +25,9 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
         {
             return "Jugador";
         }
-        public void Promote()
+        public void Promote(Booking booking, PTeam team)
         {
-            usuario.setRol(new Leader(usuario, permisos));
+            usuario.setRol(new Leader(usuario, permisos, booking, team));
         }
         public void Degrade()
         {
@@ -56,6 +56,16 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
         public List<Permiso> getPermissions()
         {
             return permisos;
+        }
+
+        public void acceptNotification()
+        {
+            //Patron visitor para respuesta 
+        }
+
+        public void denyNotification()
+        {
+            //Patron visitor para respuesta 
         }
     }
 }

@@ -8,11 +8,11 @@ namespace SistemaReservas.Server.src.Domain.Entities
     public class User : BaseEntity
     {
         // Propiedades
-        public Guid Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
         public string Name { get; set; }
         public string LastName { get; set; }
         public string Email { get; set; }
-        public string PhoneN { get; set; }
+        public string Phone { get; set; }
         public bool NotificacionesHabilitadas { get; set; }
 
         public bool Worker = false;
@@ -20,12 +20,14 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public IRol rol;
 
         // Constructor
-        public User(string nombre, string apellido, string email, string telefono)
+        //Testing
+        public User(Guid id, string nombre, string apellido, string email, string telefono)
         {
+            Id = id;
             Name = nombre;
             LastName = apellido;
             Email = email;
-            PhoneN = telefono;
+            Phone = telefono;
             NotificacionesHabilitadas = true; // Por defecto, habilitamos las notificaciones
             rol = new Player(this);
         }

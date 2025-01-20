@@ -1,20 +1,18 @@
 ﻿using SistemaReservas.Server.src.Application.Interfaces;
 using SistemaReservas.Server.src.Domain.Entities;
 using SistemaReservas.Server.src.Domain.Entities.BookingStateFolder;
+using SistemaReservas.Server.src.Domain.ValueObjects;
 
 namespace SistemaReservas.Server.src.Application.Domain.Entities.BookingStateFolder
 {
-    public class Confirmed : BookingState
+    public class Confirmed : IBookingState
     {
         public Booking booking {  get; set; }
         public Confirmed(Booking booking) {
             this.booking = booking;
         }
 
-        public void ChangeEstate()
-        {
-
-        }
+  
 
         public void Confirm()
         {
@@ -22,16 +20,30 @@ namespace SistemaReservas.Server.src.Application.Domain.Entities.BookingStateFol
         }
         public void Cancel()
         {
-            booking.State = new Canceled(booking);
+            DateTime ActualDate = DateTime.Now;
+            TimeSpan ActualTime = DateTime.Now.TimeOfDay;
+            if (booking.BookingDate > ActualDate && booking.BookingTime > ActualTime)
+            {
+                booking.State = new Available(booking);
+            }
+            else
+            {
+                booking.State = new OverdueC(booking);
+            }
         }
-        public void FindingTeam()
+        public void FindingTeam(PTeam team)
         {
 
         }
 
         public void Overdue()
         {
-            booking.State = new OverdueC(booking);
+            DateTime ActualDate = DateTime.Now;
+            TimeSpan ActualTime = DateTime.Now.TimeOfDay;
+            if (booking.BookingDate < ActualDate || booking.BookingTime < ActualTime)
+            {   
+                booking.State = new OverdueC(booking);
+            }
         }
     }
 }

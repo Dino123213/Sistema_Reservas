@@ -1,42 +1,44 @@
 ﻿using System;
 using System.Collections.Generic;
+using SistemaReservas.Server.src.Application.Helpers;
 using SistemaReservas.Server.src.Domain.Events;
 namespace SistemaReservas.Server.src.Domain.Entities
 {
     public abstract class BaseEntity
     {
         // Propiedades
-        public Guid ID { get; private set; } = Guid.NewGuid(); // ID único
-        public DateTime FechaCreacion { get; private set; } = DateTime.UtcNow; // Fecha de creación
-        public DateTime FechaActualizacion { get; private set; } = DateTime.UtcNow; // Fecha de última actualización
-        private readonly List<DomainEvent> _eventosDominio = new(); // Lista de eventos de dominio
+        public Guid Id { get; protected set; } // ID único
+        public DateTime CreatedAt { get; protected set; } // Fecha de creación
+        public DateTime UpdatedAt { get; protected set; } // Fecha de última actualización
+        private readonly List<DomainEvent> _domainEvents = new List<DomainEvent>();  // Lista de eventos de dominio
 
         // Constructor
         protected BaseEntity()
         {
-            ActualizarTiempos();
+            this.Id = Guid.NewGuid();
+            this.CreatedAt = DateTime.UtcNow;
+            this.UpdatedAt = DateTime.UtcNow;
         }
 
-        public void ActualizarTiempos()
+        public void UpdateUpdatedAt()
         {
-            FechaActualizacion = DateTime.UtcNow;
+            UpdatedAt = DateTime.UtcNow;
         }
 
-        public void AgregarEvento(DomainEvent evento)
+        public void AddDomainEvent(DomainEvent evento)
         {
-            if (evento == null)
-                throw new ArgumentNullException(nameof(evento), "El evento no puede ser nulo.");
-
-            _eventosDominio.Add(evento);
+            Validator.NotNullObject(evento, "evento");
+            _domainEvents.Add(evento);
         }
 
-        public List<DomainEvent> ObtenerEventos()
+        public IReadOnlyList<DomainEvent> GetEvents()
         {
-            return new List<DomainEvent>(_eventosDominio);
+            return _domainEvents.AsReadOnly();
         }
 
-        public void LimpiarEventos()
+        public void ClearEvents()
         {
-            _eventosDominio.Clear();
+            _domainEvents.Clear();
         }
     }
+}

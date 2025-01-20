@@ -10,20 +10,24 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
         private List<Permiso> permisos;
         private User usuario;
         private int ExtraPermissions;
-
-        public Leader(User Usuario, List<Permiso> Permisos)
+        private Booking booking;
+        private PTeam team;
+        public Leader(User Usuario, List<Permiso> Permisos, Booking booking, PTeam team)
         {
-            int permissionLocal=0;
+            int permissionLocal = 0;
+            this.team=team; 
+            this.booking = booking;
             usuario = Usuario;
             permissionLocal = Permisos.Count;
             crearListaPermisos(Permisos);//Rellena la pila de permisos con los permisos extras
-            ExtraPermissions = permisos.Count-permissionLocal;
+            ExtraPermissions = permisos.Count - permissionLocal;
+            this.team = team;
         }
         public string GetName()
         {
             return "Jugador";
         }
-        public void Promote()
+        public void Promote(Booking booking, PTeam team)
         {
             System.Console.WriteLine("UsuarioConRangoMaximo");
         }
@@ -41,7 +45,7 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
     
     }
 
-    private void crearListaPermisos(List<Permiso> toReturn)
+        private void crearListaPermisos(List<Permiso> toReturn)
         {
             //Creo los permisos Basicos del rol minimo
             Permiso permiso1 = new Permiso("P005", "Permiso a aceptar partido");
@@ -54,6 +58,45 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
         public List<Permiso> getPermissions()
         {
             return permisos;
+        }
+
+        public void sendInvitation(User user)
+        {
+            //Creo emailNotificacion
+            //Creo whatsappNotificacion
+            //Creo SystemNotificacion
+        }
+
+        public void addMember(User user)
+        {
+            if (team.addMember(user))
+            {
+                sendInvitation(user);
+            }
+        }
+
+        public void RemoveMember(User user)
+        {
+            if (team.RemoveMember(user))
+            {
+                sendNotification(user);
+            }
+        }
+        public void sendNotification(User user)
+        {
+            //Creo emailNotificacion
+            //Creo whatsappNotificacion
+            //Creo SystemNotificacion
+        }
+
+        public void acceptNotification()
+        {
+            //Patron visitor para respuesta 
+        }
+
+        public void denyNotification()
+        {
+            //Patron visitor para respuesta 
         }
     }
 }

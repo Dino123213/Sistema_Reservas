@@ -10,7 +10,7 @@ namespace SistemaReservas.Server.src.Application.Services.Validation
         {
             _validator = validator;
         }
-        public bool Validate(T entity)
+        public virtual bool Validate(T entity)
         {
             return _validator.Validate(entity);
         }

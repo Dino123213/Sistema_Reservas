@@ -1,4 +1,5 @@
-﻿using SistemaReservas.Server.src.Domain.Interfaces;
+﻿using SistemaReservas.Server.src.Domain.Enums;
+using SistemaReservas.Server.src.Domain.Interfaces;
 using SistemaReservas.Server.src.Infrastructure.Channels;
 
 namespace SistemaReservas.Server.src.Domain.Entities
@@ -9,6 +10,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public string? Message { get; set; }
         public Guid To { get; set; }
         public NotificationChannel? Channel { get; set; }
+        public NotificationSendStatus Status { get; set; } = NotificationSendStatus.Pendiente;
 
         public void SendNotification(Guid to, string title, string message, NotificationChannel channel)
         {
@@ -25,6 +27,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
                 Title = title,
                 Message = message,
                 Channel = channel
+                Status = 
             });
         }
     }

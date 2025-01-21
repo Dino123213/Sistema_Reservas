@@ -21,7 +21,19 @@ namespace SistemaReservas.Server.src.Infrastructure.Channels
 
         public override void Configure(Dictionary<string, object> parameters)
         {
-            // Implementation for configuring the email notification
+            if (parameters == null || !parameters.TryGetValue("SMTPConfig", out var smtpConfigObj))
+            {
+                throw new ArgumentException("SMTPConfig es necesario");
+            }
+
+            if (smtpConfigObj is ConfigSMTP smtpConfig)
+            {
+                ConfigureSMTP(smtpConfig);
+            }
+            else
+            {
+                throw new InvalidCastException("SMTPConfig invalido.");
+            }
         }
 
         public override bool ValidateConfiguration()
@@ -33,17 +45,19 @@ namespace SistemaReservas.Server.src.Infrastructure.Channels
         {
             if (!ValidateConfiguration())
             {
-                throw new Exception("Configuracion SMTP invalida");
+                throw new InvalidOperationException("La configuración SMTP no es válida.");
             }
+
             if (notification == null)
             {
-                throw new Exception("Notification not found");
+                throw new ArgumentNullException(nameof(notification), "Notification cannot be null.");
             }
 
             if (notification.To == Guid.Empty)
             {
-                throw new Exception("Recipient not found");
+                throw new ArgumentException("El destinatario no está definido.", nameof(notification.To));
             }
+
         }
     }
 }

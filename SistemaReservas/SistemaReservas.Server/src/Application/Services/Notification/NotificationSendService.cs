@@ -30,7 +30,13 @@ namespace SistemaReservas.Server.src.Application.Services.Notification
         {
             if (notification.Channel != null && _channels.ContainsKey(notification.Channel.Type))
             {
-                return _channels[notification.Channel.Type].;
+                return _channels[notification.Channel.Type].Type switch
+                {
+                    NotificationChannelType.Email => NotificationSendStatus.Sent,
+                    NotificationChannelType => NotificationSendStatus.Sent,
+                    NotificationChannelType.Push => NotificationSendStatus.Sent,
+                    _ => NotificationSendStatus.Error,
+                };
             }
             return NotificationSendStatus.Error;
         }

@@ -1,4 +1,6 @@
-﻿using SistemaReservas.Server.src.Domain.Factory.Interfaces;
+﻿using SistemaReservas.Server.src.Domain.Enums;
+using SistemaReservas.Server.src.Domain.Factory.Interfaces;
+using SistemaReservas.Server.src.Infrastructure.Channels;
 
 namespace SistemaReservas.Server.src.Domain.Factory
 {
@@ -6,9 +8,15 @@ namespace SistemaReservas.Server.src.Domain.Factory
     {
         public ChannelFactory() { }
 
-        NotificationChannel CreateChannel(string type, Dictionary<string, Object> parameters)
+        public NotificationChannel CreateChannel(NotificationChannelType type, Dictionary<string, Object> parameters)
         {
-            return new NotificationChannel();
+            return type switch
+            {
+                type.Email => new EmailNotification(),
+                type.System => new SystemNotification(),
+                type.Whatsapp -> new WhatsappNotification(),
+                _ => throw new ArgumentException("Tipo de canal invalido")
+            };
         }
     }
 }

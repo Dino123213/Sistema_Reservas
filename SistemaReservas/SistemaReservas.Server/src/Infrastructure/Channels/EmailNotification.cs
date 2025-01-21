@@ -1,12 +1,15 @@
 ﻿using SistemaReservas.Server.src.Infrastructure.SMTP;
 using SistemaReservas.Server.src.Domain.Entities;
+using SistemaReservas.Server.src.Domain.Enums;
 namespace SistemaReservas.Server.src.Infrastructure.Channels
 {
     public class EmailNotification : NotificationChannel
     {
         private ConfigSMTP _smtpConfig;
 
-        public EmailNotification(string name, ConfigSMTP configSMTP) : base(name, "Externo")
+        public override NotificationChannelType Type => NotificationChannelType.Email;
+
+        public EmailNotification(string name, ConfigSMTP configSMTP) : base(name)
         {
             _smtpConfig = configSMTP;
         }
@@ -16,19 +19,22 @@ namespace SistemaReservas.Server.src.Infrastructure.Channels
             _smtpConfig = configSMTP;
         }
 
+        public override void Configure(Dictionary<string, object> parameters)
+        {
+            // Implementation for configuring the email notification
+        }
+
+        public override bool ValidateConfiguration()
+        {
+            return _smtpConfig != null && _smtpConfig.ValidateConfig();
+        }
+
         public override void Send(Notification notification)
         {
-            // Send email
-            if (_smtpConfig == null)
+            if (!ValidateConfiguration())
             {
-                throw new Exception("SMTP configuration not found");
+                throw new Exception("Configuracion SMTP invalida");
             }
-
-            if (!_smtpConfig.ValidateConfig())
-            {
-                throw new Exception("SMTP configuration not valid");
-            }
-
             if (notification == null)
             {
                 throw new Exception("Notification not found");
@@ -38,16 +44,6 @@ namespace SistemaReservas.Server.src.Infrastructure.Channels
             {
                 throw new Exception("Recipient not found");
             }
-        }
-
-        public override void Configure(Dictionary<string, object> parameters)
-        {
-            // Implementation for configuring the email notification
-        }
-
-        public override bool ValidateConfiguration(Dictionary<string, object> parameters)
-        {
-            return _smtpConfig != null && _smtpConfig.ValidateConfig();
         }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using SistemaReservas.Server.src.Domain.Interfaces;
-
 namespace SistemaReservas.Server.src.Application.Services.Validation
 {
     public class ValidationService<T> where T : class
@@ -8,10 +7,15 @@ namespace SistemaReservas.Server.src.Application.Services.Validation
 
         public ValidationService(IValidator<T> validator)
         {
-            _validator = validator;
+            _validator = validator ?? throw new ArgumentNullException(nameof(validator));
         }
-        public virtual bool Validate(T entity)
+
+        public bool Validate(T entity)
         {
+            if (entity == null)
+            {
+                throw new ArgumentNullException(nameof(entity));
+            }
             return _validator.Validate(entity);
         }
     }

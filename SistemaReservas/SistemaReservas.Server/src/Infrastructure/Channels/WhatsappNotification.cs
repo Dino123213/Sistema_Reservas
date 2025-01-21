@@ -1,10 +1,12 @@
 ﻿using SistemaReservas.Server.src.Domain.Entities;
+using SistemaReservas.Server.src.Domain.Enums;
 namespace SistemaReservas.Server.src.Infrastructure.Channels
 {
     public class WhatsappNotification : NotificationChannel
     {
+        public override NotificationChannelType Type => NotificationChannelType.Whatsapp;
         private readonly string _apiToken;
-        public WhatsappNotification (string name, string apiToken) : base(name, "Externo")
+        public WhatsappNotification (string name, string apiToken) : base(name)
         {
             _apiToken = apiToken;
         }
@@ -19,7 +21,7 @@ namespace SistemaReservas.Server.src.Infrastructure.Channels
             throw new NotImplementedException();
         }
 
-        public override bool ValidateConfiguration(Dictionary<string, Object> parameters)
+        public override bool ValidateConfiguration()
         {
             return !string.IsNullOrEmpty(_apiToken);
         }

@@ -23,6 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="src\Application\Services\Validation\Interfaces\" />
     <Folder Include="src\Domain\Validators\" />
   </ItemGroup>
 

@@ -1,35 +1,38 @@
 ﻿using SistemaReservas.Server.src.Application.Services.Notification.Interfaces;
+using SistemaReservas.Server.src.Domain.Enums;
+using SistemaReservas.Server.src.Infrastructure.Channels;
+using NotificationEntity = SistemaReservas.Server.src.Domain.Entities.Notification;
 namespace SistemaReservas.Server.src.Application.Services.Notification
 {
     public class NotificationSendService : ISendService
     {
-        protected Dictionary<String, NotificationChannel> _channels { get; private set; }
+        protected Dictionary<NotificationChannelType, NotificationChannel> _channels { get; private set; } = new();
 
         public NotificationSendService()
         {
-            _channels = new Dictionary<String, NotificationChannel>();
+            _channels = new Dictionary<NotificationChannelType, NotificationChannel>();
         }
 
-        public void RegisterChannel(string type, NotificationChannel notificationChannel)
+        public void RegisterChannel(NotificationChannelType type, NotificationChannel notificationChannel)
         {
             _channels.Add(type, notificationChannel);
         }
 
-        public void Send(Notification notification)
+        public void Send(NotificationEntity notification)
         {
-            if (_channels.ContainsKey(notification.Type))
+            if (notification.Channel != null && _channels.ContainsKey(notification.Channel.Type))
             {
-                _channels[notification.Type].Send(notification);
+                _channels[notification.Channel.Type].Send(notification);
             }
         }
 
-        public NotificationSendStatus GetStatus(Notification notification)
+        public NotificationSendStatus GetStatus(NotificationEntity notification)
         {
-            if (_channels.ContainsKey(notification.Type))
+            if (notification.Channel != null && _channels.ContainsKey(notification.Channel.Type))
             {
-                return _channels[notification.Type].GetStatus(notification);
+                return _channels[notification.Channel.Type].;
             }
-            return NotificationSendStatus.NotSent;
+            return NotificationSendStatus.Error;
         }
     }
 }

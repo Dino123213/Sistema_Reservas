@@ -1,6 +1,6 @@
 ﻿namespace SistemaReservas.Server.src.Domain.Enums
 {
-    public enum EstadoEnvioNotificaciones
+    public enum NotificationSendStatus
     {
         Pendiente = 0,
         Enviado = 1,

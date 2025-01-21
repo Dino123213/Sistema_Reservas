@@ -1,7 +1,8 @@
-﻿using SistemaReservas.Server.src.Application.Interfaces;
+﻿using SistemaReservas.Server.src.Domain.Enums;
+using SistemaReservas.Server.src.Domain.ValueObjects;
+using SistemaReservas.Server.src.Domain.ValueObjects.Roles.Interfaces;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol;
-using SistemaReservas.Server.src.Dominio;
 
 namespace SistemaReservas.Server.src.Domain.Entities
 {
@@ -13,6 +14,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public string LastName { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
+        public Sexo Sex{ get; set; }
         public bool NotificacionesHabilitadas { get; set; }
 
         public bool Worker = false;
@@ -66,16 +68,10 @@ namespace SistemaReservas.Server.src.Domain.Entities
         }
 
         // Método para agregar un rol al usuario
-        public void ascender(int ascensos)
+        public void ascender()
         {
-            int promotesTot = ascensos;
-            while (ascensos > 0)
-            {
-                rol.Promote();
                 Console.WriteLine("Ascendi un puesto");
-                ascensos--;
-            }
-            Console.WriteLine("Cantidad de ascensos totales" + " " + promotesTot);
+            
         }
 
         public void desgrade(int descensos)
@@ -90,7 +86,6 @@ namespace SistemaReservas.Server.src.Domain.Entities
             }
             Console.WriteLine("Cantidad de descensos totales" + " " + descensTot);
         }
-
 
     }
 }

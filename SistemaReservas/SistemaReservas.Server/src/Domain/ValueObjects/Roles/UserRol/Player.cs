@@ -1,5 +1,5 @@
 ﻿using SistemaReservas.Server.src.Domain.Entities;
-using SistemaReservas.Server.src.Application.Interfaces;
+using SistemaReservas.Server.src.Domain.ValueObjects.Roles.Interfaces;
 
 
 namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol

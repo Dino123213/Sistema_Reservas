@@ -42,7 +42,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
 
         public void FindTeam(List<User> team)
         {
-            PTeam pTeam = new PTeam("",Customer, team, size);
+            PTeam pTeam = new PTeam("FriendlyMatch",Customer, team, size);
             teams.Clear(); //Borramos el equipo creado por suposicion
             teams.Add(pTeam);
             State.FindingTeam(pTeam);

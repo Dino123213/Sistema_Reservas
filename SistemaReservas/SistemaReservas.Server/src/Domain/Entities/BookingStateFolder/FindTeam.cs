@@ -16,7 +16,7 @@ namespace SistemaReservas.Server.src.Domain.Entities.BookingStateFolder
 
         public void Confirm()
         {
-            if (team.Size == team.team.Count)
+            if (team.Size == team.confirmed.Count)
             {
                 booking.State = new Confirmed(booking);
             }

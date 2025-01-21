@@ -18,7 +18,7 @@ namespace SistemaReservas.Server.src.Domain.Entities.BookingStateFolder
 
         public void Confirm()
         {
-            if (Pteam.Size == Pteam.team.Count)
+            if (Pteam.Size == Pteam.confirmed.Count)
             {
                 booking.State = new Confirmed(booking);
             }
@@ -38,14 +38,9 @@ namespace SistemaReservas.Server.src.Domain.Entities.BookingStateFolder
             }
         }
           
-        public void FindingTeam(PTeam Pteam)
+        public void FindingTeam(PTeam pteam)
         {
-            foreach (User user in Pteam.team) {//Si se deja de buscar de rival desistiendo a la idea entonces se rellena todo
-                this.Pteam.team.Add(user);
-            }
-            Pteam.BreakTeam();
-        
-            booking.State = new FindTeam(booking,this.Pteam);
+            booking.State=new FindTeam(booking, pteam);
         }
 
         public void Overdue()

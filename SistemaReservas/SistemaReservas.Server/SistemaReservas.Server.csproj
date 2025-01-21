@@ -10,13 +10,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="src\Application\Services\Notification\**" />
-    <Content Remove="src\Application\Services\Notification\**" />
-    <EmbeddedResource Remove="src\Application\Services\Notification\**" />
-    <None Remove="src\Application\Services\Notification\**" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.SpaProxy">
       <Version>8.*-*</Version>
     </PackageReference>

@@ -92,3 +92,9 @@ appsettings*.json
 SistemaReservas/.vs/SistemaReservas/v17/.suo
 /.vs/SistemaReserva/v17/.wsuo
 /SistemaReservas/.vs/SistemaReservas/v17/.suo
+/SistemaReservas/SistemaReservas.Server/obj/Debug/net8.0/SistemaReservas.Server.AssemblyInfo.cs
+/SistemaReservas/SistemaReservas.Server/obj/Debug/net8.0/SistemaReservas.Server.AssemblyInfoInputs.cache
+/SistemaReservas/SistemaReservas.Server/obj/Debug/net8.0/SistemaReservas.Server.assets.cache
+/SistemaReservas/SistemaReservas.Server/obj/Debug/net8.0/SistemaReservas.Server.GeneratedMSBuildEditorConfig.editorconfig
+/SistemaReservas/SistemaReservas.Server/obj/Debug/net8.0/spa.proxy.json
+/SistemaReservas/SistemaReservas.Server/obj/*

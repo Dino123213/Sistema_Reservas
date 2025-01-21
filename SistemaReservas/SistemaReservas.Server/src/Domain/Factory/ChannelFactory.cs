@@ -41,7 +41,7 @@ namespace SistemaReservas.Server.src.Domain.Factory
 
         private NotificationChannel CreateSystemChannel(Dictionary<string, Object> parameters)
         {
-            return new NotImplementedException();
+            return new SystemNotification("System");
         }
     }
 }

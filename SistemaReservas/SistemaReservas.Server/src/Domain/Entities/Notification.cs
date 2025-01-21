@@ -21,14 +21,17 @@ namespace SistemaReservas.Server.src.Domain.Entities
             if (channel == null)
                 throw new ArgumentNullException(nameof(channel));
 
-            channel.Send(new Notification
+
+            try
             {
-                To = to,
-                Title = title,
-                Message = message,
-                Channel = channel
-                Status = 
-            });
+                channel.Send(this);
+                Status = NotificationSendStatus.Enviado;
+            }
+            catch
+            {
+                Status = NotificationSendStatus.Error;
+                throw;
+            }
         }
     }
 }

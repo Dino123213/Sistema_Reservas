@@ -19,6 +19,7 @@ namespace SistemaReservas.Server.src.Infrastructure.Channels
         public override void Send(Notification notification)
         {
             throw new NotImplementedException();
+            // notification.Status = NotificationSendStatus.Enviado;
         }
 
         public override bool ValidateConfiguration()

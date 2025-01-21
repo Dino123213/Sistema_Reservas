@@ -38,5 +38,10 @@ namespace SistemaReservas.Server.src.Domain.Factory
             }
             return new WhatsappNotification("Whatsapp", (string)apiToken);
         }
+
+        private NotificationChannel CreateSystemChannel(Dictionary<string, Object> parameters)
+        {
+            return new NotImplementedException();
+        }
     }
 }

@@ -57,7 +57,15 @@ namespace SistemaReservas.Server.src.Infrastructure.Channels
             {
                 throw new ArgumentException("El destinatario no está definido.", nameof(notification.To));
             }
-
+            try
+            {
+                notification.Status = NotificationSendStatus.Enviado;
+            }
+            catch
+            {
+                notification.Status = NotificationSendStatus.Error;
+                throw;
+            }
         }
     }
 }

@@ -197,10 +197,21 @@ class Usuario {
   - Email: String
   - Telefono: String
   - Sexo: Sexo
+  - Phone : PhoneNumber
   - NotificacionesHabilitadas: Boolean
   - CanalesNotificacion: List<CanalNotificacion>
   - Roles: List<Rol>
 }
+
+
+class Empleado {
+    - Local : site
+    + CrearServicio(servicio: ServicioReservable): void
+    + ModificarReserva(reserva: Reserva): void
+    + GenerarReportes(): List<Reporte>
+}
+
+Empleado --|> Usuario
 
 
 interface Rol {

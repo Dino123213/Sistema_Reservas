@@ -1,5 +1,5 @@
 ﻿using SistemaReservas.Server.src.Domain.Entities;
-using SistemaReservas.Server.src.Domain.ValueObjects.Roles.Interfaces;
+
 
 
 namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
@@ -66,6 +66,29 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
         public void denyNotification()
         {
             //Patron visitor para respuesta 
+        }
+
+        public void sendInvitation(User user)
+        {
+            //Creo emailNotificacion
+            //Creo whatsappNotificacion
+            //Creo SystemNotificacion
+        }
+        public void sendNotification(User user)
+        {
+            //Creo emailNotificacion
+            //Creo whatsappNotificacion
+            //Creo SystemNotificacion
+        }
+
+        public void addMember(User user)
+        {
+            System.Console.WriteLine("No tengo el rango suficiente para hacerlo :(");
+        }
+
+        public void RemoveMember(User user)
+        {
+            System.Console.WriteLine("No tengo el rango suficiente para hacerlo :(");
         }
     }
 }

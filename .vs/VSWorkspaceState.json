@@ -1,16 +1,6 @@
 {
   "ExpandedNodes": [
-    "",
-    "\\SistemaReservas",
-    "\\SistemaReservas\\SistemaReservas.Server",
-    "\\SistemaReservas\\SistemaReservas.Server\\src",
-    "\\SistemaReservas\\SistemaReservas.Server\\src\\Application",
-    "\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Services",
-    "\\SistemaReservas\\SistemaReservas.Server\\src\\Domain",
-    "\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects",
-    "\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles",
-    "\\SistemaReservas\\SistemaReservas.Server\\src\\Domain\\ValueObjects\\Roles\\WorkerRol"
+    ""
   ],
-  "SelectedNode": "\\SistemaReservas\\SistemaReservas.Server\\src\\Application\\Services\\UsuarioService.cs",
   "PreviewInSolutionExplorer": false
 }

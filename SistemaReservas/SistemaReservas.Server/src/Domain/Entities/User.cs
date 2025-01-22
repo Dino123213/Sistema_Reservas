@@ -1,6 +1,6 @@
 ﻿using SistemaReservas.Server.src.Domain.Enums;
 using SistemaReservas.Server.src.Domain.ValueObjects;
-using SistemaReservas.Server.src.Domain.ValueObjects.Roles.Interfaces;
+using SistemaReservas.Server.src.Domain.ValueObjects.Roles
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol;
 
@@ -13,12 +13,12 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public string Name { get; set; }
         public string LastName { get; set; }
         public string Email { get; set; }
-        public string Phone { get; set; }
+        public PhoneNumber Phone { get; set; }
         public Sexo Sex{ get; set; }
         public bool NotificacionesHabilitadas { get; set; }
 
         public bool Worker = false;
-        public List<CanalNotificacion> CanalesNotificacion { get; private set; } = new List<CanalNotificacion>();
+        public List<ChanelNotification> CanalesNotificacion { get; private set; } = new List<CanalNotificacion>();
         public IRol rol;
 
         // Constructor
@@ -35,13 +35,6 @@ namespace SistemaReservas.Server.src.Domain.Entities
         }
 
         // Métodos
-
-        public void setRol(IRol rol)
-        {
-            this.rol = rol;
-            rol = new Employee(this);
-        }
-
         public void IsWorker()
         {
             Worker = true;
@@ -68,23 +61,18 @@ namespace SistemaReservas.Server.src.Domain.Entities
         }
 
         // Método para agregar un rol al usuario
-        public void ascender()
+        public void ascender(Booking booking,PTeam team)
         {
-                Console.WriteLine("Ascendi un puesto");
+            rol.Promote(booking,team);
+            Console.WriteLine("Ascendi un puesto/Cree un partido");
+
             
         }
 
         public void desgrade(int descensos)
         {
-            int descensTot = descensos;
-
-            while (descensos > 0)
-            {
-                rol.Degrade();
-                Console.WriteLine("Descendi un puesto");
-                descensos--;
-            }
-            Console.WriteLine("Cantidad de descensos totales" + " " + descensTot);
+            rol.Degrade();
+            System.Console.WriteLine("Fui degradado/Termino el partido o fue abandonado");
         }
 
     }

@@ -1,6 +1,6 @@
 ﻿using SistemaReservas.Server.src.Domain.Entities;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol;
-using SistemaReservas.Server.src.Domain.ValueObjects.Roles.Interfaces;
+
 
 namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
 {
@@ -38,7 +38,7 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
                 permisos.RemoveAt(permisos.Count-1);// Remueve el ultimo elemento de la lista
                 ExtraPermissions--;
             }
-            usuario.setRol(new Player(usuario, permisos));
+            usuario.rol=new Player(usuario, permisos);
         }
         public void Interact()
         {

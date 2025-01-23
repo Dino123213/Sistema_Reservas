@@ -1,4 +1,4 @@
-﻿using SistemaReservas.Server.src.Domain.Enums.BranchOffices;
+﻿using SistemaReservas.Server.src.Domain.Enums;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol;
 namespace SistemaReservas.Server.src.Domain.Entities
 {

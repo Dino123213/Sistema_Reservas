@@ -1,9 +1,8 @@
 ﻿using SistemaReservas.Server.src.Domain.Enums;
 using SistemaReservas.Server.src.Domain.ValueObjects;
-using SistemaReservas.Server.src.Domain.ValueObjects.Roles
+using SistemaReservas.Server.src.Domain.ValueObjects.Roles;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol;
-using SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol;
-
+using SistemaReservas.Server.src.Infrastructure.Channels;
 namespace SistemaReservas.Server.src.Domain.Entities
 {
     public class User : BaseEntity
@@ -18,12 +17,12 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public bool NotificacionesHabilitadas { get; set; }
 
         public bool Worker = false;
-        public List<ChanelNotification> CanalesNotificacion { get; private set; } = new List<CanalNotificacion>();
+        public List<NotificationChannel> CanalesNotificacion { get; private set; } = new List<NotificationChannel>();
         public IRol rol;
 
         // Constructor
         //Testing
-        public User(Guid id, string nombre, string apellido, string email, string telefono)
+        public User(Guid id, string nombre, string apellido, string email, PhoneNumber telefono)
         {
             Id = id;
             Name = nombre;
@@ -40,14 +39,14 @@ namespace SistemaReservas.Server.src.Domain.Entities
             Worker = true;
         }
 
-        public void ConfigurarNotificacion(CanalNotificacion canal, bool habilitar)
+        public void ConfigurarNotificacion(NotificationChannel canal, bool habilitar)
         {
             if (habilitar)
             {
                 if (!CanalesNotificacion.Contains(canal))
                 {
                     CanalesNotificacion.Add(canal);
-                    Console.WriteLine($"Canal de notificación {canal.Nombre} habilitado para el usuario {Email}.");
+                    Console.WriteLine($"Canal de notificación {canal.name} habilitado para el usuario {Email}.");
                 }
             }
             else
@@ -55,7 +54,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
                 if (CanalesNotificacion.Contains(canal))
                 {
                     CanalesNotificacion.Remove(canal);
-                    Console.WriteLine($"Canal de notificación {canal.Nombre} deshabilitado para el usuario {Email}.");
+                    Console.WriteLine($"Canal de notificación {canal.name} deshabilitado para el usuario {Email}.");
                 }
             }
         }
@@ -69,7 +68,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
             
         }
 
-        public void desgrade(int descensos)
+        public void degrade()
         {
             rol.Degrade();
             System.Console.WriteLine("Fui degradado/Termino el partido o fue abandonado");

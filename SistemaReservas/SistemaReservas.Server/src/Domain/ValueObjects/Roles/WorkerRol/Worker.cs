@@ -1,0 +1,53 @@
+﻿using SistemaReservas.Server.src.Application.Interfaces;
+using SistemaReservas.Server.src.Domain.Entities;
+namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol
+{
+    public class Employee 
+    {
+        private const string NOMBRE_ROL = "Empleado"; // Rol Base con permisos Base // VIRGO VIRGO VIRGO
+        private List<Permiso> permisos;
+        private User Usuario;
+        private int nroPermisos;
+
+        public Employee(User user)
+        {
+            this.Usuario = user;
+        }
+        public string GetName()
+        {
+            return NOMBRE_ROL;
+        }
+        public void Promote()
+        {
+
+        }
+        public void Degrade()
+        {
+
+        }
+        public void Interact()
+        {
+            
+        }
+
+        public List<Permiso> getPermissions()
+        {
+            return permisos;
+        }
+        private Stack<Permiso> crearListaPermisos()
+        {
+            Stack<Permiso> toReturn = new Stack<Permiso>();
+            //Creo los permisos Basicos del rol minimo
+            Permiso permiso1 = new Permiso("W001", "Permisos basicos trabajador");
+            Permiso permiso2 = new Permiso("W002", "Permisos basicos trabajador");
+            Permiso permiso3 = new Permiso("W003", "Permisos basicos trabajador");
+
+            //Relleno la pila de permisos iterable
+            toReturn.Push(permiso1);
+            toReturn.Push(permiso2);
+            toReturn.Push(permiso3);
+
+            return toReturn;
+        }
+    }
+}

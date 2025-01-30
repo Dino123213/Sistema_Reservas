@@ -2,7 +2,8 @@
 {
     public enum TipoAutenticacion
     {
-        Google = 0,
-        Sistema = 1
+        None = 0,
+        Google = 1,
+        Sistema = 2
     }
 }

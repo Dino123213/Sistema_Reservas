@@ -2,8 +2,9 @@
 {
     public enum NotificationChannelType
     {
-        Email = 0,
-        System = 1,
-        Whatsapp = 2
+        None = 0,
+        Email = 1,
+        System = 2,
+        Whatsapp = 3
     }
 }

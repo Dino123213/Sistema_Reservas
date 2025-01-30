@@ -10,6 +10,8 @@
             }
         }
 
+
+
         public static void EnsureEnumIsValidAndNotNull<T>(T value, string paramName) where T : struct, Enum
         {
             // Verificar que el tipo T es una enumeración

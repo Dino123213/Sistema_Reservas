@@ -1,5 +1,5 @@
-﻿using SistemaReservas.Server.src.Domain.Enums;
-using SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol;
+﻿using SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol;
+using SistemaReservas.Server.src.Domain.ValueObjects;
 namespace SistemaReservas.Server.src.Domain.Entities
 {
     class Empleado : User
@@ -8,7 +8,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public String LastName;
         public BranchOffice branch;
 
-        public Empleado(Guid id, string nombre, string apellido, string email, string telefono, BranchOffice local)
+        public Empleado(Guid id, string nombre, string apellido, string email, PhoneNumber telefono, BranchOffice local)
             : base(id, nombre, apellido, email, telefono)
         {
             IsWorker();

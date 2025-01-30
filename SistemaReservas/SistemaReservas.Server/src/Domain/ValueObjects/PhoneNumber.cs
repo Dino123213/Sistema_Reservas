@@ -53,13 +53,6 @@
                 {
                     var response = await client.GetStringAsync(GeoApiUrl);
                     var location = System.Text.Json.JsonSerializer.Deserialize<LocationResponse>(response);
-
-                    // Validar si la ciudad es Bahía Blanca
-                    if (location.City.Equals("Bahía Blanca", StringComparison.OrdinalIgnoreCase))
-                    {
-                        return "291"; // Código de área para Bahía Blanca
-                    }
-
                     throw new Exception("La ubicación detectada no corresponde a Bahía Blanca.");
                 }
                 catch (Exception ex)

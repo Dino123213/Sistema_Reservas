@@ -9,13 +9,13 @@ namespace SistemaReservas.Server.src.Domain.Events
         public Guid MessageId { get; private set; } // Con este ID se puede obtener el usuario al que se le fue enviada la notificacion
         public string Ip { get; private set; }
         public DateTime Timestamp { get; private set; }
-        public TipoCanalNotificacion TipoCanalNotificacion { get; private set; }
+        public NotificationChannelType TipoCanalNotificacion { get; private set; }
 
-        public SentNotificationEvent(Guid messageId, string ip, TipoCanalNotificacion tipoCanalNotificacion)
+        public SentNotificationEvent(Guid messageId, string ip, NotificationChannelType tipoCanalNotificacion)
         {
             Validator.EnsureGuidIsValid(messageId, "MessageId");
             Validator.EnsureStringIsValid(ip);
-            Validator.EnumNotNull<TipoCanalNotificacion>();
+            Validator.EnumNotNull<NotificationChannelType>();
             this.MessageId = messageId;
             this.Ip = ip;
             this.TipoCanalNotificacion = tipoCanalNotificacion;

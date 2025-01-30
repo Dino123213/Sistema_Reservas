@@ -3,6 +3,7 @@ using SistemaReservas.Server.src.Domain.Enums;
 using SistemaReservas.Server.src.Domain.Entities;
 using System.Xml.Linq;
 using System.Runtime.CompilerServices;
+
 namespace SistemaReservas.Server.src.Domain.ValueObjects
 {
     public class PTeam : BaseEntity
@@ -48,10 +49,7 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects
             System.Console.WriteLine("El usuario" + " " + user.Name + "Se hace cargo de su equipo el cual es de " + Size + " Jugadores y es " + Type);
 
         }
-        public TSex getGender()
-        {
-            return Type;
-        }
+
         public PTeam(String name, User user, List<User> Team, int size) //Constructor para equipos con miembros visibles
         {
             TeamName = name;
@@ -84,6 +82,10 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects
 
         }
 
+        public TSex getGender()
+        {
+            return Type;
+        }   
         public void BreakTeam()
         {
             //En caso de que la reserva expire o se cancele la reserva

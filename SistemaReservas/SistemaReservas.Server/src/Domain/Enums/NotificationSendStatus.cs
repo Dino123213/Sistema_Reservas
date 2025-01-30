@@ -2,8 +2,9 @@
 {
     public enum NotificationSendStatus
     {
-        Pendiente = 0,
-        Enviado = 1,
-        Error = 2
+        None = 0,
+        Pendiente = 1,
+        Enviado = 2,
+        Error = 3
     }
 }

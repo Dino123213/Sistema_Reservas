@@ -4,20 +4,25 @@ using SistemaReservas.Server.src.Infrastructure.SMTP;
 
 public class NotificationService
 {
-    private List<NotificationChannel> _channels;
+    public List<NotificationChannel> channels { get; set; }
 
     public NotificationService(ConfigSMTP smtpConfig, string whatsappApiToken)
     {
-        _channels = new List<NotificationChannel> {
+        channels = new List<NotificationChannel> {
             new SystemNotification("Sistema"),
             new EmailNotification("Correo Electrónico", smtpConfig),
             new WhatsappNotification("WhatsApp", whatsappApiToken)
         };
     }
 
+    public void addChannel(NotificationChannel channel)
+    {
+        channels.Add(channel);
+    }
+
     public void SendNotification(User toUser, string title, string message)
     {
-        foreach (var channel in _channels)
+        foreach (var channel in channels)
         {
             var notification = new Notification
             {
@@ -30,11 +35,11 @@ public class NotificationService
             try
             {
                 channel.Send(notification);
-                Console.WriteLine(" Notificación enviada por {channel.GetType().Name} a {toUser.Name}");
+                Console.WriteLine(" Notificación enviada por "+channel.GetType().Name+" a " +  toUser.Name);
             }
             catch (Exception ex)
             {
-                Console.WriteLine(" Error al enviar notificación por {channel.GetType().Name}: {ex.Message}");
+                Console.WriteLine(" Error al enviar notificación por " + channel.GetType().Name + " a " + toUser.Name);
             }
         }
     }

@@ -3,6 +3,7 @@ using SistemaReservas.Server.src.Domain.ValueObjects;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol;
 using SistemaReservas.Server.src.Infrastructure.Channels;
+using SistemaReservas.Server.src.Infrastructure.SMTP;
 namespace SistemaReservas.Server.src.Domain.Entities
 {
     public class User : BaseEntity
@@ -20,18 +21,21 @@ namespace SistemaReservas.Server.src.Domain.Entities
         public bool NotificacionesHabilitadas { get; set; }
 
         public bool Worker = false;
-        public List<NotificationChannel> CanalesNotificacion { get; private set; } = new List<NotificationChannel>();
+
+        public NotificationService NotificationService { get; private set; }
+       
         public IRol rol;
 
         // Constructor
         //Testing
-        public User(Guid id, string nombre, string apellido, string email, PhoneNumber telefono)
+        public User(Guid id, string nombre, string apellido, ConfigSMTP config, PhoneNumber telefono)
         {
             Id = id;
             Name = nombre;
             LastName = apellido;
-            Email = email;
+   
             Phone = telefono;
+            NotificationService = new NotificationService(config,""); // ????? Ver api token whatsapp
             NotificacionesHabilitadas = true; // Por defecto, habilitamos las notificaciones
             rol = new Player(this);
         }
@@ -57,17 +61,16 @@ namespace SistemaReservas.Server.src.Domain.Entities
         {
             if (habilitar)
             {
-                if (!CanalesNotificacion.Contains(canal))
+                if (!NotificationService.channels.Contains(canal))
                 {
-                    CanalesNotificacion.Add(canal);
+                    NotificationService.channels.Add(canal);
                     Console.WriteLine($"Canal de notificación {canal.name} habilitado para el usuario {Email}.");
                 }
             }
             else
             {
-                if (CanalesNotificacion.Contains(canal))
-                {
-                    CanalesNotificacion.Remove(canal);
+                if (NotificationService.channels.Remove(canal))
+                { 
                     Console.WriteLine($"Canal de notificación {canal.name} deshabilitado para el usuario {Email}.");
                 }
             }

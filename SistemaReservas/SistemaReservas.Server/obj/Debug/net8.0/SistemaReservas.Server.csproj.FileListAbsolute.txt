@@ -16,3 +16,12 @@ C:\Users\Usuario\Source\Repos\SistemaReserva\SistemaReservas\SistemaReservas.Ser
 C:\Users\Usuario\Source\Repos\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\Usuario\Source\Repos\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\Usuario\Source\Repos\SistemaReserva\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.sourcelink.json
+C:\Users\Usuario\source\repos\agustinso0\SistemaReserva3\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.csproj.AssemblyReference.cache
+C:\Users\Usuario\source\repos\agustinso0\SistemaReserva3\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\spa.proxy.json
+C:\Users\Usuario\source\repos\agustinso0\SistemaReserva3\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Usuario\source\repos\agustinso0\SistemaReserva3\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.AssemblyInfoInputs.cache
+C:\Users\Usuario\source\repos\agustinso0\SistemaReserva3\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.AssemblyInfo.cs
+C:\Users\Usuario\source\repos\agustinso0\SistemaReserva3\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.csproj.CoreCompileInputs.cache
+C:\Users\Usuario\source\repos\agustinso0\SistemaReserva3\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Usuario\source\repos\agustinso0\SistemaReserva3\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Usuario\source\repos\agustinso0\SistemaReserva3\SistemaReservas\SistemaReservas.Server\obj\Debug\net8.0\SistemaReservas.Server.sourcelink.json

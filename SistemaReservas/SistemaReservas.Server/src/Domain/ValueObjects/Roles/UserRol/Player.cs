@@ -27,7 +27,7 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
         }
         public void Promote(Booking booking, PTeam team)
         {
-            usuario.setRol(new Leader(usuario, permisos, booking, team));
+            usuario.rol=new Leader(usuario, permisos, booking, team);
         }
         public void Degrade()
         {
@@ -74,13 +74,7 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
             //Creo whatsappNotificacion
             //Creo SystemNotificacion
         }
-        public void sendNotification(User user)
-        {
-            //Creo emailNotificacion
-            //Creo whatsappNotificacion
-            //Creo SystemNotificacion
-        }
-
+    
         public void addMember(User user)
         {
             System.Console.WriteLine("No tengo el rango suficiente para hacerlo :(");

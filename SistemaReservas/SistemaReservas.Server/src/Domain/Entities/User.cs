@@ -8,6 +8,9 @@ namespace SistemaReservas.Server.src.Domain.Entities
     public class User : BaseEntity
     {
         // Propiedades
+
+        public List<Notification> Notifications { get; private set; } = new List<Notification>();
+
         public Guid Id { get; set; } = Guid.NewGuid();
         public string Name { get; set; }
         public string LastName { get; set; }
@@ -34,6 +37,17 @@ namespace SistemaReservas.Server.src.Domain.Entities
         }
 
         // Métodos
+
+        public void ReceiveNotification(Notification notification)
+        {
+            Notifications.Add(notification);
+            MostrarNotificacion(notification);
+        }
+
+        private void MostrarNotificacion(Notification notification)
+        {
+            Console.WriteLine($" Notificación para {Name}: {notification.Title} ." + ": {notification.Message}");
+        }
         public void IsWorker()
         {
             Worker = true;

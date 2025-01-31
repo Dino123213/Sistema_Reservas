@@ -1,5 +1,6 @@
 ﻿using SistemaReservas.Server.src.Domain.Entities;
 using SistemaReservas.Server.src.Domain.ValueObjects.Roles.WorkerRol;
+using SistemaReservas.Server.src.Infrastructure.Channels;
 
 
 namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
@@ -61,10 +62,11 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
         }
 
         public void sendInvitation(User user)
-        {
-            //Creo emailNotificacion
-            //Creo whatsappNotificacion
-            //Creo SystemNotificacion
+        {   
+            NotificationChannel channel = new SystemNotification("Invitaciones de Equipo");
+            var invitacion = new TeamInvitationNotification(usuario.Id, user.Id, "Invitación a Equipo",
+                $"{usuario.Name} te ha invitado a su equipo.",channel);
+                channel.Send(invitacion); 
         }
 
         public void addMember(User user)
@@ -79,16 +81,13 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
         {
             if (team.RemoveMember(user))
             {
-                sendNotification(user);
+                NotificationChannel channel = new SystemNotification("Invitaciones de Equipo");
+                var invitacion = new TeamInvitationNotification(usuario.Id, user.Id, "Invitación a Equipo",
+                    $"{usuario.Name} te ha removido de su equipo.", channel);
+                channel.Send(invitacion);
             }
         }
-        public void sendNotification(User user)
-        {
-            //Creo emailNotificacion
-            //Creo whatsappNotificacion
-            //Creo SystemNotificacion
-        }
-
+        
         public void acceptNotification()
         {
             //Patron visitor para respuesta 

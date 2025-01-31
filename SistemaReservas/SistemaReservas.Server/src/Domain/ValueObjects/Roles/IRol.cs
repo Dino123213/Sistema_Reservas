@@ -16,8 +16,6 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles
 
         public void addMember(User user);
         public void RemoveMember(User user);
-        
-        public void sendNotification(User user);
 
         public void acceptNotification();
 

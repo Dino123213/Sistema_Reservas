@@ -4,7 +4,7 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects
 {
     public class Chalenge : BaseEntity
     {
-        public PTeam Bookingteam;
+        public PTeam Bookingteam { get; set; }
         public User BookingOwner;
         public List<PTeam> RivalTeams;
         public Booking booking;

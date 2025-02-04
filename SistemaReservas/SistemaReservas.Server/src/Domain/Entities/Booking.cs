@@ -61,6 +61,13 @@ namespace SistemaReservas.Server.src.Domain.Entities
         {
             State.Cancel();
         }
+
+        public Boolean isOverdue()
+        {
+            DateTime ActualDate = DateTime.Now;
+            TimeSpan ActualTime = DateTime.Now.TimeOfDay;
+            return BookingDate < ActualDate || BookingTime < ActualTime;
+        }
     }
 }
 

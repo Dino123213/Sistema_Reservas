@@ -17,7 +17,10 @@ namespace SistemaReservas.Server.src.Infrastructure.Channels
         }
 
         public abstract void Configure(Dictionary<string, Object> parameters);
-        public abstract void Send(Notification notification);
+        public void Send(Notification notification, User user)
+        {
+            user.accept(notification);
+        }
         public abstract bool ValidateConfiguration();
     }
 }

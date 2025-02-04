@@ -22,6 +22,7 @@ namespace SistemaReservas.Server.src.Domain.Entities
 
         public bool Worker = false;
 
+        public List<Booking> pendingBooking { get; set; }
         public NotificationService NotificationService { get; private set; }
        
         public IRol rol;
@@ -91,6 +92,17 @@ namespace SistemaReservas.Server.src.Domain.Entities
             System.Console.WriteLine("Fui degradado/Termino el partido o fue abandonado");
         }
 
+        public void Invite(Booking booking)
+        {
+            pendingBooking.Add(booking);
+            System.Console.WriteLine("Me han invitado al equipo");
+        }
+
+        public void remove(Booking booking)
+        {
+            pendingBooking.Remove(booking);
+            System.Console.WriteLine("Me han sacado del equipo");
+        }
     }
 }
 

@@ -58,9 +58,33 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
             return permisos;
         }
 
-        public void acceptNotification()
+        public void acceptNotification(Notification notification)
         {
-            //Patron visitor para respuesta 
+            //panel.showNotification(notification);
+        }
+
+        public void acceptTeamNotification(Notification notification, Booking booking)
+        {
+            if (notification != null && booking != null)
+            {
+                if (!booking.isOverdue())
+                {
+                    booking.onlineGame.Bookingteam.ConfirmMember(usuario);
+                    Console.WriteLine("Jugador confirmado");
+                }
+            }
+        }
+
+        public void DenyTeamNotification(Notification notification, Booking booking)
+        {
+            if (notification != null && booking != null)
+            {
+                if (!booking.isOverdue())
+                {
+                    booking.onlineGame.Bookingteam.RemoveMember(usuario);
+                    Console.WriteLine("Jugador no disponible");
+                }
+            }
         }
 
         public void denyNotification()

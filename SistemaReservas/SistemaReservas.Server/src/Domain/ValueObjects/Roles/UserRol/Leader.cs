@@ -62,11 +62,15 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
         }
 
         public void sendInvitation(User user)
-        {   
-            NotificationChannel channel = new SystemNotification("Invitaciones de Equipo");
-            var invitacion = new TeamInvitationNotification(usuario.Id, user.Id, "Invitación a Equipo",
-                $"{usuario.Name} te ha invitado a su equipo.",channel);
-                channel.Send(invitacion); 
+        {
+            if (team.addMember(user))
+            {
+                NotificationChannel channel = new SystemNotification("Invitaciones de Equipo");
+                var invitacion = new TeamInvitationNotification(usuario.Id, user.Id, "Invitación a Equipo",
+                    $"{usuario.Name} te ha invitado a su equipo.", channel);
+                user.Invite(booking);
+                channel.Send(invitacion, user);
+            }
         }
 
         public void addMember(User user)
@@ -84,7 +88,8 @@ namespace SistemaReservas.Server.src.Domain.ValueObjects.Roles.UserRol
                 NotificationChannel channel = new SystemNotification("Invitaciones de Equipo");
                 var invitacion = new TeamInvitationNotification(usuario.Id, user.Id, "Invitación a Equipo",
                     $"{usuario.Name} te ha removido de su equipo.", channel);
-                channel.Send(invitacion);
+                user.remove(booking);
+                channel.Send(invitacion,user);
             }
         }
         
